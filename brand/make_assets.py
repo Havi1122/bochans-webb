@@ -6,19 +6,24 @@ sys.path.insert(0, str(Path(__file__).parent))
 from PIL import Image
 from logo import Font, mark, wordmark_svg, icon_svg, icon_parts, num, INK, PAPER, DOT
 
+# Loggans utseende: "bochans." i Inter Tight ExtraBold med en punkt i färg, appikonen "b."
+FONT = "node_modules/@fontsource/inter-tight/files/inter-tight-latin-800-normal.woff2"
+STYLE = dict(tracking=-0.02)
+ICON = dict(text="b", fill=0.48, **STYLE)
+
 ROOT = Path(__file__).resolve().parent.parent
 P, B = ROOT / "public", ROOT / "brand"
-f = Font(str(ROOT / "node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2"))
+f = Font(str(ROOT / FONT))
 
 def png(svg, path, size):
     subprocess.run(["rsvg-convert", "-w", str(size), "-h", str(size), "-o", str(path)], input=svg.encode(), check=True)
 
 # 1) React-komponenter
-d, (cx, cy, r), (x1, y1, x2, y2) = mark(f, "bochans", 100)
+d, (cx, cy, r), (x1, y1, x2, y2) = mark(f, "bochans", 100, **STYLE)
 pad = 1.5
 vb = " ".join(num(v) for v in (x1 - pad, y1 - pad, x2 - x1 + 2 * pad, y2 - y1 + 2 * pad))
 ratio = (x2 - x1 + 2 * pad) / (y2 - y1 + 2 * pad)
-id_, (icx, icy, ir), it = icon_parts(f, "bo")
+id_, (icx, icy, ir), it = icon_parts(f, **ICON)
 (ROOT / "src/brand.jsx").write_text(f"""// Skapad av brand/make_assets.py – ändra där, inte här.
 const DOT = "{DOT}";
 
@@ -32,7 +37,7 @@ export function Wordmark({{ height = 28, title = "Bochans", className = "wordmar
   );
 }}
 
-// Appikonen "bo."
+// Appikonen "b."
 export function AppIcon({{ size = 36, className = "mark" }}) {{
   return (
     <svg className={{className}} width={{size}} height={{size}} viewBox="0 0 100 100" aria-hidden="true">
@@ -47,22 +52,22 @@ export function AppIcon({{ size = 36, className = "mark" }}) {{
 """)
 
 # 2) Logga som filer
-(B / "wordmark.svg").write_text(wordmark_svg(f)[0])
-(B / "wordmark-vit.svg").write_text(wordmark_svg(f, ink=PAPER)[0])
-(B / "icon-master.svg").write_text(icon_svg(f, full=True))      # fyrkantig: iOS/Android rundar själva
-(B / "icon-rounded.svg").write_text(icon_svg(f))
-png(icon_svg(f, full=True), "/tmp/i1024.png", 1024)
+(B / "wordmark.svg").write_text(wordmark_svg(f, **STYLE)[0])
+(B / "wordmark-vit.svg").write_text(wordmark_svg(f, ink=PAPER, **STYLE)[0])
+(B / "icon-master.svg").write_text(icon_svg(f, full=True, **ICON))      # fyrkantig: iOS/Android rundar själva
+(B / "icon-rounded.svg").write_text(icon_svg(f, **ICON))
+png(icon_svg(f, full=True, **ICON), "/tmp/i1024.png", 1024)
 Image.open("/tmp/i1024.png").convert("RGB").save(B / "icon-1024.png")   # App Store vill inte ha genomskinlighet
 
 # 3) Webbikoner
-(P / "favicon.svg").write_text(icon_svg(f))
-png(icon_svg(f, full=True), "/tmp/ati.png", 180); Image.open("/tmp/ati.png").convert("RGB").save(P / "apple-touch-icon.png")
-png(icon_svg(f), P / "icon-192.png", 192)
-png(icon_svg(f), P / "icon-512.png", 512)
-png(icon_svg(f, full=True, scale=0.84), P / "icon-maskable-512.png", 512)
+(P / "favicon.svg").write_text(icon_svg(f, **ICON))
+png(icon_svg(f, full=True, **ICON), "/tmp/ati.png", 180); Image.open("/tmp/ati.png").convert("RGB").save(P / "apple-touch-icon.png")
+png(icon_svg(f, **ICON), P / "icon-192.png", 192)
+png(icon_svg(f, **ICON), P / "icon-512.png", 512)
+png(icon_svg(f, full=True, scale=0.84, **ICON), P / "icon-maskable-512.png", 512)
 frames = []
-for s, txt, fill in ((16, "b", 0.42), (32, "bo", 0.66), (48, "bo", 0.64)):   # 16 px: bara b. syns bättre
-    png(icon_svg(f, txt, fill=fill), f"/tmp/fav{s}.png", s); frames.append(Image.open(f"/tmp/fav{s}.png").convert("RGBA"))
+for s, fill in ((16, 0.56), (32, 0.52), (48, 0.5)):   # lite större b i de minsta storlekarna
+    png(icon_svg(f, **{**ICON, "fill": fill}), f"/tmp/fav{s}.png", s); frames.append(Image.open(f"/tmp/fav{s}.png").convert("RGBA"))
 frames[2].save(P / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)], append_images=frames[:2])
 man = {"name": "Bochans", "short_name": "Bochans", "description": "Alla lediga hyresrätter i Helsingborg, och vilka du kan få.",
        "lang": "sv", "start_url": "./", "scope": "./", "display": "standalone",

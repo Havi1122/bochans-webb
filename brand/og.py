@@ -10,7 +10,7 @@ html = f"""<!doctype html><html><head><meta charset="utf-8"><style>
 html,body{{margin:0;width:1200px;height:630px;background:#FBFAF8}}
 .w{{display:flex;align-items:center;gap:72px;height:630px;padding:0 100px;box-sizing:border-box}}
 .i svg{{width:250px;height:250px;display:block;border-radius:56px;box-shadow:0 30px 60px -28px rgba(0,0,0,.45)}}
-.t svg{{height:118px;width:auto;display:block;margin:0 0 26px -4px}}
+.t svg{{height:96px;width:auto;display:block;margin:0 0 30px -6px}}
 p{{font:500 40px/1.28 Inter;color:#55524C;margin:0 0 34px;letter-spacing:-.012em}}
 .c{{display:flex;gap:14px}} .c span{{font:500 25px/1 Inter;padding:14px 22px;border-radius:999px}}
 .a{{background:#121212;color:#fff}} .b{{border:2px solid #121212;color:#121212}}
