@@ -4,6 +4,7 @@ site/
 shots/
 brand/sheet*.py
 brand/icon-1024-alpha.png
+brand/hero-src/
 .DS_Store
 .claude/
 __pycache__/

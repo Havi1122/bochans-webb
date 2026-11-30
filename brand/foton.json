@@ -197,10 +197,9 @@
   "w": 1600,
   "h": 1067
  },
- "hero": {
+ "stad": {
   "unsplash": "photo-1671528256735-bfd3d7e1b2e5",
   "alt": "Helsingborg från ovan med Kärnan, takåsarna och Öresund",
-  "w": 1600,
-  "h": 1000
+  "not": "Källa till stad-linje, stad-foto och stad-djup. Tas fram av brand/stad.py."
  }
 }

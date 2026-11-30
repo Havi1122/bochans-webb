@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence, MotionConfig, LayoutGroup, useInView, useReducedMotion } from "framer-motion";
 import { Wordmark, AppIcon } from "./brand.jsx";
+import { createCity, loadImage, FOCUS } from "./stad.js";
 
 const kr = (n) => n.toLocaleString("sv-SE") + " kr";
 const EASE = [0.22, 1, 0.36, 1];
@@ -165,17 +166,42 @@ const Words = ({ text, from = 0 }) => text.split(" ").map((w, i) => (
   <React.Fragment key={i}>{i > 0 ? " " : null}<span className="w" style={{ "--i": from + i }}>{w}</span></React.Fragment>
 ));
 
-/* ---------- Helsingborg i naturliga färger, med sundet bakom ---------- */
-const FEED_IDS = ["soder", "ramlosa", "dalhem", "norr"];
+/* ---------- staden: en tuschteckning där lediga lägenheter får riktig färg ---------- */
+// Nålarna, i den ordning de visas. Lägena är andelar av stadsbilden (public/img/stad-*):
+// d = dator, m = mobil. Saknas m visas nålen inte i mobilen, där bara en del av staden får plats.
+const PINS = [
+  { id: "centrum", d: [0.712, 0.505], m: [0.632, 0.5] },
+  { id: "norr", d: [0.845, 0.6], m: [0.58, 0.78] },
+  { id: "soder", d: [0.5, 0.775], m: [0.445, 0.44] },
+  { id: "tagaborg", d: [0.855, 0.45] },
+  { id: "eneborg", m: [0.26, 0.9] },
+];
+const NARROW = "(max-width: 760px)";
+// Hur stor färgfläcken är, i andelar av stadsbildens höjd: på nålen som visas, på övriga nålar (0 = ingen) och under muspekaren.
+const LENS = { on: 0.17, idle: 0, mouse: 0.115 };
+const MOUSE = PINS.length; // linsen som följer muspekaren
 
-function useFeed(active) {
+function useNarrow() {
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia(NARROW);
+    const read = () => setNarrow(mq.matches);
+    read();
+    mq.addEventListener("change", read);
+    return () => mq.removeEventListener("change", read);
+  }, []);
+  return narrow;
+}
+
+// Bläddrar mellan nålarna så länge hjälten syns och ingen håller på med något i den.
+function useFeed(active, count) {
   const [k, setK] = useState(0);
   useEffect(() => {
-    if (!active || k >= FEED_IDS.length - 1) return undefined;
-    const t = setTimeout(() => setK((x) => x + 1), k === 0 ? 4200 : 4600);
+    if (!active || count < 2) return undefined;
+    const t = setTimeout(() => setK((x) => (x + 1) % count), 5200);
     return () => clearTimeout(t);
-  }, [active, k]);
-  return k;
+  }, [active, k, count]);
+  return [k % Math.max(1, count), setK];
 }
 
 function SearchBar({ filters, onSearch }) {
@@ -213,68 +239,156 @@ function SearchBar({ filters, onSearch }) {
   );
 }
 
-// Riktig film över Helsingborg läggs i public/film/ och pekas ut här, t.ex. "film/karnan". Tills dess visas en stillbild.
-const FILM = null;
-const FILM_CREDIT = "Film: Helsingborgs stad / Stefan Siwersson, CC BY 3.0";
-// Annonsnålar över staden. x/y gäller dator, mx/my mobil (saknas = visas inte i mobilen).
-const PINS = [
-  { id: "soder", x: 71, y: 44, mx: 5, my: 80 },
-  { id: "tagaborg", x: 91, y: 47 },
-  { id: "ramlosa", x: 81, y: 59, mx: 56, my: 78 },
-  { id: "dalhem", x: 88, y: 72, mx: 24, my: 90 },
-  { id: "norr", x: 77, y: 84 },
-  { id: "raa", x: 92, y: 88 },
-];
-
-function HeroMedia({ k }) {
+function City({ shown, narrow, onHover, onOpen, onLive }) {
   const on = useContext(MotionOn);
+  const media = useRef(null);
+  const scene = useRef(null);
+  const cv = useRef(null);
+  const ink = useRef(null);
+  const city = useRef(null);
+  const els = useRef({});
+  const placed = useRef([]);
+  const moving = useRef(on);
   const [ready, setReady] = useState(false);
-  const vid = useRef(null);
+  const [live, setLive] = useState(false);
   const all = useMemo(() => rank(24000, 1), []);
+  const pins = useMemo(() => PINS.filter((p) => (narrow ? p.m : p.d)).map((p) => ({ id: p.id, at: narrow ? p.m : p.d })), [narrow]);
+  moving.current = on;
   useEffect(() => { setReady(true); }, []);
+
+  // Nålarna följer med husen de står på när kameran rör sig.
+  const place = useCallback((px, py, box) => {
+    for (const p of placed.current) {
+      const el = els.current[p.id];
+      if (el) el.style.transform = `translate3d(${(p.k * px * box.w).toFixed(2)}px,${(p.k * py * box.h).toFixed(2)}px,0)`;
+    }
+  }, []);
+
+  // Starta när teckningen är laddad och webbläsaren har en lugn stund. Går något fel ligger teckningen kvar som den är.
   useEffect(() => {
-    const v = vid.current;
-    if (!v) return;
-    const save = navigator.connection && navigator.connection.saveData;
-    if (on && !save) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
-  }, [on, ready]);
+    const img = ink.current;
+    if (!img || (navigator.connection && navigator.connection.saveData)) return undefined;
+    let dead = false;
+    let made = null;
+    const boot = async () => {
+      try {
+        if (!img.complete || !img.naturalWidth) {
+          await new Promise((res, rej) => { img.addEventListener("load", res, { once: true }); img.addEventListener("error", rej, { once: true }); });
+        }
+        const need = scene.current.getBoundingClientRect().width * Math.min(window.devicePixelRatio || 1, 2);
+        const [photo, depth] = await Promise.all([loadImage(`img/stad-foto-${need > 1900 ? 2000 : need > 1250 ? 1600 : 1000}.webp`), loadImage("img/stad-djup.webp")]);
+        if (dead) return;
+        made = createCity({ canvas: cv.current, media: media.current, scene: scene.current, ink: img, photo, depth, onFrame: place });
+        if (!made) return;
+        city.current = made;
+        setLive(true);
+        onLive(true);
+      } catch (e) { /* stillbilden duger */ }
+    };
+    const idle = window.requestIdleCallback ? window.requestIdleCallback(boot, { timeout: 1500 }) : setTimeout(boot, 250);
+    return () => {
+      dead = true;
+      if (window.cancelIdleCallback && window.requestIdleCallback) window.cancelIdleCallback(idle); else clearTimeout(idle);
+      if (made) made.destroy();
+      city.current = null;
+    };
+  }, [place, onLive]);
+
+  // Färgen ligger på den nål som visas just nu.
+  useEffect(() => {
+    const c = city.current;
+    if (!c) return;
+    placed.current = pins.map((p) => ({ id: p.id, k: -(c.depthAt(p.at[0], p.at[1]) - FOCUS) }));
+    const big = LENS.on * (narrow ? 1.25 : 1);
+    for (let i = 0; i < PINS.length; i++) {
+      const p = pins[i];
+      if (p) c.lens(i, p.at[0], p.at[1], p.id === shown ? big : LENS.idle, 1);
+      else c.lens(i, 0.5, 0.5, 0, 0);
+    }
+    if (!on) c.snap();
+  }, [live, pins, shown, narrow, on]);
+
+  useEffect(() => { if (city.current) city.current.orbit(on); }, [live, on]);
+
+  // Muspekaren färglägger staden där den är, och kameran lutar sig lite efter den och efter skrollningen.
+  useEffect(() => {
+    const c = city.current;
+    const card = media.current && media.current.parentElement;
+    if (!c || !card) return undefined;
+    const move = (e) => {
+      if (e.pointerType !== "mouse") return;
+      const s = scene.current.getBoundingClientRect();
+      const m = media.current.getBoundingClientRect();
+      c.lens(MOUSE, (e.clientX - s.left) / s.width, (e.clientY - s.top) / s.height, LENS.mouse, 1, true);
+      if (moving.current) c.tilt(-((e.clientX - m.left) / m.width - 0.5) * 0.02, -((e.clientY - m.top) / m.height - 0.5) * 0.014);
+    };
+    const leave = () => { c.fade(MOUSE); c.tilt(0, 0); };
+    const scroll = () => {
+      if (!moving.current) return;
+      const m = media.current.getBoundingClientRect();
+      c.scroll(Math.max(0, Math.min(1, -m.top / Math.max(1, m.height))) * 0.035);
+    };
+    card.addEventListener("pointermove", move);
+    card.addEventListener("pointerleave", leave);
+    window.addEventListener("scroll", scroll, { passive: true });
+    return () => {
+      card.removeEventListener("pointermove", move);
+      card.removeEventListener("pointerleave", leave);
+      window.removeEventListener("scroll", scroll);
+    };
+  }, [live]);
+
   return (
-    <div className="hero-media" aria-hidden="true">
-      <img className="hero-img" src="img/hero-1280.webp" srcSet="img/hero-768.webp 768w, img/hero-1280.webp 1280w, img/hero-1600.webp 1600w"
-        sizes="(max-width: 1240px) 100vw, 1240px" width="1600" height="1000" alt="" fetchpriority="high" decoding="async" />
-      {FILM && ready && <video ref={vid} className="hero-vid" muted loop playsInline preload="none" poster="img/hero-1280.webp" data-src={FILM + ".mp4"} />}
-      <div className="hero-shade" />
+    <div className="hero-media" ref={media}>
+      <div className="scene" ref={scene} aria-hidden="true">
+        <img ref={ink} className="scene-ink" src="img/stad-linje-1600.webp"
+          srcSet="img/stad-linje-1000.webp 1000w, img/stad-linje-1600.webp 1600w, img/stad-linje-2000.webp 2000w"
+          sizes="(max-width: 760px) 75vw, (max-width: 1378px) 108vw, 1488px" width="2000" height="1000" alt=""
+          fetchpriority="high" decoding="async" draggable="false" />
+      </div>
+      <canvas ref={cv} className={"city-cv" + (live ? " live" : "")} aria-hidden="true" />
+      <div className="hero-shade" aria-hidden="true" />
       {ready && (
-        <div className="pins">
-          {PINS.map((p, n) => {
+        <ul className="scene pins" aria-label="Exempel på lediga lägenheter, utsatta i staden">
+          {pins.map((p, n) => {
             const h = all.find((x) => x.id === p.id);
             const Ico = ICON[h.s];
-            const act = FEED_IDS[k] === p.id;
             return (
-              <motion.span key={p.id} className={"pin" + (act ? " on" : "") + (p.mx == null ? " pin-wide" : "")}
-                style={{ "--x": p.x + "%", "--y": p.y + "%", "--mx": (p.mx ?? 0) + "%", "--my": (p.my ?? 0) + "%" }}
-                initial={{ opacity: 0, y: -16, scale: 0.85 }} animate={{ opacity: 1, y: 0, scale: act ? 1.06 : 1 }}
-                transition={{ delay: 0.5 + n * 0.16, type: "spring", stiffness: 420, damping: 24, scale: { delay: 0 } }}>
-                {Ico && <Ico size={13} sw={2.6} />}{kr(h.rent)}
-                {act && <span className="pin-ring" />}
-              </motion.span>
+              <li key={p.id} className={"pin" + (shown === p.id ? " on" : "")} ref={(el) => { els.current[p.id] = el; }}
+                style={{ "--u": p.at[0], "--v": p.at[1] }}>
+                <motion.a className="pin-a" href={"#annons-" + p.id} initial={{ opacity: 0, y: -14 }} animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.6 + n * 0.12, type: "spring", stiffness: 420, damping: 26 }}
+                  onClick={(e) => { e.preventDefault(); onOpen(p.id); }}
+                  onPointerEnter={(e) => { if (e.pointerType === "mouse") onHover(p.id); }} onPointerLeave={() => onHover(null)}
+                  onFocus={() => onHover(p.id)} onBlur={() => onHover(null)}>
+                  <span className="pin-l">
+                    {Ico && <Ico size={13} sw={2.6} />}
+                    <span className="sr">{h.area}, {h.rooms} rum, </span>{kr(h.rent)}<span className="sr">, {ST[h.s].label}</span>
+                  </span>
+                  <span className="pin-d" />
+                </motion.a>
+              </li>
             );
           })}
-        </div>
+        </ul>
       )}
     </div>
   );
 }
 
-function FloatCard({ k, onOpen }) {
+function FloatCard({ id, onOpen, onHold }) {
   const all = useMemo(() => rank(24000, 1), []);
-  const h = all.find((x) => x.id === FEED_IDS[k]);
+  const first = useRef(true);
+  const h = all.find((x) => x.id === id);
+  const delay = first.current ? 1.1 : 0.05;
+  useEffect(() => { first.current = false; }, []);
   return (
     <AnimatePresence mode="wait">
-      <motion.div key={h.id} className="float" initial={{ opacity: 0, y: 18, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: -10, transition: { duration: 0.2 } }}
-        transition={{ delay: k === 0 ? 1.1 : 0.1, type: "spring", stiffness: 260, damping: 24 }}>
-        <div className="ph float-ph"><Photo h={h} sizes="96px" eager /><span className="lc-new">Ny i dag</span></div>
+      <motion.div key={h.id} className="float" onPointerEnter={() => onHold(true)} onPointerLeave={() => onHold(false)}
+        initial={{ opacity: 0, y: 18, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: -10, transition: { duration: 0.18 } }}
+        transition={{ delay, type: "spring", stiffness: 260, damping: 24 }}>
+        <div className="ph float-ph"><Photo h={h} sizes="96px" eager />{h.fresh === 0 && <span className="lc-new">Ny i dag</span>}</div>
         <div className="float-body">
           <Chip s={h.s} />
           <b className="float-t"><a className="lc-link" href={"#annons-" + h.id} onClick={(e) => { e.preventDefault(); onOpen(h.id); }}>{h.title}</a></b>
@@ -290,22 +404,37 @@ function Hero({ filters, onSearch, still, setStill, onOpen }) {
   const on = useContext(MotionOn);
   const cardRef = useRef(null);
   const seen = useInView(cardRef, { amount: 0.3 });
-  const k = useFeed(on && seen);
+  const narrow = useNarrow();
+  const feed = useMemo(() => PINS.filter((p) => (narrow ? p.m : p.d)).map((p) => p.id), [narrow]);
+  const [hover, setHover] = useState(null);   // nålen man pekar på eller har fokus på
+  const [hold, setHold] = useState(false);    // pekar på kortet
+  const [busy, setBusy] = useState(false);    // är i sökfältet
+  const [colour, setColour] = useState(false); // staden ritas med färg (kräver WebGL)
+  const [k, setK] = useFeed(on && seen && !hover && !hold && !busy, feed.length);
+  // Nålen man pekar på blir den som visas, och flödet fortsätter därifrån när man släpper den.
+  const onHover = useCallback((id) => {
+    setHover(id);
+    const i = id ? feed.indexOf(id) : -1;
+    if (i >= 0) setK(i);
+  }, [feed, setK]);
+  const shown = feed[k];
   return (
     <section className="hero" id="top" aria-labelledby="h1">
       <div className="hero-card" ref={cardRef}>
-        <HeroMedia k={k} />
-        <div className="hero-copy">
+        <div className="hero-copy" onFocus={() => setBusy(true)} onBlur={() => setBusy(false)}>
           <h1 id="h1"><Words text="Lediga hyresrätter i Helsingborg" /></h1>
           <p className="hero-sub fade">Alla värdar på ett ställe, även de små. På varje annons ser du direkt om du kan få den.</p>
           <SearchBar filters={filters} onSearch={onSearch} />
         </div>
-        <FloatCard k={k} onOpen={onOpen} />
-        {FILM && <span className="hero-credit">{FILM_CREDIT}</span>}
-        <button type="button" className="still-btn" onClick={() => setStill(!still)}>
-          {still ? <Play size={18} /> : <Pause size={18} />}
-          <span className="sr">{still ? "Starta rörelserna" : "Pausa rörelserna"}</span>
-        </button>
+        <FloatCard id={shown} onOpen={onOpen} onHold={setHold} />
+        <City shown={shown} narrow={narrow} onHover={onHover} onOpen={onOpen} onLive={setColour} />
+        <div className="hero-foot">
+          <button type="button" className="still-btn" onClick={() => setStill(!still)}>
+            {still ? <Play size={18} /> : <Pause size={18} />}
+            <span className="sr">{still ? "Starta rörelserna" : "Pausa rörelserna"}</span>
+          </button>
+          <p className="hero-note">{colour ? "Färgen visar var det finns ledigt. " : ""}Annonserna här är exempel.</p>
+        </div>
       </div>
     </section>
   );

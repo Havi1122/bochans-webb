@@ -1,9 +1,9 @@
 /* VOICE everyday: a Helsingborg rental portal in the family of Hemnet, Booli and Boio; calm, exact and friendly
    IDEA the familiar portal: search first over a big picture, then a grid of listings, with Bochans' chance label on every card
-   PICTURE real Helsingborg from above (Kärnan, the rooftops, Öresund) in the hero card, with listing pins popping up over the city in step with the floating card
+   PICTURE Helsingborg from above (Kärnan, the rooftops, Öresund) as a pen drawing on the page's own white, no frame; real photo colour blooms only where a listing is free, and under the cursor
    COLOUR a monochrome interface (white, warm greys, near-black) so the pictures carry the colour, as photos do on the portals
    TYPE Inter Tight 600 for headings, Inter for everything else (the UI/UX Pro Max Minimal Swiss pairing)
-   LAYOUT laptop: hero card with title, sub and a pill search bar, a listing card floating bottom right; then a 3-column grid; phone: stacked, 1 column */
+   LAYOUT laptop: title, sub and a pill search bar over the drawing's empty sky, the city rising along the bottom, a listing card floating top right; then a 3-column grid; phone: stacked, 1 column */
 :root{color-scheme:light;--c0:#FBFAF8;--c1:#F4F2EE;--c2:#ECE9E4;--c3:#E2DED7;--c4:#CFCAC1;--c5:#B7B1A6;--c6:#948D82;--ink:#121212;--ink2:#55524C;--line:#E6E3DE;--bad:#A4161A;--fd:"Inter Tight","Inter",ui-sans-serif,system-ui,sans-serif;--ft:"Inter",ui-sans-serif,system-ui,sans-serif}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
@@ -69,26 +69,33 @@ legend{padding:0;font-weight:600;font-size:14px}
 .nav a:hover{background:var(--c1)}
 @media (max-width:960px){.nav{display:none}}
 
-/* hero */
-.hero{padding:8px max(5vw,16px) 0}
-.hero-card{position:relative;isolation:isolate;max-width:1240px;min-height:clamp(580px,46vw,640px);margin-inline:auto;overflow:hidden;border-radius:24px;background:#2C2A27}
-.hero-media{position:absolute;inset:0;z-index:-1;overflow:hidden}
-.hero-img,.hero-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 72%}
-.hero-img{transform-origin:62% 55%;animation:drift 32s ease-in-out infinite alternate}
-@keyframes drift{from{transform:scale(1.03)}to{transform:scale(1.13) translate(-1.5%,-1%)}}
-.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,14,12,.78) 0%,rgba(16,14,12,.55) 36%,rgba(16,14,12,.12) 66%,rgba(16,14,12,0) 100%),linear-gradient(0deg,rgba(16,14,12,.35) 0%,rgba(16,14,12,0) 30%)}
-.hero h1{color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.25)}
-.pins{position:absolute;inset:0}
-.pin{position:absolute;left:var(--x);top:var(--y);display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 12px;border-radius:999px;background:#fff;color:var(--ink);font-size:14px;font-weight:600;white-space:nowrap;box-shadow:0 10px 24px -10px rgba(0,0,0,.55)}
-.pin::after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;margin-left:-5px;background:inherit;transform:rotate(45deg);border-radius:0 0 2px 0}
-.pin.on{z-index:2;background:var(--ink);color:#fff}
-.pin-ring{position:absolute;inset:-4px;border:2px solid #fff;border-radius:999px;animation:ring 1.8s ease-out infinite;pointer-events:none}
-@keyframes ring{from{opacity:.9;transform:scale(.96)}to{opacity:0;transform:scale(1.22)}}
-.hero-credit{position:absolute;z-index:2;left:clamp(72px,7vw,96px);bottom:clamp(26px,3.4vw,52px);font-size:12px;color:rgba(255,255,255,.8)}
-.hero-copy{padding:clamp(28px,5vw,64px);max-width:860px}
+/* hero: staden är en tuschteckning direkt på sidans vita botten, utan ram. Riktig färg finns bara där det finns en ledig lägenhet. */
+.hero{padding:0 max(5vw,16px)}
+/* --cw kortets bredd, --m marginalen ut till fönsterkanten. Stadsbilden är bredare än kortet och löper ut i marginalen. */
+.hero-card{--cw:min(1240px,100vw - 2 * max(5vw,16px));--m:calc((100vw - var(--cw)) / 2);--sw:calc(var(--cw) * 1.2);--sx:calc(var(--m) - var(--cw) * .08);--sdrop:16%;position:relative;isolation:isolate;max-width:1240px;min-height:clamp(600px,50vw,700px);margin-inline:auto}
+.hero-media{position:absolute;top:0;bottom:0;left:calc(-1 * var(--m));right:calc(-1 * var(--m));z-index:-1;overflow:hidden}
+.scene{position:absolute;left:var(--sx);bottom:0;width:var(--sw);aspect-ratio:2/1;transform:translateY(var(--sdrop))}
+.scene-ink{display:block;width:100%;height:100%;-webkit-user-select:none;user-select:none}
+.city-cv{position:absolute;inset:0;display:block;width:100%;height:100%;opacity:0;transition:opacity .8s ease}
+.city-cv.live{opacity:1}
+.hero-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#fff 0,rgba(255,255,255,0) 72px),radial-gradient(ellipse calc(var(--cw) * .66) 52% at calc(var(--m) + var(--cw) * .14) 12%,#fff 0,#fff 58%,rgba(255,255,255,0) 100%)}
+.pins{margin:0;padding:0;list-style:none;pointer-events:none}
+.pin{position:absolute;left:calc(var(--u) * 100%);top:calc(var(--v) * 100%);width:0;height:0}
+.pin.on{z-index:2}
+.pin-a{position:absolute;left:0;top:0;display:block;color:var(--ink);text-decoration:none;pointer-events:auto}
+.pin-l{position:absolute;left:0;bottom:17px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 12px;border-radius:999px;background:#fff;box-shadow:0 0 0 1.5px var(--ink),0 10px 20px -12px rgba(18,18,18,.5);font-size:14px;font-weight:600;white-space:nowrap;transition:background-color .25s,color .25s}
+.pin-l::before{content:"";position:absolute;inset:-8px -6px -24px}
+.pin-l::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:13px;margin-left:-.75px;background:var(--ink)}
+.pin-d{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:#C4A779;box-shadow:0 0 0 2px #fff;transition:transform .25s}
+.pin.on .pin-l,.pin-a:hover .pin-l{background:var(--ink);color:#fff}
+.pin.on .pin-d{transform:scale(1.3)}
+.pin-a:focus-visible{outline:none}
+.pin-a:focus-visible .pin-l{outline:3px solid var(--ink);outline-offset:3px}
+.hero-copy{padding:clamp(24px,4.4vw,56px) 0 clamp(28px,5vw,64px);max-width:860px;pointer-events:none}
+.hero-copy>*{pointer-events:auto}
 .hero h1{max-width:13ch;font-size:clamp(42px,6vw,80px)}
-.hero-sub{margin-top:16px;max-width:44ch;font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:rgba(255,255,255,.9);text-shadow:0 1px 14px rgba(0,0,0,.35)}
-.search{display:flex;align-items:stretch;max-width:800px;margin-top:28px;padding:8px;background:#fff;border-radius:999px;box-shadow:0 22px 44px -26px rgba(30,25,20,.55)}
+.hero-sub{margin-top:16px;max-width:44ch;font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:var(--ink2)}
+.search{display:flex;align-items:stretch;max-width:800px;margin-top:28px;padding:8px;background:#fff;border-radius:999px;box-shadow:0 0 0 1px var(--line),0 22px 44px -26px rgba(30,25,20,.45)}
 .s-field{display:grid;align-content:center;gap:2px;min-height:58px;padding:6px 18px;border-right:1px solid var(--line);cursor:pointer}
 .s-area{flex:1.7;padding-left:22px}
 .s-field:nth-child(2),.s-field:nth-child(3){flex:1}
@@ -99,7 +106,7 @@ legend{padding:0;font-weight:600;font-size:14px}
 .s-field input::placeholder{color:#8A857D}
 .s-field:focus-within{background:var(--c1);border-radius:999px}
 .s-btn{flex:none;margin-left:8px;min-height:58px;padding:0 28px}
-.float{position:absolute;z-index:2;right:clamp(16px,3vw,40px);top:clamp(16px,3vw,40px);width:330px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:12px;background:#fff;border-radius:20px;box-shadow:0 22px 44px -26px rgba(30,25,20,.55)}
+.float{position:absolute;z-index:2;right:0;top:clamp(24px,4.4vw,56px);width:330px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:12px;background:#fff;border-radius:20px;box-shadow:0 0 0 1px var(--line),0 22px 44px -26px rgba(30,25,20,.45)}
 .float-ph{width:96px;height:96px;border-radius:14px}
 .float-ph .lc-new{position:absolute;left:6px;bottom:6px;height:24px;padding:0 8px;font-size:12px}
 .float-body{display:grid;gap:4px;align-content:center;justify-items:start}
@@ -107,22 +114,24 @@ legend{padding:0;font-weight:600;font-size:14px}
 .float-m{font-size:13px;color:var(--ink2)}
 .float-p{font-size:13px;color:var(--ink2)}
 .float-p b{font-size:16px;color:var(--ink)}
-.still-btn{position:absolute;z-index:3;box-shadow:0 8px 20px -10px rgba(0,0,0,.5);left:clamp(16px,3vw,40px);bottom:clamp(16px,3vw,40px);display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.9);color:var(--ink);cursor:pointer}
+.hero-foot{position:absolute;z-index:2;left:0;bottom:24px;display:flex;align-items:center;gap:10px}
+.still-btn{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line),0 8px 20px -10px rgba(0,0,0,.35);cursor:pointer}
+.hero-note{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.9);font-size:13px;line-height:1.35;color:var(--ink2)}
 @media (max-width:980px){.float{display:none}}
 @media (max-width:760px){
-  .hero{padding-top:4px}
-  .hero-card{min-height:0;padding-bottom:190px;border-radius:20px}
-  .hero-img,.hero-vid{object-position:38% 50%}
-  .hero-shade{background:linear-gradient(180deg,rgba(16,14,12,.72) 0%,rgba(16,14,12,.6) 58%,rgba(16,14,12,.08) 82%,rgba(16,14,12,0) 100%)}
-  .pin{left:var(--mx);top:var(--my);height:30px;padding:0 10px;font-size:13px}
-  .pin-wide{display:none}
-  .hero-credit{left:16px;bottom:16px}
-  .search{flex-direction:column;align-items:stretch;border-radius:20px;padding:6px}
+  .hero-card{--sw:190vw;--sx:-36vw;--sdrop:-14%;min-height:0;padding-bottom:340px}
+  .hero-shade{background:linear-gradient(0deg,#fff 0,#fff 52px,rgba(255,255,255,0) 100px)}
+  .hero-copy{padding:16px 0 0}
+  .pin-l{height:30px;padding:0 10px;font-size:13px}
+  .search{display:grid;grid-template-columns:1fr 1fr;border-radius:20px;padding:6px}
+  .s-area,.s-btn{grid-column:1 / -1}
   .s-field{min-height:0;padding:10px 14px;border-right:0;border-bottom:1px solid var(--line)}
+  .s-field:nth-child(2){border-right:1px solid var(--line)}
   .s-field:focus-within{border-radius:14px}
   .s-area{padding-left:14px}
   .s-btn{margin:6px 0 0;min-height:52px}
-  .still-btn{left:auto;right:12px;bottom:12px}
+  .hero-foot{right:0;bottom:4px;flex-direction:row-reverse;justify-content:space-between}
+  .hero-note{padding:0;background:none;font-size:13px}
 }
 
 /* annonserna */
@@ -362,9 +371,9 @@ legend{padding:0;font-weight:600;font-size:14px}
 @keyframes rise{from{opacity:0;transform:translateY(.4em)}to{opacity:1;transform:none}}
 .fade{animation:fade .8s cubic-bezier(.22,1,.36,1) .45s both}
 @keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.is-still .hero-img,.is-still .pin-ring{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){
-  .w,.fade,.hero-img,.pin-ring{animation:none}
+  .w,.fade{animation:none}
+  .city-cv,.pin-l,.pin-d{transition:none}
   .lc-img>img{transition:none}
   .still-btn{display:none}
 }
