@@ -23,8 +23,8 @@ Lediga hyresrätter i Helsingborg, och vilka du kan få. Sajten ligger på [boch
 - `src/sajt.mjs` har kontaktadressen som visas på Om Bochans, dit hämtaren pekar. Är den tom påminner bygget om det.
 - `src/styles.css` är utseendet och `src/stad.js` ritar staden på startsidan.
 - `public/` – ikoner, delningsbild, manifest, 404-sida och stadsbilderna. Kopieras rakt in i sajten.
-- `brand/` – loggan ("Bochans." i Inter Tight ExtraBold med en solgul punkt) och app-ikonen "Bo." som SVG och i 1024 px, plus skripten som ritar dem.
-  Det solgula (`--sol` i `src/styles.css`, #FFC72C) är sajtens enda accentfärg och märker det som är ledigt och det du kan få.
+- `brand/` – loggan ("Bochans." i Inter Tight ExtraBold med en grön punkt) och app-ikonen "Bo." som SVG och i 1024 px, plus skripten som ritar dem.
+  Det gröna (`--acc` i `src/styles.css`, #2FD58A) är sajtens enda accentfärg och märker det som är ledigt och det du kan få.
   Kör `python3 brand/make_assets.py` och `python3 brand/og.py` efter en ändring i loggan.
 
 **Bilderna**

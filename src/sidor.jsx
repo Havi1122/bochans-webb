@@ -238,7 +238,7 @@ function VardSida({ v }) {
   return (
     <Sida here="vardar" stig={[["Hyresvärdar", "/hyresvardar/"], [v.namn]]} h1={`Hyra lägenhet hos ${v.namn}`} ingress={t.ingress}>
       <dl className="fakta">
-        <div><dt>Lediga just nu</dt><dd className={led.length ? "sol-dot" : undefined}>{led.length}{snabb ? `, varav ${snabb} utan kö` : ""}</dd></div>
+        <div><dt>Lediga just nu</dt><dd className={led.length ? "acc-dot" : undefined}>{led.length}{snabb ? `, varav ${snabb} utan kö` : ""}</dd></div>
         <div><dt>Så väljs hyresgästen</dt><dd>{v.urvalText}</dd></div>
         <div><dt>Inkomstkrav</dt><dd>{v.kravText}</dd></div>
       </dl>
@@ -282,7 +282,7 @@ function VardIndex() {
               <h2><a href={`/hyresvardar/${v.id}/`}>{v.namn}</a></h2>
               <p className="vard-typ">{v.typ}</p>
               <dl>
-                <div><dt>Lediga just nu</dt><dd className={led.length ? "sol-dot" : undefined}>{led.length}{snabb ? `, varav ${snabb} utan kö` : ""}</dd></div>
+                <div><dt>Lediga just nu</dt><dd className={led.length ? "acc-dot" : undefined}>{led.length}{snabb ? `, varav ${snabb} utan kö` : ""}</dd></div>
                 <div><dt>Urval</dt><dd>{v.urvalText}</dd></div>
                 <div><dt>Inkomst</dt><dd>{v.kravText}</dd></div>
               </dl>

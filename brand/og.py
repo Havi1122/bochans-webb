@@ -13,7 +13,7 @@ html,body{{margin:0;width:1200px;height:630px;background:#FBFAF8}}
 .t svg{{height:96px;width:auto;display:block;margin:0 0 30px -6px}}
 p{{font:500 40px/1.28 Inter;color:#55524C;margin:0 0 34px;letter-spacing:-.012em}}
 .c{{display:flex;gap:14px}} .c span{{font:500 25px/1 Inter;padding:14px 22px;border-radius:999px}}
-.a{{background:#FFC72C;color:#121212}} .b{{border:2px solid #121212;color:#121212}}
+.a{{background:#2FD58A;color:#121212}} .b{{border:2px solid #121212;color:#121212}}
 .u{{position:absolute;right:100px;bottom:50px;font:500 25px Inter;color:#948D82}}
 </style></head><body><div class="w"><div class="i">{icon}</div><div class="t">{word}
 <p>Lediga hyresrätter i Helsingborg,<br>och vilka du kan få.</p>

@@ -1,6 +1,6 @@
 // Skapad av brand/make_assets.py – ändra där, inte här.
-const DOT = "#FFC72C";       // punkten på ljus botten
-const DOT_DARK = "#FFC72C";  // punkten på mörk botten
+const DOT = "#2FD58A";       // punkten på ljus botten
+const DOT_DARK = "#2FD58A";  // punkten på mörk botten
 
 // "Bochans." – bokstäverna får textfärgen (currentColor), punkten har sidans sandton, ljusare när loggan står på mörk botten. dark = loggan står på mörk botten.
 export function Wordmark({ height = 28, title = "Bochans", className = "wordmark", dark = false }) {

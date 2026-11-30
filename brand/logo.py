@@ -8,7 +8,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.boundsPen import BoundsPen
 
 INK, PAPER = "#121212", "#FFFFFF"
-DOT, DOT_DARK = "#FFC72C", "#FFC72C"   # solgult, samma på ljus och mörk botten (--sol i src/styles.css)
+DOT, DOT_DARK = "#2FD58A", "#2FD58A"   # sajtens accentfärg, samma på ljus och mörk botten (--acc i src/styles.css)
 
 def num(v):
     s = f"{v:.2f}".rstrip("0").rstrip(".")
