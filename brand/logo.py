@@ -7,7 +7,8 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.boundsPen import BoundsPen
 
-INK, PAPER, DOT = "#121212", "#FFFFFF", "#F2A93B"
+INK, PAPER = "#121212", "#FFFFFF"
+DOT, DOT_DARK = "#C4A779", "#D2B98E"   # sand: djupare på ljus botten, ljusare på mörk
 
 def num(v):
     s = f"{v:.2f}".rstrip("0").rstrip(".")
@@ -64,7 +65,7 @@ def wordmark_svg(font, text="bochans", ink=INK, dot_color=DOT, size=100, pad=0.0
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{" ".join(num(v) for v in vb)}">'
             f'<path fill="{ink}" d="{d}"/>{_dot(circle, dot_color)}</svg>'), vb
 
-def icon_parts(font, text="b", fill=0.5, dy=0.0, **kw):
+def icon_parts(font, text="b", fill=0.5, dy=0.0, dot_color=None, **kw):
     """Bokstäver och punkt placerade i en 100x100-ruta. fill = andel av rutans bredd."""
     d, circle, (x1, y1, x2, y2) = mark(font, text, 100, **kw)
     k = 100 * fill / (x2 - x1)

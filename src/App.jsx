@@ -866,7 +866,7 @@ function Footer() {
     <footer className="foot">
       <div className="wrap foot-grid">
         <div className="foot-brand">
-          <a className="logo" href="#top"><Wordmark height={24} /></a>
+          <a className="logo" href="#top"><Wordmark height={24} dark /></a>
           <p>Alla lediga hyresrätter i Helsingborg, och vilka du kan få.</p>
         </div>
         <nav aria-label="För dig som söker">

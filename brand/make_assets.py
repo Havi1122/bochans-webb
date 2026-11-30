@@ -4,12 +4,12 @@ import json, subprocess, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from PIL import Image
-from logo import Font, mark, wordmark_svg, icon_svg, icon_parts, num, INK, PAPER, DOT
+from logo import Font, mark, wordmark_svg, icon_svg, icon_parts, num, INK, PAPER, DOT, DOT_DARK
 
 # Loggans utseende: "bochans." i Inter Tight ExtraBold med en punkt i färg, appikonen "b."
 FONT = "node_modules/@fontsource/inter-tight/files/inter-tight-latin-800-normal.woff2"
 STYLE = dict(tracking=-0.02)
-ICON = dict(text="b", fill=0.48, **STYLE)
+ICON = dict(text="b", fill=0.48, dot_color=DOT_DARK, **STYLE)
 
 ROOT = Path(__file__).resolve().parent.parent
 P, B = ROOT / "public", ROOT / "brand"
@@ -25,14 +25,15 @@ vb = " ".join(num(v) for v in (x1 - pad, y1 - pad, x2 - x1 + 2 * pad, y2 - y1 + 
 ratio = (x2 - x1 + 2 * pad) / (y2 - y1 + 2 * pad)
 id_, (icx, icy, ir), it = icon_parts(f, **ICON)
 (ROOT / "src/brand.jsx").write_text(f"""// Skapad av brand/make_assets.py – ändra där, inte här.
-const DOT = "{DOT}";
+const DOT = "{DOT}";       // punkten på ljus botten
+const DOT_DARK = "{DOT_DARK}";  // punkten på mörk botten
 
-// "bochans." – bokstäverna får textfärgen (currentColor), punkten är alltid i färg.
-export function Wordmark({{ height = 28, title = "Bochans", className = "wordmark" }}) {{
+// "bochans." – bokstäverna får textfärgen (currentColor), punkten är sandfärgad. dark = loggan står på mörk botten.
+export function Wordmark({{ height = 28, title = "Bochans", className = "wordmark", dark = false }}) {{
   return (
     <svg className={{className}} viewBox="{vb}" height={{height}} width={{Math.round(height * {ratio:.4f})}} role="img" aria-label={{title}}>
       <path fill="currentColor" d="{d}" />
-      <circle fill={{DOT}} cx="{num(cx)}" cy="{num(cy)}" r="{num(r)}" />
+      <circle fill={{dark ? DOT_DARK : DOT}} cx="{num(cx)}" cy="{num(cy)}" r="{num(r)}" />
     </svg>
   );
 }}
@@ -44,7 +45,7 @@ export function AppIcon({{ size = 36, className = "mark" }}) {{
       <rect width="100" height="100" rx="22.5" fill="{INK}" />
       <g transform="{it}">
         <path fill="{PAPER}" d="{id_}" />
-        <circle fill={{DOT}} cx="{num(icx)}" cy="{num(icy)}" r="{num(ir)}" />
+        <circle fill={{DOT_DARK}} cx="{num(icx)}" cy="{num(icy)}" r="{num(ir)}" />
       </g>
     </svg>
   );
@@ -53,7 +54,7 @@ export function AppIcon({{ size = 36, className = "mark" }}) {{
 
 # 2) Logga som filer
 (B / "wordmark.svg").write_text(wordmark_svg(f, **STYLE)[0])
-(B / "wordmark-vit.svg").write_text(wordmark_svg(f, ink=PAPER, **STYLE)[0])
+(B / "wordmark-vit.svg").write_text(wordmark_svg(f, ink=PAPER, dot_color=DOT_DARK, **STYLE)[0])
 (B / "icon-master.svg").write_text(icon_svg(f, full=True, **ICON))      # fyrkantig: iOS/Android rundar själva
 (B / "icon-rounded.svg").write_text(icon_svg(f, **ICON))
 png(icon_svg(f, full=True, **ICON), "/tmp/i1024.png", 1024)
