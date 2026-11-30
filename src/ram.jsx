@@ -15,7 +15,7 @@ export function Header({ hem = "", here = "" }) {
   return (
     <header className={"hdr" + (up ? " is-up" : "")}>
       <div className="hdr-in">
-        <a className="logo" href={hem ? "/" : "#top"} aria-label="Lediq, till startsidan"><Wordmark height={24} /></a>
+        <a className="logo" href={hem ? "/" : "#top"} aria-label="Lediq, till startsidan"><Wordmark height={28} /></a>
         <nav className="nav" aria-label="Huvudmeny">
           <a href={hem + "#lediga"}>Lediga lägenheter</a>
           <a href="/hyresvardar/" {...cur("vardar")}>Hyresvärdar</a>
@@ -35,7 +35,7 @@ export function Footer({ hem = "" }) {
     <footer className="foot" id="meny">
       <div className="wrap foot-grid">
         <div className="foot-brand">
-          <a className="logo" href={hem ? "/" : "#top"} aria-label="Lediq, till startsidan"><Wordmark height={24} dark /></a>
+          <a className="logo" href={hem ? "/" : "#top"} aria-label="Lediq, till startsidan"><Wordmark height={28} dark /></a>
           <p>Lediga hyresrätter i Helsingborg, och vilka du kan få.</p>
         </div>
         <nav aria-label="För dig som söker">
