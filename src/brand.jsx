@@ -1,8 +1,8 @@
 // Skapad av brand/make_assets.py – ändra där, inte här.
-const DOT = "#121212";       // punkten på ljus botten
-const DOT_DARK = "#FFFFFF";  // punkten på mörk botten
+const DOT = "#B7B1A6";       // punkten på ljus botten
+const DOT_DARK = "#CFCAC1";  // punkten på mörk botten
 
-// "Bochans." – bokstäverna får textfärgen (currentColor), punkten är svart, och vit när loggan står på mörk botten. dark = loggan står på mörk botten.
+// "Bochans." – bokstäverna får textfärgen (currentColor), punkten har sidans sandton, ljusare när loggan står på mörk botten. dark = loggan står på mörk botten.
 export function Wordmark({ height = 28, title = "Bochans", className = "wordmark", dark = false }) {
   return (
     <svg className={className} viewBox="2.6 -74.25 422.84 76.78" height={height} width={Math.round(height * 5.5072)} role="img" aria-label={title}>

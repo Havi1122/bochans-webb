@@ -28,7 +28,7 @@ id_, (icx, icy, ir), it = icon_parts(f, **ICON)
 const DOT = "{DOT}";       // punkten på ljus botten
 const DOT_DARK = "{DOT_DARK}";  // punkten på mörk botten
 
-// "Bochans." – bokstäverna får textfärgen (currentColor), punkten är svart, och vit när loggan står på mörk botten. dark = loggan står på mörk botten.
+// "Bochans." – bokstäverna får textfärgen (currentColor), punkten har sidans sandton, ljusare när loggan står på mörk botten. dark = loggan står på mörk botten.
 export function Wordmark({{ height = 28, title = "Bochans", className = "wordmark", dark = false }}) {{
   return (
     <svg className={{className}} viewBox="{vb}" height={{height}} width={{Math.round(height * {ratio:.4f})}} role="img" aria-label={{title}}>
