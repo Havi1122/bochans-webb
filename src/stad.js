@@ -205,7 +205,7 @@ export function createCity({ canvas, media, scene, ink, photo, depth, onFrame })
     st.ty = ease(st.ty, st.tyTo, 3);
     st.sc = ease(st.sc, st.scTo, 8);
     for (const l of L) {
-      l.r = ease(l.r, l.tr, l.tr > l.r ? 2.4 : 3.6);
+      l.r = ease(l.r, l.tr, l.tr > l.r ? 3.2 : 4.4);
       l.a = ease(l.a, l.ta, 5);
       if (l.follow) { l.u = ease(l.u, l.tu, 9); l.v = ease(l.v, l.tv, 9); }
     }

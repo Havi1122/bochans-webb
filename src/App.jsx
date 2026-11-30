@@ -193,12 +193,13 @@ function useNarrow() {
   return narrow;
 }
 
+const FEED_MS = 3400; // så länge varje exempel visas
 // Bläddrar mellan nålarna så länge hjälten syns och ingen håller på med något i den.
 function useFeed(active, count) {
   const [k, setK] = useState(0);
   useEffect(() => {
     if (!active || count < 2) return undefined;
-    const t = setTimeout(() => setK((x) => (x + 1) % count), 5200);
+    const t = setTimeout(() => setK((x) => (x + 1) % count), FEED_MS);
     return () => clearTimeout(t);
   }, [active, k, count]);
   return [k % Math.max(1, count), setK];
