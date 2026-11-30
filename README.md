@@ -6,7 +6,7 @@ Alla lediga hyresrätter i Helsingborg, och vilka du kan få. Sajten ligger på 
 
 - `src/` – sidan (React). `App.jsx` är innehållet, `styles.css` utseendet och `stad.js` ritar staden på startsidan.
 - `public/` – ikoner, delningsbild, manifest och 404-sida. Kopieras rakt in i sajten.
-- `brand/` – loggan ("bochans." i Inter Tight ExtraBold med en punkt i färg) och app-ikonen "b." som SVG och i 1024 px, plus skripten som ritar dem.
+- `brand/` – loggan ("Bochans." i Inter Tight ExtraBold med en punkt i färg) och app-ikonen "Bo." som SVG och i 1024 px, plus skripten som ritar dem.
   Kör `python3 brand/make_assets.py` och `python3 brand/og.py` efter en ändring i loggan.
 - `public/img/` – fotona på exempelannonserna och stadsbilderna till startsidan. Fotona kommer från Unsplash och används enligt Unsplash-licensen; id:n finns i `brand/foton.json`.
 - Staden på startsidan är en tuschteckning av Helsingborg som får fotots färger där det finns en ledig lägenhet, och som rör sig långsamt i djupled. Den ritas med WebGL i `src/stad.js`. Utan WebGL, eller med datasparläge på, visas teckningen som stillbild.
