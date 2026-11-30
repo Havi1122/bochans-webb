@@ -1,11 +1,13 @@
 // Hyresvärdarna Bochans hämtar lediga lägenheter från, och kraven de själva har publicerat.
 // Allt här kommer från värdens egen sida: `kalla` är sidan och `kollad` dagen vi senast läste den.
 // Filen används av hämtaren (scripts/hamta.mjs), av sajten och av sidorna om värdarna.
+// `bilder` är bara true för värdar som uttryckligen har sagt ja till att vi visar deras bilder. Sätt den till false så försvinner de.
 
 export const VARDAR = [
   {
     id: "helsingborgshem", kod: "hbg", namn: "Helsingborgshem", typ: "Kommunalt bostadsbolag",
     host: "https://helsingborgshem.se", system: "arena",
+    bilder: true,   // värden har sagt ja till att vi visar annonsens bild (besked 30 november 2026)
     ledigt: "https://helsingborgshem.se/ledigt/lagenhet",
     registrera: "https://helsingborgshem.se/mina-sidor/registrering-sokande",
     kalla: "https://helsingborgshem.se/artikel/sa-soker-du-bostad", kollad: "2026-11-30",
@@ -19,6 +21,7 @@ export const VARDAR = [
   {
     id: "heimstaden", kod: "hei", namn: "Heimstaden", typ: "Privat fastighetsbolag",
     host: "https://mitt.heimstaden.com", system: "arena",
+    bilder: true,   // värden har sagt ja till att vi visar annonsens bild (besked 30 november 2026)
     ledigt: "https://mitt.heimstaden.com/ledigt/lagenhet",
     registrera: "https://mitt.heimstaden.com/mina-sidor/registreringstyp",
     kalla: "https://heimstaden.com/se/blanketter/uthyrningspolicy/", kollad: "2026-11-30",
@@ -31,6 +34,7 @@ export const VARDAR = [
   {
     id: "brinova", kod: "bri", namn: "Brinova", typ: "Privat fastighetsbolag",
     host: "https://marknad.brinova.se", system: "arena",
+    bilder: true,   // värden har sagt ja till att vi visar annonsens bild (besked 30 november 2026)
     ledigt: "https://www.brinova.se/lagenheter/",
     registrera: "https://marknad.brinova.se/mina-sidor/logga-in",
     kalla: "https://www.brinova.se/uthyrningspolicy/", kollad: "2026-11-30",
@@ -43,6 +47,7 @@ export const VARDAR = [
   {
     id: "jefast", kod: "jef", namn: "Jefast", typ: "Privat fastighetsbolag",
     host: "https://www.jefast.se", system: "arena",
+    bilder: true,   // värden har sagt ja till att vi visar annonsens bild (besked 30 november 2026)
     ledigt: "https://www.jefast.se/ledigt/bostad",
     registrera: "https://www.jefast.se/mina-sidor/registrering-sokande",
     kalla: "https://www.jefast.se/artikel/uthyrningspolicy", kollad: "2026-11-30",

@@ -7,8 +7,10 @@ Lediga hyresrätter i Helsingborg, och vilka du kan få. Sajten ligger på [boch
 **Annonserna**
 
 - `scripts/hamta.mjs` läser listan över lediga lägenheter på hyresvärdarnas egna sidor och skriver `data/annonser.json`.
-  Vi tar fakta (adress, rum, yta, hyra, datum, läge) och länken till värdens annons. Värdens bilder och texter tar vi inte.
+  Vi tar fakta (adress, rum, yta, hyra, datum, läge) och länken till värdens annons. Värdens texter tar vi inte.
   Hämtaren presenterar sig som `BochansBot`, följer robots.txt och läser en sida per värd och körning.
+  För värdar som har sagt ja till bilder (`bilder: true` i `src/vardar.mjs`) läser den också varje ny annons sida en gång
+  och noterar vilken bild sidan anger som förhandsbild. Bilden kopieras inte: sajten visar den direkt från värdens server.
 - `src/vardar.mjs` är registret över värdarna: var listan finns och vilka krav värden själv har publicerat, med källa och datum.
   En ny värd som kör samma system (Vitec Arena) läggs till med en post här.
 - `.github/workflows/hamta.yml` kör hämtaren två gånger om dagen, sparar `data/annonser.json` om något har ändrats och publicerar sajten.
@@ -32,7 +34,8 @@ Lediga hyresrätter i Helsingborg, och vilka du kan få. Sajten ligger på [boch
   - Nålarnas lägen står i `PINS` i `src/App.jsx`, som andelar av stadsbilden. En nål visas bara när det finns något ledigt i stadsdelen.
   - Teckningen (`stad-linje`), fotot (`stad-foto`) och djupkartan (`stad-djup`) tas fram ur samma flygfoto av `brand/stad.py`.
     Skriptet behöver PyTorch, ONNX Runtime och två öppna modeller som inte ligger i repot; vilka står överst i filen. Fotots id finns i `brand/foton.json`.
-- Varje annons får en tecknad kvartersbild med huset utmärkt, i stället för värdens foton. Den ritas av `scripts/karta.mjs` vid bygget.
+- Varje annons får en tecknad kvartersbild med huset utmärkt. Den visas som lägesbild i annonsen, och i stället för foto där
+  värden inte har sagt ja till bilder eller bilden inte går att ladda. Den ritas av `scripts/karta.mjs` vid bygget.
   - Kartdatan ligger i `data/karta.json` och kommer från OpenStreetMap (© OpenStreetMap-bidragsgivare, ODbL).
     Den packas av `scripts/kartdata.py` ur rådata hämtad med Overpass, och behöver bara göras om när staden har byggts om.
 

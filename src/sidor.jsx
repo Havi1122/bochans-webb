@@ -459,17 +459,18 @@ function Om() {
       <p>Annonserna kommer från hyresvärdarnas egna sidor. Två gånger om dagen läser vi listan över lediga lägenheter hos {lista(VARDAR.map((v) => v.namn))}, alltså samma lista som värdens egen sida visar. Senast lästes den {LAST}.</p>
       <ul>
         <li><b>Det vi visar</b> är fakta: adress, antal rum, yta, hyra, inflyttningsdag, sista dag och hur lägenheten hyrs ut. Varje annons länkar till värdens egen annons, och det är där du söker.</li>
-        <li><b>Det vi inte tar</b> är värdens bilder och beskrivande texter. De är värdens, och finns kvar i värdens annons.</li>
+        <li><b>Bilderna</b> är värdarnas egna. Från värdar som har sagt ja visar vi annonsens första bild, och den laddas direkt från värdens server. Fler bilder finns i värdens annons.</li>
+        <li><b>Det vi inte tar</b> är värdens beskrivande texter. De finns kvar i värdens annons.</li>
         <li><b>När annonsen försvinner hos värden</b> försvinner den hos oss vid nästa läsning.</li>
         <li><b>Roboten heter BochansBot.</b> Den läser en sida per värd och tillfälle och följer värdens robots.txt.</li>
       </ul>
 
       <h2 id="bedomning">Så gör vi bedömningen</h2>
       <p>Du fyller i din inkomst och din kötid. Vi jämför med de krav varje värd har publicerat och sätter en av fyra bedömningar på varje lägenhet: du kvalar in, utan kö, kräver kötid eller utom räckhåll. Det är en vägledning. Värden gör sin egen prövning, till exempel med kreditupplysning och referenser, och vet saker om dig som vi inte gör.</p>
-      <p>Dina uppgifter sparas bara i din egen webbläsare. De skickas inte till oss.</p>
+      <p>Dina uppgifter sparas bara i din egen webbläsare. De skickas inte till oss. Bilderna i annonserna hämtar din webbläsare från värdens server, på samma sätt som när du besöker värdens egen sida.</p>
 
       <h2 id="bilderna">Bilderna</h2>
-      <p>Varje annons har en tecknad bild av kvarteret, med huset utmärkt. Bilden ritas av öppna kartdata från <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> (© OpenStreetMap-bidragsgivare, licens ODbL). Husets läge kommer från värdens annons och husens höjd är uppskattad, så se bilden som en skiss över läget och inte som en ritning.</p>
+      <p>Fotona kommer från värdarnas annonser och visas med deras tillstånd. Varje annons har också en tecknad bild av kvarteret, med huset utmärkt. Teckningen ritas av öppna kartdata från <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> (© OpenStreetMap-bidragsgivare, licens ODbL). Husets läge kommer från värdens annons och husens höjd är uppskattad, så se teckningen som en skiss över läget och inte som en ritning.</p>
 
       <h2 id="for-hyresvardar">För hyresvärdar</h2>
       <p>Vi visar dina lediga lägenheter med dina krav och skickar den som söker vidare till din egen annons. Det kostar ingenting, och du behåller ditt system och dina regler.</p>

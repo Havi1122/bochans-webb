@@ -33,9 +33,14 @@ export const HOMES = DATA.hem.map((h) => {
     inflytt: h.inflytt, upplagd: h.upplagd || h.sedd, sista: h.sista,
     kind: URVAL_KIND[h.urval] || "urval", student: !!h.student, senior: !!h.senior, max25: !!h.max25,
     feat: h.finns || [],
+    // Bildens id hos värden. Finns bara när värden har sagt ja till bilder och annonsen har en.
+    foto: v.bilder && h.foto ? h.foto.g : null,
     alt: `Tecknad bild av kvarteret runt ${h.gata}, med huset utmärkt`,
   };
 });
+
+// Adressen till annonsens bild hos värden, i den storlek vi ber om. Bilden laddas direkt från värdens server.
+export const fotoUrl = (h, w, hgt) => `${VARD[h.vard].host}/Content/ImageUrl?guid=${h.foto}&width=${w}&height=${hgt}&crop=True&extension=.jpg`;
 
 // Det som beror på vilken dag det är räknas ut här, så att sidan kan visa rätt även när den byggdes i går.
 export const idag = (h, dag) => ({

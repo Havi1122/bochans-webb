@@ -3,7 +3,7 @@ import { motion, AnimatePresence, MotionConfig, LayoutGroup, useInView, useReduc
 import { Wordmark, AppIcon } from "./brand.jsx";
 import { createCity, loadImage, FOCUS } from "./stad.js";
 import { Header, Footer } from "./ram.jsx";
-import { kr, norm, HOMES, BYGGD, KOLLAD, tid, datum, idagISO, aktuella, ST, canGet, rank, match, omraden, VARD, VARDAR } from "./hem.js";
+import { kr, norm, HOMES, BYGGD, KOLLAD, tid, datum, idagISO, aktuella, ST, canGet, rank, match, omraden, fotoUrl, VARD, VARDAR } from "./hem.js";
 
 const EASE = [0.22, 1, 0.36, 1];
 const MotionOn = createContext(false);
@@ -50,12 +50,29 @@ function Chip({ s, n }) {
   );
 }
 
-/* ---------- annonsens bild: kvarteret tecknat, med huset utmärkt (ritas av scripts/karta.mjs) ---------- */
-// Värdarnas foton är deras. Vi ritar läget i stället, och fotona finns kvar i värdens annons.
-function Photo({ h, eager = false }) {
+/* ---------- annonsens bild ---------- */
+// Har värden sagt ja visar vi annonsens egen bild, laddad direkt från värdens server (vi kopierar den inte).
+// Saknas bilden, eller går den inte att ladda, visar vi vår teckning av kvarteret (ritas av scripts/karta.mjs).
+const FOTO = { liten: [192, 192], kort: [480, 360], stor: [960, 640] };
+function useFoto(h) {
+  const ref = useRef(null);
+  const [fel, setFel] = useState(false);
+  // En bild som gick sönder innan sidan vaknade till liv ger ingen händelse, så den kontrolleras här.
+  useEffect(() => { const i = ref.current; setFel(!!(i && i.complete && i.naturalWidth === 0)); }, [h.id]);
+  return { ref, visa: !!h.foto && !fel, onError: () => setFel(true) };
+}
+const fotoAlt = (h) => `Bild från ${h.host}s annons för ${h.title}`;
+const Teckning = ({ h, eager }) => (
+  <img className="photo" src={`/karta/${h.id}.svg`} width="640" height="427" alt={h.alt}
+    loading={eager ? "eager" : "lazy"} decoding="async" draggable="false" />
+);
+function Photo({ h, eager = false, size = "kort" }) {
+  const f = useFoto(h);
+  if (!f.visa) return <Teckning h={h} eager={eager} />;
+  const [w, hgt] = FOTO[size];
   return (
-    <img className="photo" src={`/karta/${h.id}.svg`} width="640" height="427" alt={h.alt}
-      loading={eager ? "eager" : "lazy"} decoding="async" draggable="false" />
+    <img ref={f.ref} className="photo" src={fotoUrl(h, w, hgt)} width={w} height={hgt} alt={fotoAlt(h)}
+      loading={eager ? "eager" : "lazy"} decoding="async" draggable="false" onError={f.onError} />
   );
 }
 
@@ -309,7 +326,7 @@ function FloatCard({ h, onOpen, onHold }) {
         initial={{ opacity: 0, y: 18, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: -10, transition: { duration: 0.18 } }}
         transition={{ delay, type: "spring", stiffness: 260, damping: 24 }}>
-        <div className="ph float-ph"><Photo h={h} eager />{h.fresh === 0 && <span className="lc-new">Ny i dag</span>}</div>
+        <div className="ph float-ph"><Photo h={h} eager size="liten" />{h.fresh === 0 && <span className="lc-new">Ny i dag</span>}</div>
         <div className="float-body">
           <Chip s={h.s} />
           <b className="float-t"><a className="lc-link" href={"#annons-" + h.id} onClick={(e) => { e.preventDefault(); onOpen(h.id); }}>{h.title}</a></b>
@@ -595,10 +612,13 @@ function ChanceBox({ h, prof, onEdit }) {
 }
 
 function Plats({ h }) {
+  const f = useFoto(h);
   return (
     <figure className="gal gal-map">
-      <img src={`/karta/${h.id}.svg`} width="640" height="427" alt={h.alt} decoding="async" draggable="false" />
-      <figcaption>Teckningen visar läget. Bilder på lägenheten finns hos {h.host}.</figcaption>
+      {f.visa
+        ? <img ref={f.ref} src={fotoUrl(h, ...FOTO.stor)} width={FOTO.stor[0]} height={FOTO.stor[1]} alt={fotoAlt(h)} decoding="async" draggable="false" onError={f.onError} />
+        : <img src={`/karta/${h.id}.svg`} width="640" height="427" alt={h.alt} decoding="async" draggable="false" />}
+      <figcaption>{f.visa ? `Bild från ${h.host}. Fler bilder finns i värdens annons.` : `Teckningen visar läget. Bilder på lägenheten finns hos ${h.host}.`}</figcaption>
     </figure>
   );
 }
@@ -697,10 +717,16 @@ function ListingView({ h, prof, saved, onSave, onClose, onEdit }) {
           <dl className="lv-facts">
             {facts.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}
           </dl>
+          {h.foto && (
+            <>
+              <h3 className="lv-h">Läget</h3>
+              <figure className="lv-plats"><Teckning h={h} /></figure>
+            </>
+          )}
           <div className="lv-more">
             <a className="btn btn-line btn-s" href={`/hyresvardar/${h.vard}/`}>Så hyr {h.host} ut</a>
           </div>
-          <p className="small lv-sample">Fakta från {h.host}s annons, senast läst {tid(KOLLAD)}. Bilder, planlösning och hela beskrivningen finns hos värden, och det är värdens annons som gäller.</p>
+          <p className="small lv-sample">Fakta{h.foto ? " och bild" : ""} från {h.host}s annons, senast läst {tid(KOLLAD)}. {h.foto ? "Fler bilder" : "Bilder"}, planlösning och hela beskrivningen finns hos värden, och det är värdens annons som gäller.</p>
         </div>
         <div className="lv-cta">
           <p className="lv-note" role="status" aria-live="polite">{note}</p>
@@ -779,8 +805,8 @@ function Landlords({ h }) {
     <section className="band band-tint" id="vardar" aria-labelledby="h-vard">
       <div className="wrap split split-rev">
         {h && (
-          <Reveal className="listing" role="img" aria-label="Så visas en annons hos Bochans: läget, värdens krav och en länk till värdens egen annons">
-            <div className="ph ph-xl"><Photo h={h} /></div>
+          <Reveal className="listing" role="img" aria-label="Så visas en annons hos Bochans: bilden, värdens krav och en länk till värdens egen annons">
+            <div className="ph ph-xl"><Photo h={h} size="stor" /></div>
             <div><Chip s={h.s} /><h3>{h.title}</h3><p className="meta">{h.area} · {h.rooms} rum · {h.m2} m² · Inflytt {h.move}</p></div>
             <dl className="reqs">
               <div><dt>Hyra</dt><dd>{kr(h.rent)}</dd></div>
@@ -813,7 +839,7 @@ const QA = [
   ["Var kommer annonserna ifrån?", "Från värdarnas egna sidor, som vi läser varje dag. Vi visar fakta och länkar till värdens annons, där bilderna och hela beskrivningen finns."],
   ["Hur vet ni om jag kvalar in?", "Du fyller själv i inkomst och kötid, och vi jämför med de krav värden har publicerat. Det är en vägledning. Värden gör alltid sin egen bedömning, till exempel med en kreditupplysning."],
   ["Vilka värdar är med?", `Just nu ${VARDAR.map((v) => v.namn).join(", ").replace(/, ([^,]*)$/, " och $1")}. Målet är alla i Helsingborg, även värden med tio lägenheter, och vi fyller på efter hand.`],
-  ["Varför finns det inga foton?", "Fotona är värdarnas, och vi har inte bett om lov att visa dem. Därför ritar vi kvarteret i stället, så att du ser var lägenheten ligger. Fotona finns i värdens annons."],
+  ["Var kommer bilderna ifrån?", "Från värdarnas egna annonser, med deras tillstånd. Vi visar annonsens första bild, och resten finns hos värden. Saknas en bild ritar vi kvarteret i stället, så att du ser var lägenheten ligger."],
   ["När kommer bevakningen?", "Vi bygger den nu. Då får du ett mejl när något som passar dig blir ledigt. Tills dess läser vi värdarnas sidor två gånger om dagen, så listan är färsk."],
   ["Kommer fler städer?", "Ja, men först ska det fungera riktigt bra i Helsingborg."],
 ];

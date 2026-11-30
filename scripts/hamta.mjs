@@ -1,8 +1,10 @@
 // Hämtar lediga lägenheter i Helsingborg från hyresvärdarnas egna sidor och skriver data/annonser.json.
 //
 // Vad vi tar: fakta (adress, rum, yta, hyra, datum, läge) och länken till värdens annons.
-// Vad vi inte tar: värdens bilder och beskrivande texter. De är värdens, och den som vill se dem klickar sig dit.
-// Vi läser varje värds lista en gång per körning, säger vilka vi är i User-Agent och följer robots.txt.
+// Bilder: bara från värdar som har sagt ja (bilder: true i src/vardar.mjs). Då noterar vi vilken bild annonssidan själv
+// anger som förhandsbild (og:image). Bilden kopieras inte: sajten visar den direkt från värdens server.
+// Vad vi inte tar: värdens beskrivande texter och övriga bilder. De finns kvar i värdens annons.
+// Vi läser varje värds lista en gång per körning och varje ny annons sida en gång, säger vilka vi är i User-Agent och följer robots.txt.
 //
 //   node scripts/hamta.mjs            hämtar och skriver filerna
 //   node scripts/hamta.mjs --torr     hämtar och skriver ut en sammanfattning, utan att ändra något
@@ -27,10 +29,16 @@ async function hamta(url, { json = false, ms = 45000 } = {}) {
 }
 
 // robots.txt: får vi läsa sökvägen? Saknas filen (eller är den en vanlig webbsida) finns inga regler att följa.
+const robotsMinne = new Map();
 async function robotsTillater(origin, path) {
-  let r;
-  try { r = await hamta(origin + "/robots.txt", { ms: 20000 }); } catch { return true; }
-  if (!r.ok || /^\s*</.test(r.text) || !/text\/plain/i.test(r.typ)) return true;
+  if (!robotsMinne.has(origin)) {
+    let t = null;
+    try { const r = await hamta(origin + "/robots.txt", { ms: 20000 }); if (r.ok && !/^\s*</.test(r.text) && /text\/plain/i.test(r.typ)) t = r.text; } catch { /* ingen fil, inga regler */ }
+    robotsMinne.set(origin, t);
+  }
+  const text = robotsMinne.get(origin);
+  if (text === null) return true;
+  const r = { text };
   let aktiv = false, egen = false; const regler = { alla: [], egna: [] };
   for (const rad of r.text.split(/\r?\n/)) {
     const m = rad.replace(/#.*/, "").match(/^\s*([A-Za-z-]+)\s*:\s*(.*?)\s*$/);
@@ -121,6 +129,24 @@ async function stadsdel(h, minne) {
   return minne[key];
 }
 
+// Annonsens bild: den som värdens egen annonssida anger som förhandsbild (og:image), alltså den som syns när någon delar länken.
+// Svarar { g } med bildens id, null om sidan inte har någon bild och undefined om sidan inte gick att läsa (då provar vi nästa gång).
+async function forhandsbild(h, v) {
+  if (!(await robotsTillater(v.host, new URL(h.url).pathname))) return null;
+  await sov(400);
+  let r;
+  try { r = await hamta(h.url, { ms: 30000 }); } catch { return undefined; }
+  if (!r.ok) return undefined;
+  for (const m of r.text.matchAll(/<meta\b[^>]*>/gi)) {
+    if (!/property=["']og:image["']/i.test(m[0])) continue;
+    const c = m[0].match(/content=["']([^"']+)["']/i);
+    if (!c || !/\/Content\/ImageUrl\?/i.test(c[1])) continue; // loggan ligger på en annan adress och hoppas över
+    const g = new URL(c[1].replace(/&amp;/g, "&")).searchParams.get("guid");
+    if (g && /^[0-9a-f-]{36}$/i.test(g)) return { g: g.toLowerCase() };
+  }
+  return null;
+}
+
 const forr = existsSync(UT) ? JSON.parse(readFileSync(UT, "utf8")) : { hem: [], platser: {} };
 const forrHem = new Map((forr.hem || []).map((h) => [h.id, h]));
 const platser = { ...(forr.platser || {}) };
@@ -132,12 +158,20 @@ for (const v of VARDAR) {
   const s = (status.kallor[v.id] = { ok: false, antal: 0 });
   try {
     const nya = await SYSTEM[v.system](v);
+    let bilder = 0;
     for (const h of nya) {
       if (!h.omrade && h.lat) h.omrade = await stadsdel(h, platser);
-      h.sedd = forrHem.get(h.id)?.sedd || idag; // första dagen vi såg annonsen
+      const f = forrHem.get(h.id);
+      h.sedd = f?.sedd || idag; // första dagen vi såg annonsen
+      if (v.bilder) {
+        // Annonssidan läses en gång, första gången vi ser annonsen.
+        if (f && "foto" in f) h.foto = f.foto;
+        else { const b = await forhandsbild(h, v); if (b !== undefined) h.foto = b; }
+        if (h.foto) bilder++;
+      }
     }
     hem.push(...nya); s.ok = true; s.antal = nya.length;
-    console.log(`${v.namn}: ${nya.length} lediga i Helsingborg`);
+    console.log(`${v.namn}: ${nya.length} lediga i Helsingborg${v.bilder ? `, ${bilder} med bild` : ""}`);
   } catch (e) {
     // Värdens sida svarade inte. Behåll det vi hade, men högst tre dygn.
     const kvar = (forr.hem || []).filter((h) => h.vard === v.id && forr.uppdaterad && NU - new Date(forr.uppdaterad) < 72 * 3600e3);
