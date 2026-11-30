@@ -61,7 +61,7 @@ function avstand(pts, x, y) { // kortaste avståndet från punkten till husets k
 
 // Färgerna är sajtens egna: papper, tusch och den grå-beige skalan.
 const INK = "#121212", WALL = "#E2DED7", ROOF = "#FFFFFF", STREET = "#F1EFEA", GREEN = "#E9E6DF", WATER = "#DAD6CE";
-const HOME_ROOF = "#B7B1A6", HOME_WALL = "#948D82";
+const HOME_ROOF = "#FFC72C", HOME_WALL = "#E0A800";   // solgult: huset som annonsen gäller
 const TILT = 0.6;      // hur mycket marken trycks ihop: vi ser staden snett från söder
 const WIDTHS = [15, 11, 8, 4.5]; // gatornas bredd i meter, efter klass
 
@@ -123,6 +123,6 @@ export function kartbild(lat, lng, { w = 640, h = 427, meter = 330 } = {}) {
   kartbild.traff = hem ? (inne(hem.pts, cx, cy) ? "i huset" : "nära") : "ingen";
   // Nålen: samma som på startsidans stadsbild.
   const [tx, ty] = top;
-  const nal = `<path d="M${n(tx)} ${n(ty)}V${n(ty - 30)}" stroke="${INK}" stroke-width="1.6" stroke-linecap="round"/><circle cx="${n(tx)}" cy="${n(ty - 36)}" r="7.5" fill="${INK}"/><circle cx="${n(tx)}" cy="${n(ty - 36)}" r="2.6" fill="#fff"/>`;
+  const nal = `<path d="M${n(tx)} ${n(ty)}V${n(ty - 30)}" stroke="${INK}" stroke-width="1.6" stroke-linecap="round"/><circle cx="${n(tx)}" cy="${n(ty - 36)}" r="7" fill="${HOME_ROOF}" stroke="${INK}" stroke-width="1.6"/><circle cx="${n(tx)}" cy="${n(ty - 36)}" r="2.2" fill="${INK}"/>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><style>path{stroke-linejoin:round}.w,.r,.W,.R{stroke:${INK}}.w{fill:${WALL};stroke-width:.7}.r{fill:${ROOF};stroke-width:.8}.W{fill:${HOME_WALL};stroke-width:1.1}.R{fill:${HOME_ROOF};stroke-width:1.4}</style><defs><filter id="t" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g filter="url(#t)">${out.join("")}</g>${nal}</svg>`;
 }

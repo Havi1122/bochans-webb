@@ -2,10 +2,10 @@
    IDEA the question first: income and queue time go in the hero, and every listing answers with Bochans' chance label
    PICTURE Helsingborg from above (Kärnan, the rooftops, Öresund) as a pen drawing on the page's own white, no frame; real photo colour blooms only where a listing is free, and under the cursor
    LISTINGS no landlord photos: each listing gets its own block drawn from above in the same ink, with its house in the page's sand tone and a pin
-   COLOUR a monochrome interface (white, warm greys, near-black); colour appears only where something is free
+   COLOUR a monochrome interface (white, warm greys, near-black) with one accent, sun yellow (--sol): the logo dot, the pins, the listing's house and "Du kvalar in". It marks what is free and what you can get, nothing else
    TYPE Inter Tight 600 for headings, Inter for everything else (the UI/UX Pro Max Minimal Swiss pairing)
-   LAYOUT laptop: title, sub and a pill search bar over the drawing's empty sky, the city rising along the bottom, a listing card floating top right; then a 3-column grid; phone: stacked, 1 column */
-:root{color-scheme:light;--c0:#FAFAF9;--c1:#F3F3F0;--c2:#EBEAE6;--c3:#E2DED7;--c4:#CFCAC1;--c5:#B7B1A6;--c6:#948D82;--ink:#121212;--ink2:#55524C;--line:#E6E3DE;--bad:#A4161A;--fd:"Inter Tight","Inter",ui-sans-serif,system-ui,sans-serif;--ft:"Inter",ui-sans-serif,system-ui,sans-serif}
+   LAYOUT laptop: title, sub and a pill search bar on white, the city beginning right under them, a listing card floating top right; then a 3-column grid; phone: stacked, 1 column */
+:root{color-scheme:light;--c0:#FAFAF9;--c1:#F3F3F0;--c2:#EBEAE6;--c3:#E2DED7;--c4:#CFCAC1;--c5:#B7B1A6;--c6:#948D82;--ink:#121212;--ink2:#55524C;--line:#E6E3DE;--bad:#A4161A;--sol:#FFC72C;--sol2:#E0A800;--fd:"Inter Tight","Inter",ui-sans-serif,system-ui,sans-serif;--ft:"Inter",ui-sans-serif,system-ui,sans-serif}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
@@ -47,7 +47,7 @@ legend{padding:0;font-weight:600;font-size:14px}
 /* etiketter och bilder */
 .chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border-radius:999px;font-size:13px;font-weight:600;line-height:1;white-space:nowrap}
 .chip b{font-weight:700;margin-left:2px}
-.st-ja{background:var(--ink);color:#fff}
+.st-ja{background:var(--sol);color:var(--ink)}
 .st-forst{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
 .st-ko{background:var(--c2);color:var(--ink)}
 .st-nej{background:rgba(255,255,255,.92);color:var(--ink2);border:1.5px dashed var(--c6)}
@@ -73,13 +73,13 @@ legend{padding:0;font-weight:600;font-size:14px}
 /* hero: staden är en tuschteckning direkt på sidans vita botten, utan ram. Riktig färg finns bara där det finns en ledig lägenhet. */
 .hero{padding:0 max(5vw,16px)}
 /* --cw kortets bredd, --m marginalen ut till fönsterkanten. Stadsbilden är bredare än kortet och löper ut i marginalen. */
-.hero-card{--cw:min(1240px,100vw - 2 * max(5vw,16px));--m:calc((100vw - var(--cw)) / 2);--sw:calc(var(--cw) * 1.2);--sx:calc(var(--m) - var(--cw) * .08);--sdrop:16%;position:relative;isolation:isolate;max-width:1240px;min-height:clamp(600px,50vw,700px);margin-inline:auto}
+.hero-card{--cw:min(1240px,100vw - 2 * max(5vw,16px));--m:calc((100vw - var(--cw)) / 2);--sw:calc(var(--cw) * 1.2);--sx:calc(var(--m) - var(--cw) * .08);--sdrop:16%;position:relative;isolation:isolate;max-width:1240px;padding-bottom:calc(var(--cw) * .354 - 6px);margin-inline:auto}
 .hero-media{position:absolute;top:0;bottom:0;left:calc(-1 * var(--m));right:calc(-1 * var(--m));z-index:-1;overflow:hidden}
 .scene{position:absolute;left:var(--sx);bottom:0;width:var(--sw);aspect-ratio:2/1;transform:translateY(var(--sdrop))}
 .scene-ink{display:block;width:100%;height:100%;-webkit-user-select:none;user-select:none}
 .city-cv{position:absolute;inset:0;display:block;width:100%;height:100%;opacity:0;transition:opacity .8s ease}
 .city-cv.live{opacity:1}
-.hero-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#fff 0,rgba(255,255,255,0) 72px),radial-gradient(ellipse calc(var(--cw) * .66) 52% at calc(var(--m) + var(--cw) * .14) 12%,#fff 0,#fff 58%,rgba(255,255,255,0) 100%)}
+.hero-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#fff 0,rgba(255,255,255,0) 72px)}
 .pins{margin:0;padding:0;list-style:none;pointer-events:none}
 .pin{position:absolute;left:calc(var(--u) * 100%);top:calc(var(--v) * 100%);width:0;height:0}
 .pin.on{z-index:2}
@@ -87,12 +87,12 @@ legend{padding:0;font-weight:600;font-size:14px}
 .pin-l{position:absolute;left:0;bottom:17px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 12px;border-radius:999px;background:#fff;box-shadow:0 0 0 1.5px var(--ink),0 10px 20px -12px rgba(18,18,18,.5);font-size:14px;font-weight:600;white-space:nowrap;transition:background-color .25s,color .25s}
 .pin-l::before{content:"";position:absolute;inset:-8px -6px -24px}
 .pin-l::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:13px;margin-left:-.75px;background:var(--ink)}
-.pin-d{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--c5);box-shadow:0 0 0 2px #fff;transition:transform .25s}
+.pin-d{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--sol);box-shadow:0 0 0 1.5px var(--ink),0 0 0 3.5px #fff;transition:transform .25s}
 .pin.on .pin-l,.pin-a:hover .pin-l{background:var(--ink);color:#fff}
 .pin.on .pin-d{transform:scale(1.3)}
 .pin-a:focus-visible{outline:none}
 .pin-a:focus-visible .pin-l{outline:3px solid var(--ink);outline-offset:3px}
-.hero-copy{padding:clamp(24px,4.4vw,56px) 0 clamp(28px,5vw,64px);max-width:860px;pointer-events:none}
+.hero-copy{padding:clamp(24px,4.4vw,56px) 0 clamp(16px,2vw,28px);max-width:860px;pointer-events:none}
 .hero-copy>*{pointer-events:auto}
 .hero h1{max-width:17ch;font-size:clamp(38px,5.5vw,72px)}
 .hero-sub{margin-top:16px;max-width:50ch;font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:var(--ink2)}
@@ -102,7 +102,7 @@ legend{padding:0;font-weight:600;font-size:14px}
 .s-field:nth-child(2){flex:1.15}
 .s-field:nth-child(3){flex:.85}
 .s-unit{flex:none;font-size:14px;color:var(--ink2)}
-.hero-free{display:table;margin-top:12px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.92);font-size:14px;font-weight:500;color:var(--ink)}
+.hero-free{margin-top:14px;font-size:14px;font-weight:500;color:var(--ink2)}
 .s-lbl{font-size:13px;font-weight:600}
 .s-in{display:flex;align-items:center;gap:8px;color:var(--ink2)}
 .s-field input,.s-field select{width:100%;min-height:26px;padding:0;border:0;background:transparent;font-size:16px;color:var(--ink);outline:none}
@@ -157,8 +157,8 @@ legend{padding:0;font-weight:600;font-size:14px}
 .switch input{position:absolute;width:1px;height:1px;opacity:0}
 .sw-track{position:relative;flex:none;width:44px;height:26px;border-radius:999px;background:var(--c4);transition:background-color .2s}
 .sw-track span{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
-.switch input:checked+.sw-track{background:var(--ink)}
-.switch input:checked+.sw-track span{transform:translateX(18px)}
+.switch input:checked+.sw-track{background:var(--sol)}
+.switch input:checked+.sw-track span{transform:translateX(18px);background:var(--ink)}
 .switch input:focus-visible+.sw-track{outline:3px solid var(--ink);outline-offset:2px}
 .picks{display:flex;flex-wrap:wrap;gap:8px}
 @media (max-width:760px){.picks{flex-wrap:nowrap;width:100%;overflow-x:auto;scrollbar-width:none}.picks::-webkit-scrollbar{display:none}.picks .sort{flex:none}}
@@ -266,6 +266,7 @@ legend{padding:0;font-weight:600;font-size:14px}
 .chance{display:grid;gap:10px;margin-top:8px;padding:18px;border-radius:18px;background:var(--c1)}
 .chance-head{display:flex;align-items:center;gap:10px}
 .chance-ic{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff}
+.chance.is-ja .chance-ic{background:var(--sol);color:var(--ink)}
 .chance.is-forst .chance-ic{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
 .chance.is-ko .chance-ic{background:var(--c3);color:var(--ink)}
 .chance.is-nej .chance-ic{background:#fff;color:var(--bad);box-shadow:inset 0 0 0 1.5px var(--bad)}
@@ -465,3 +466,8 @@ legend{padding:0;font-weight:600;font-size:14px}
 .soon{display:grid;gap:12px;justify-items:start}
 .soon-t{display:flex;align-items:center;gap:8px;margin:0;font-size:18px}
 .soon .small{margin:0}
+
+/* ---------- solgult: märker det som är ledigt och det du kan få ---------- */
+::selection{background:var(--sol);color:var(--ink)}
+.sol-dot::before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;background:var(--sol);box-shadow:0 0 0 1.5px var(--ink);vertical-align:.02em}
+.sol-mark{text-decoration:underline;text-decoration-color:var(--sol);text-decoration-thickness:3px;text-underline-offset:5px;text-decoration-skip-ink:none}

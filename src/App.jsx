@@ -357,7 +357,7 @@ function Hero({ homes, filters, prof, onSearch, still, setStill, onOpen }) {
             {still ? <Play size={18} /> : <Pause size={18} />}
             <span className="sr">{still ? "Starta rörelserna" : "Pausa rörelserna"}</span>
           </button>
-          <p className="hero-note">{colour && pins.length ? "Färgen visar var det finns ledigt. " : ""}{homes.length} lediga i dag.</p>
+          <p className={"hero-note" + (pins.length ? " sol-dot" : "")}>{colour && pins.length ? "Färgen visar var det finns ledigt. " : ""}{homes.length} lediga i dag.</p>
         </div>
       </div>
     </section>
@@ -420,7 +420,7 @@ function Listings({ homes, filters, setFilters, prof, setProf, saved, toggleSave
       <div className="wrap">
         <div className="l-head">
           <h2 id="h-lediga">Det här kan du få i dag</h2>
-          <p className="l-count" aria-live="polite"><b>{shown.length}</b> lediga{filters.area ? ` som matchar ”${filters.area}”` : " i Helsingborg"}, <b>{can}</b> kan du söka</p>
+          <p className="l-count" aria-live="polite"><b>{shown.length}</b> lediga{filters.area ? ` som matchar ”${filters.area}”` : " i Helsingborg"}, <span className="sol-mark"><b>{can}</b> kan du söka</span></p>
         </div>
         <div className="chips-row" role="group" aria-label="Välj område">
           <button type="button" aria-pressed={!filters.area} onClick={() => setFilters({ ...filters, area: "" })}>Alla områden</button>
@@ -919,7 +919,7 @@ export default function App() {
           {past && !watchIn && (
             <motion.div className="dock" initial={{ y: 90, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 90, opacity: 0 }}
               transition={{ type: "spring", stiffness: 320, damping: 30 }}>
-              <span>{homes.length} lediga i Helsingborg i dag</span>
+              <span className="sol-dot">{homes.length} lediga i Helsingborg i dag</span>
               <a className="btn btn-ink btn-s" href="#top">Kolla din chans</a>
             </motion.div>
           )}
