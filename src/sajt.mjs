@@ -13,8 +13,8 @@ export const ROBOT = "LediqBot";
 export const ROBOT_TIDIGARE = ["BochansBot"];
 
 // Accentfärgen (--acc i src/styles.css) och dess mörkare ton (--acc2, väggarna på annonsens hus i kvartersteckningen).
-export const ACC = "#86E3B4";
-export const ACC2 = "#41CA85";
+export const ACC = "#B5D6BC";
+export const ACC2 = "#7FA88A";
 
 // KONTAKT är adressen som hyresvärdar och besökare når oss på. Den står på sidan Om Lediq, dit hämtarens User-Agent pekar.
 // Är den tom skriver sidan att adressen läggs upp inom kort, och bygget påminner om det. Fyll i den så snart den finns.

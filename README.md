@@ -26,8 +26,8 @@ Tjänsten hette Bochans när den startade i november 2026, och repot har kvar de
   som visas på Om Lediq, dit hämtaren pekar. Är kontaktadressen tom påminner bygget om det.
 - `src/styles.css` är utseendet och `src/stad.js` ritar staden på startsidan.
 - `public/` – ikoner, delningsbild, manifest, 404-sida och stadsbilderna. Kopieras rakt in i sajten.
-- `brand/` – loggan ("Lediq." i Inter Tight ExtraBold med en grön punkt) och app-ikonen "Le." som SVG och i 1024 px, plus skripten som ritar dem.
-  Det ljusgröna (`ACC` i `src/sajt.mjs`, `--acc` i stilmallen) är sajtens enda accentfärg och märker det som är ledigt och det du kan få.
+- `brand/` – loggan ("Lediq." i Inter Tight ExtraBold med en salviagrön punkt) och app-ikonen "Le." som SVG och i 1024 px, plus skripten som ritar dem.
+  Det salviagröna (`ACC` i `src/sajt.mjs`, `--acc` i stilmallen) är sajtens enda accentfärg och märker det som är ledigt och det du kan få.
   Kör `python3 brand/make_assets.py` och `python3 brand/og.py` efter en ändring i namnet, adressen eller färgen.
 
 **Bilderna**

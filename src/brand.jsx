@@ -1,6 +1,6 @@
 // Skapad av brand/make_assets.py – ändra där, inte här.
-const DOT = "#86E3B4";       // punkten på ljus botten
-const DOT_DARK = "#86E3B4";  // punkten på mörk botten
+const DOT = "#B5D6BC";       // punkten på ljus botten
+const DOT_DARK = "#B5D6BC";  // punkten på mörk botten
 
 // "Lediq." – bokstäverna får textfärgen (currentColor), punkten har accentfärgen. dark = loggan står på mörk botten.
 // height är bokstävernas höjd: rutan slutar vid baslinjen och en svans (q) hänger nedanför, som i vanlig text.
