@@ -1,6 +1,7 @@
 // Den levande staden i hjälten.
 // En tuschteckning av Helsingborg som får riktig färg där det finns en ledig lägenhet, och som rör sig
-// långsamt i djupled som om kameran svävade. Ren WebGL, inga bibliotek.
+// långsamt i djupled som om kameran svävade. Kameran kan också flyga: glida och zooma mot ett ställe i staden.
+// Ren WebGL, inga bibliotek.
 //
 //   teckningen (ink) och fotot (photo) är samma vy, djupkartan (depth) är ljus där något är nära kameran
 //   fotots alfakanal är en landmask: himmel och öppet vatten färgläggs aldrig
@@ -25,6 +26,8 @@ uniform sampler2D uInk;
 uniform sampler2D uPhoto;
 uniform sampler2D uDepth;
 uniform vec2 uPar;
+uniform vec3 uView; // kamerans mittpunkt (u, v) och zoom
+uniform vec2 uTop;  // var texten ovanför slutar och hur lång övergången är, i bildpunkter från överkanten
 uniform vec4 uLens[${LENSES}];
 
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -39,6 +42,7 @@ void main(){
   vec2 s = (px - uScene.xy) / uScene.zw;
   float inside = step(0., s.x) * step(s.x, 1.) * step(0., s.y) * step(s.y, 1.);
   s = clamp(s, 0., 1.);
+  s = uView.xy + (s - .5) / uView.z;
 
   // kameran rör sig: det som ligger nära flyttar sig mer än det som ligger långt bort
   vec2 uv = s;
@@ -66,6 +70,8 @@ void main(){
   vec3 painted = ph * mix(1., line, mix(.55, .1, smoothstep(.6, 1., m)));
   col = mix(col, painted, smoothstep(0., .8, m));
 
+  // under texten ovanför tonar staden alltid ut i vitt, så att den inte kryper upp under texten när kameran flyger
+  col = mix(vec3(1.), col, smoothstep(uTop.x, uTop.x + uTop.y, px.y));
   gl_FragColor = vec4(mix(vec3(1.), col, inside), 1.);
 }`;
 
@@ -136,7 +142,7 @@ export function createCity({ canvas, media, scene, ink, photo, depth, onFrame })
     tex(ink, 0, "uInk", true);
     tex(photo, 1, "uPhoto", true, gl.RGBA);
     tex(depth, 2, "uDepth", false);
-    for (const k of ["uRes", "uScene", "uPar", "uLens"]) loc[k] = gl.getUniformLocation(prog, k);
+    for (const k of ["uRes", "uScene", "uPar", "uLens", "uView", "uTop"]) loc[k] = gl.getUniformLocation(prog, k);
     return true;
   };
   try {
@@ -147,8 +153,9 @@ export function createCity({ canvas, media, scene, ink, photo, depth, onFrame })
 
   const L = Array.from({ length: LENSES }, () => ({ u: 0.5, v: 0.5, r: 0, a: 0, tu: 0.5, tv: 0.5, tr: 0, ta: 0, follow: false }));
   const flat = new Float32Array(LENSES * 4);
-  const st = { orbit: 0, orbitTo: 0, tx: 0, ty: 0, txTo: 0, tyTo: 0, sc: 0, scTo: 0 };
+  const st = { orbit: 0, orbitTo: 0, tx: 0, ty: 0, txTo: 0, tyTo: 0, sc: 0, scTo: 0, cu: 0.5, cv: 0.5, z: 1, cuTo: 0.5, cvTo: 0.5, zTo: 1 };
   let box = { x: 0, y: 0, w: 1, h: 1 };
+  let topPx = 0; // var texten ovanför staden slutar, räknat från ritytans överkant
   let dpr = 1, raf = 0, last = 0, drawn = 0, t = 0, seen = true, dead = false;
   let slow = false, probe = 0, probeMs = 0, dirty = true;
 
@@ -166,6 +173,8 @@ export function createCity({ canvas, media, scene, ink, photo, depth, onFrame })
       canvas.height = h;
     }
     box = { x: s.left - m.left, y: s.top - m.top, w: s.width, h: s.height };
+    const copy = media.parentElement && media.parentElement.querySelector(".hero-copy");
+    topPx = copy ? Math.max(0, copy.getBoundingClientRect().bottom - m.top) : 0;
     dirty = true; // ny storlek tömmer ritytan, så nästa bild måste ritas
   };
 
@@ -183,9 +192,11 @@ export function createCity({ canvas, media, scene, ink, photo, depth, onFrame })
     gl.uniform2f(loc.uRes, canvas.width, canvas.height);
     gl.uniform4f(loc.uScene, box.x * dpr, box.y * dpr, box.w * dpr, box.h * dpr);
     gl.uniform2f(loc.uPar, px, py);
+    gl.uniform3f(loc.uView, st.cu, st.cv, st.z);
+    gl.uniform2f(loc.uTop, (topPx - 8) * dpr, 56 * dpr);
     gl.uniform4fv(loc.uLens, flat);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
-    if (onFrame) onFrame(px, py, box);
+    if (onFrame) onFrame(px, py, box, st);
   };
 
   const frame = (now) => {
@@ -204,6 +215,10 @@ export function createCity({ canvas, media, scene, ink, photo, depth, onFrame })
     st.tx = ease(st.tx, st.txTo, 3);
     st.ty = ease(st.ty, st.tyTo, 3);
     st.sc = ease(st.sc, st.scTo, 8);
+    // flygningen är långsam: några sekunder mellan två ställen
+    st.cu = ease(st.cu, st.cuTo, 0.55);
+    st.cv = ease(st.cv, st.cvTo, 0.55);
+    st.z = ease(st.z, st.zTo, 0.45);
     for (const l of L) {
       l.r = ease(l.r, l.tr, l.tr > l.r ? 3.2 : 4.4);
       l.a = ease(l.a, l.ta, 5);
@@ -261,9 +276,16 @@ export function createCity({ canvas, media, scene, ink, photo, depth, onFrame })
     orbit(on) { st.orbitTo = on ? 1 : 0; kick(); },
     tilt(x, y) { st.txTo = x; st.tyTo = y; kick(); },
     scroll(y) { st.scTo = y; kick(); },
+    // flyg mot ett ställe i staden (andelar av stadsbilden) med en viss zoom. Mittpunkten hålls så att bilden täcker hela ytan.
+    fly(u, v, z = 1) {
+      const h = 0.5 / z;
+      st.zTo = z; st.cuTo = Math.max(h, Math.min(1 - h, u)); st.cvTo = Math.max(h, Math.min(1 - h, v)); kick();
+    },
+    // ett ställe på skärmen (andelar av stadsbildens ruta) till ett ställe i stadsbilden, med kamerans läge just nu
+    toImage(su, sv) { return [st.cu + (su - 0.5) / st.z, st.cv + (sv - 0.5) / st.z]; },
     // hoppa direkt till målet, utan mjuk övergång (för den som bett om mindre rörelse)
     snap() {
-      st.orbit = st.orbitTo; st.tx = st.txTo; st.ty = st.tyTo; st.sc = st.scTo;
+      st.orbit = st.orbitTo; st.tx = st.txTo; st.ty = st.tyTo; st.sc = st.scTo; st.cu = st.cuTo; st.cv = st.cvTo; st.z = st.zTo;
       for (const l of L) { l.r = l.tr; l.a = l.ta; l.u = l.tu; l.v = l.tv; }
       if (!dead && !lost) draw();
     },

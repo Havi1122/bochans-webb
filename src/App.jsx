@@ -111,12 +111,18 @@ const PINS = [
   { id: "tagaborg", area: "Tågaborg", d: [0.855, 0.45] },
   { id: "eneborg", area: "Eneborg", m: [0.26, 0.9] },
 ];
-// En nål visas bara om det finns något ledigt i stadsdelen. Den visar då den senast upplagda lägenheten där.
+// En nål visas bara om det finns något ledigt i stadsdelen. Utan att visas visar den den senast upplagda lägenheten där.
 const spots = (homes, narrow) => {
   const nyast = [...homes].sort((a, b) => a.fresh - b.fresh || a.rent - b.rent);
   return PINS.filter((p) => (narrow ? p.m : p.d))
-    .map((p) => ({ id: p.id, at: narrow ? p.m : p.d, h: nyast.find((h) => norm(h.area) === norm(p.area)) }))
+    .map((p) => { const alla = nyast.filter((h) => norm(h.area) === norm(p.area)); return { id: p.id, at: narrow ? p.m : p.d, h: alla[0], alla }; })
     .filter((p) => p.h);
+};
+// Flödet: alla lediga lägenheter i stadsdelarna som syns, nyast först, och varannan stadsdel så att kameran flyger runt.
+const feedOf = (pins) => {
+  const ut = [];
+  for (let i = 0; pins.some((p) => p.alla[i]); i++) for (const p of pins) if (p.alla[i]) ut.push({ pin: p.id, h: p.alla[i] });
+  return ut;
 };
 const NARROW = "(max-width: 760px)";
 // Hur stor färgfläcken är, i andelar av stadsbildens höjd: på nålen som visas, på övriga nålar (0 = ingen) och under muspekaren.
@@ -135,7 +141,10 @@ function useNarrow() {
   return narrow;
 }
 
-const FEED_MS = 3400; // så länge varje lägenhet visas
+const FEED_MS = 2600; // så länge varje lägenhet visas
+// Kamerans flygning: hur långt mot stadsdelen den glider (0 = stilla, 1 = ända fram) och hur mycket den zoomar.
+// Längre i höjdled, så att nålarna längst ner i staden (Söder) kommer upp i bild.
+const FLY = { dragX: 0.55, dragY: 0.75, zoom: 1.16, zoomNarrow: 1.1 };
 // Bläddrar mellan nålarna så länge hjälten syns och ingen håller på med något i den.
 function useFeed(active, count) {
   const [k, setK] = useState(0);
@@ -181,7 +190,7 @@ function SearchBar({ filters, prof, onSearch }) {
   );
 }
 
-function City({ pins, shown, narrow, onHover, onOpen, onLive }) {
+function City({ pins, shown, current, narrow, onHover, onOpen, onLive }) {
   const on = useContext(MotionOn);
   const media = useRef(null);
   const scene = useRef(null);
@@ -196,11 +205,14 @@ function City({ pins, shown, narrow, onHover, onOpen, onLive }) {
   moving.current = on;
   useEffect(() => { setReady(true); }, []);
 
-  // Nålarna följer med husen de står på när kameran rör sig.
-  const place = useCallback((px, py, box) => {
+  // Nålarna följer med husen de står på när kameran rör sig och flyger.
+  const place = useCallback((px, py, box, v) => {
     for (const p of placed.current) {
       const el = els.current[p.id];
-      if (el) el.style.transform = `translate3d(${(p.k * px * box.w).toFixed(2)}px,${(p.k * py * box.h).toFixed(2)}px,0)`;
+      if (!el) continue;
+      const x = ((p.u + p.k * px - v.cu) * v.z + 0.5 - p.u) * box.w;
+      const y = ((p.v + p.k * py - v.cv) * v.z + 0.5 - p.v) * box.h;
+      el.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)`;
     }
   }, []);
 
@@ -238,13 +250,17 @@ function City({ pins, shown, narrow, onHover, onOpen, onLive }) {
   useEffect(() => {
     const c = city.current;
     if (!c) return;
-    placed.current = pins.map((p) => ({ id: p.id, k: -(c.depthAt(p.at[0], p.at[1]) - FOCUS) }));
+    placed.current = pins.map((p) => ({ id: p.id, u: p.at[0], v: p.at[1], k: -(c.depthAt(p.at[0], p.at[1]) - FOCUS) }));
     const big = LENS.on * (narrow ? 1.25 : 1);
     for (let i = 0; i < PINS.length; i++) {
       const p = pins[i];
       if (p) c.lens(i, p.at[0], p.at[1], p.id === shown ? big : LENS.idle, 1);
       else c.lens(i, 0.5, 0.5, 0, 0);
     }
+    // Kameran flyger sakta mot stadsdelen som visas, en bit på vägen, och zoomar in lite.
+    const cur = pins.find((p) => p.id === shown);
+    if (on && cur) c.fly(0.5 + (cur.at[0] - 0.5) * FLY.dragX, 0.5 + (cur.at[1] - 0.5) * FLY.dragY, narrow ? FLY.zoomNarrow : FLY.zoom);
+    else c.fly(0.5, 0.5, 1);
     if (!on) c.snap();
   }, [live, pins, shown, narrow, on]);
 
@@ -259,7 +275,8 @@ function City({ pins, shown, narrow, onHover, onOpen, onLive }) {
       if (e.pointerType !== "mouse") return;
       const s = scene.current.getBoundingClientRect();
       const m = media.current.getBoundingClientRect();
-      c.lens(MOUSE, (e.clientX - s.left) / s.width, (e.clientY - s.top) / s.height, LENS.mouse, 1, true);
+      const [u, v] = c.toImage((e.clientX - s.left) / s.width, (e.clientY - s.top) / s.height);
+      c.lens(MOUSE, u, v, LENS.mouse, 1, true);
       if (moving.current) c.tilt(-((e.clientX - m.left) / m.width - 0.5) * 0.02, -((e.clientY - m.top) / m.height - 0.5) * 0.014);
     };
     const leave = () => { c.fade(MOUSE); c.tilt(0, 0); };
@@ -291,7 +308,7 @@ function City({ pins, shown, narrow, onHover, onOpen, onLive }) {
       {ready && (
         <ul className="scene pins" aria-label="Lediga lägenheter, utsatta i staden">
           {pins.map((p, n) => {
-            const h = p.h;
+            const h = shown === p.id && current ? current : p.h;
             const Ico = ICON[h.s];
             return (
               <li key={p.id} className={"pin" + (shown === p.id ? " on" : "")} ref={(el) => { els.current[p.id] = el; }}
@@ -345,7 +362,7 @@ function Hero({ homes, filters, prof, onSearch, still, setStill, onOpen }) {
   const seen = useInView(cardRef, { amount: 0.3 });
   const narrow = useNarrow();
   const pins = useMemo(() => spots(homes, narrow), [homes, narrow]);
-  const feed = useMemo(() => pins.map((p) => p.id), [pins]);
+  const feed = useMemo(() => feedOf(pins), [pins]);
   const [hover, setHover] = useState(null);   // nålen man pekar på eller har fokus på
   const [hold, setHold] = useState(false);    // pekar på kortet
   const [busy, setBusy] = useState(false);    // är i sökfältet
@@ -354,11 +371,11 @@ function Hero({ homes, filters, prof, onSearch, still, setStill, onOpen }) {
   // Nålen man pekar på blir den som visas, och flödet fortsätter därifrån när man släpper den.
   const onHover = useCallback((id) => {
     setHover(id);
-    const i = id ? feed.indexOf(id) : -1;
+    const i = id ? feed.findIndex((f) => f.pin === id) : -1;
     if (i >= 0) setK(i);
   }, [feed, setK]);
-  const shown = feed[k];
-  const cur = pins.find((p) => p.id === shown);
+  const shown = feed[k] && feed[k].pin;
+  const curH = feed[k] && feed[k].h;
   return (
     <section className="hero" id="top" aria-labelledby="h1">
       <div className="hero-card" ref={cardRef}>
@@ -368,8 +385,8 @@ function Hero({ homes, filters, prof, onSearch, still, setStill, onOpen }) {
           <SearchBar filters={filters} prof={prof} onSearch={onSearch} />
           <p className="hero-free fade">Gratis och utan abonnemang. Ansökan gör du direkt hos värden.</p>
         </div>
-        <FloatCard h={cur && cur.h} onOpen={onOpen} onHold={setHold} />
-        <City pins={pins} shown={shown} narrow={narrow} onHover={onHover} onOpen={onOpen} onLive={setColour} />
+        <FloatCard h={curH} onOpen={onOpen} onHold={setHold} />
+        <City pins={pins} shown={shown} current={curH} narrow={narrow} onHover={onHover} onOpen={onOpen} onLive={setColour} />
         <div className="hero-foot">
           <button type="button" className="still-btn" onClick={() => setStill(!still)}>
             {still ? <Play size={18} /> : <Pause size={18} />}
