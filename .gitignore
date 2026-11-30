@@ -10,3 +10,4 @@ brand/hero-src/
 __pycache__/
 *.pyc
 design-system/
+data/status.json

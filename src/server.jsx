@@ -1,5 +1,10 @@
 import React from "react";
-import { renderToString } from "react-dom/server";
+import { renderToString, renderToStaticMarkup } from "react-dom/server";
 import App from "./App.jsx";
+import { SIDOR } from "./sidor.jsx";
 
-process.stdout.write(renderToString(<App />));
+// Startsidan renderas för att sedan väckas till liv i webbläsaren. Undersidorna är färdig HTML.
+process.stdout.write(JSON.stringify({
+  start: renderToString(<App />),
+  sidor: SIDOR.map((s) => ({ path: s.path, title: s.title, desc: s.desc, html: renderToStaticMarkup(s.el) })),
+}));

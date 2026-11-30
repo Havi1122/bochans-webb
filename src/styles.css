@@ -1,7 +1,8 @@
 /* VOICE everyday: one city's rental guide, calm, exact and friendly; it answers "what can I get?", not "what exists?"
    IDEA the question first: income and queue time go in the hero, and every listing answers with Bochans' chance label
    PICTURE Helsingborg from above (Kärnan, the rooftops, Öresund) as a pen drawing on the page's own white, no frame; real photo colour blooms only where a listing is free, and under the cursor
-   COLOUR a monochrome interface (white, warm greys, near-black) so the pictures carry the colour, as photos do on the portals
+   LISTINGS no landlord photos: each listing gets its own block drawn from above in the same ink, with its house in the page's sand tone and a pin
+   COLOUR a monochrome interface (white, warm greys, near-black); colour appears only where something is free
    TYPE Inter Tight 600 for headings, Inter for everything else (the UI/UX Pro Max Minimal Swiss pairing)
    LAYOUT laptop: title, sub and a pill search bar over the drawing's empty sky, the city rising along the bottom, a listing card floating top right; then a 3-column grid; phone: stacked, 1 column */
 :root{color-scheme:light;--c0:#FAFAF9;--c1:#F3F3F0;--c2:#EBEAE6;--c3:#E2DED7;--c4:#CFCAC1;--c5:#B7B1A6;--c6:#948D82;--ink:#121212;--ink2:#55524C;--line:#E6E3DE;--bad:#A4161A;--fd:"Inter Tight","Inter",ui-sans-serif,system-ui,sans-serif;--ft:"Inter",ui-sans-serif,system-ui,sans-serif}
@@ -385,3 +386,82 @@ legend{padding:0;font-weight:600;font-size:14px}
   .lc-img>img{transition:none}
   .still-btn{display:none}
 }
+
+/* ---------- tillägg för riktiga annonser ---------- */
+.hdr-meny{display:none;align-items:center;min-height:44px;padding:0 4px;font-size:15px;font-weight:500;color:var(--ink);text-underline-offset:3px}
+@media (max-width:960px){.hdr-meny{display:inline-flex}.hdr-in{gap:12px}}
+.nav a[aria-current]{background:var(--c1)}
+.lc-img::after,.float-ph::after,.ph-xl::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--line);pointer-events:none}
+.gal-map{margin:0}
+.gal-map img{display:block;width:100%;aspect-ratio:3/2;max-height:56vh;object-fit:cover}
+.gal-map figcaption{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);padding:6px 12px;border-radius:14px;background:rgba(255,255,255,.94);font-size:13px;line-height:1.3;color:var(--ink2)}
+.prof-note{grid-column:1/-1;margin:0}
+.chance-foot a,.sample a,.prof-note a{font-weight:600;text-underline-offset:3px}
+
+/* ---------- undersidor: värdar, guider, om ---------- */
+.doc-page .hdr{border-bottom-color:var(--line)}
+.doc{padding:clamp(28px,5vw,64px) max(5vw,16px) clamp(56px,8vw,112px)}
+.doc-in{max-width:760px;margin-inline:auto}
+.stig{display:flex;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--ink2)}
+.stig a{color:inherit;text-underline-offset:3px}
+.doc h1{margin-top:18px;font-size:clamp(34px,5.4vw,56px);line-height:1.04}
+.doc-lead{margin:20px 0 0;font-size:clamp(18px,1.7vw,21px);line-height:1.5;color:var(--ink2)}
+.doc h2{margin-top:clamp(40px,5vw,60px);font-size:clamp(24px,2.6vw,30px);line-height:1.15;letter-spacing:-.025em;scroll-margin-top:90px}
+.doc h3{margin-top:28px}
+.doc p,.doc ul,.doc ol{margin:14px 0 0;font-size:17px;line-height:1.6}
+.doc ul,.doc ol{padding-left:1.2em}
+.doc li{margin-top:8px}
+.doc li::marker{color:var(--c6)}
+.doc a{text-underline-offset:3px;text-decoration-thickness:1px}
+.doc a:hover{text-decoration-thickness:2px}
+.doc .kalla{margin-top:18px;font-size:14px;line-height:1.5;color:var(--ink2)}
+.doc .mer{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);font-size:16px}
+.doc .tomt{color:var(--ink2)}
+.fakta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:28px 0 0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--c0)}
+.fakta>div{padding:18px 20px}
+.fakta>div+div{border-left:1px solid var(--line)}
+.fakta dt{font-size:13px;color:var(--ink2)}
+.fakta dd{margin:4px 0 0;font-weight:600;font-size:16px;line-height:1.35}
+.doc .knappar{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.doc .knappar a{text-decoration:none}
+.tabell{margin-top:18px;overflow-x:auto;border:1px solid var(--line);border-radius:16px}
+.tabell table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.4}
+.tabell th,.tabell td{padding:13px 16px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+.tabell thead th{border-top:0;background:var(--c0);font-size:13px;font-weight:500;color:var(--ink2)}
+.tabell tbody th{font-weight:600}
+.tabell td{font-variant-numeric:tabular-nums}
+.doc .lediga{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--line)}
+.doc .lediga li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:center;margin:0;padding:13px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.4}
+.led-t{grid-column:1;font-weight:600}
+.led-m,.led-p{grid-column:1/-1;font-size:15px;color:var(--ink2)}
+.led-p b{color:var(--ink)}
+.tagg{grid-column:2;grid-row:1;justify-self:end;display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;background:var(--c2);font-size:12px;font-weight:600;white-space:nowrap}
+.doc .vardar{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:32px 0 0;padding:0}
+.doc .vardar li{margin:0;padding:22px;border:1px solid var(--line);border-radius:18px}
+.doc .vardar h2{margin:0;font-size:22px}
+.doc .vardar h2 a{text-decoration:none}
+.doc .vardar h2 a:hover{text-decoration:underline}
+.doc .vard-typ{margin:4px 0 0;font-size:14px;color:var(--ink2)}
+.vardar dl{display:grid;gap:10px;margin:16px 0 0}
+.vardar dl div{display:grid;gap:2px}
+.vardar dt{font-size:13px;color:var(--ink2)}
+.vardar dd{margin:0;font-size:15px;line-height:1.4}
+.doc .pil{display:inline-block;margin-top:16px;font-weight:600;font-size:15px}
+.doc .guider{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
+.doc .guider li{margin:0;padding:22px 0;border-bottom:1px solid var(--line)}
+.doc .guider h2{margin:0;font-size:22px;line-height:1.2}
+.doc .guider h2 a{text-decoration:none}
+.doc .guider h2 a:hover{text-decoration:underline}
+.doc .guider p{margin-top:8px;color:var(--ink2)}
+.doc .kontakt{font-weight:600}
+.doc .utkast{color:var(--bad)}
+@media (max-width:640px){
+.fakta{grid-template-columns:minmax(0,1fr)}
+.fakta>div+div{border-left:0;border-top:1px solid var(--line)}
+.doc .vardar{grid-template-columns:minmax(0,1fr)}
+.tabell th,.tabell td{padding:11px 12px}
+.tabell table{font-size:15px}
+}
+.soon{display:grid;gap:12px;justify-items:start}
+.soon-t{display:flex;align-items:center;gap:8px;margin:0;font-size:18px}
+.soon .small{margin:0}

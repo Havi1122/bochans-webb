@@ -1,17 +1,29 @@
 // Bygger Bochans.
-//  site/  – sajten för bochans.se: HTML med färdigrenderat innehåll, skript och typsnitt som egna filer
-//  dist/  – samma sida som en enda fil (för förhandsvisningen i Claude)
+//  site/  – sajten för bochans.se: startsidan (React, färdigrenderad och sedan levande), undersidorna (ren HTML),
+//           en tecknad kvartersbild per annons, typsnitt och bilder
+//  dist/  – startsidan som en enda fil (för förhandsvisningen i Claude)
 import { build } from "esbuild";
-import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, copyFileSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, copyFileSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
+import { kartbild } from "./scripts/karta.mjs";
 
-const common = { bundle: true, jsx: "automatic", minify: true, legalComments: "none",
-  define: { "process.env.NODE_ENV": '"production"' }, logLevel: "warning" };
+import { KONTAKT } from "./src/sajt.mjs";
+
+const SITE = "https://bochans.se";
+// Kontaktadressen ska stå på sidan Om Bochans, dit hämtarens User-Agent pekar. Saknas den påminner bygget om det.
+if (!KONTAKT) console.warn("OBS: kontaktadress saknas i src/sajt.mjs. Sidan Om Bochans säger att den läggs upp inom kort.");
+const data = JSON.parse(readFileSync("data/annonser.json", "utf8"));
+// När värdarnas sidor senast lästes: hämtaren skriver det i data/status.json. Saknas den gäller annonsfilens egen tid.
+const kollad = existsSync("data/status.json") ? JSON.parse(readFileSync("data/status.json", "utf8")).kollad : data.uppdaterad;
+const byggd = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Stockholm" }).format(new Date()); // 2026-11-30
+
+const common = { bundle: true, jsx: "automatic", minify: true, legalComments: "none", logLevel: "warning",
+  define: { "process.env.NODE_ENV": '"production"', __KOLLAD__: JSON.stringify(kollad), __BYGGD__: JSON.stringify(byggd) } };
 mkdirSync("dist", { recursive: true });
 await build({ ...common, entryPoints: ["src/client.jsx"], format: "iife", target: "es2020", outfile: "dist/client.js" });
 await build({ ...common, entryPoints: ["src/server.jsx"], platform: "node", format: "cjs", target: "node20", outfile: "dist/server.cjs" });
-const ssr = execFileSync(process.execPath, ["dist/server.cjs"], { encoding: "utf8" });
+const ut = JSON.parse(execFileSync(process.execPath, ["dist/server.cjs"], { encoding: "utf8", maxBuffer: 64e6 }));
 
 const css = readFileSync("src/styles.css", "utf8");
 const js = readFileSync("dist/client.js", "utf8");
@@ -24,40 +36,42 @@ const FONTS = [
 const fontPath = (pkg, w) => `node_modules/@fontsource/${pkg}/files/${pkg}-latin-${w}-normal.woff2`;
 const face = (fam, w, src) =>
   `@font-face{font-family:"${fam}";font-style:normal;font-weight:${w};font-display:swap;src:url(${src}) format("woff2")}`;
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
-const HEAD = `<meta charset="utf-8">
+const START = { path: "", title: "Bochans – Lediga hyresrätter i Helsingborg", desc: "Lediga hyresrätter i Helsingborg, direkt från värdarna, och vilka du kan få." };
+const head = ({ path, title, desc }) => `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bochans – Lediga hyresrätter i Helsingborg</title>
-<meta name="description" content="Alla lediga hyresrätter i Helsingborg, och vilka du kan få.">
-<link rel="canonical" href="https://bochans.se/">
-<link rel="icon" href="favicon.ico" sizes="32x32">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${SITE}/${path}">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-title" content="Bochans">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bochans">
 <meta property="og:locale" content="sv_SE">
-<meta property="og:url" content="https://bochans.se/">
-<meta property="og:title" content="Bochans – Lediga hyresrätter i Helsingborg">
-<meta property="og:description" content="Alla lediga hyresrätter i Helsingborg, och vilka du kan få.">
-<meta property="og:image" content="https://bochans.se/og.png">
+<meta property="og:url" content="${SITE}/${path}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:image" content="${SITE}/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">`;
 
-const page = ({ preload = "", fonts, script }) => `<!DOCTYPE html>
+const page = ({ meta, body, preload = "", fonts, script = {}, cls = "" }) => `<!DOCTYPE html>
 <html lang="sv">
 <head>
-${HEAD}
+${head(meta)}
 ${preload}<style>
 ${css}
 ${fonts}
 </style>
 ${script.head || ""}</head>
-<body>
-<div id="root">${ssr}</div>
+<body${cls ? ` class="${cls}"` : ""}>
+${body}
 ${script.body || ""}</body>
 </html>
 `;
@@ -70,21 +84,36 @@ const hash = createHash("sha256").update(js).digest("hex").slice(0, 10);
 writeFileSync(`site/app.${hash}.js`, js);
 const siteFonts = FONTS.map(([fam, pkg, w]) => {
   copyFileSync(fontPath(pkg, w), `site/fonts/${pkg}-${w}.woff2`);
-  return face(fam, w, `fonts/${pkg}-${w}.woff2`);
+  return face(fam, w, `/fonts/${pkg}-${w}.woff2`);
 }).join("\n");
 const preload = FONTS.filter((f) => f[3])
-  .map(([, pkg, w]) => `<link rel="preload" href="fonts/${pkg}-${w}.woff2" as="font" type="font/woff2" crossorigin>\n`).join("");
-const siteHtml = page({ preload, fonts: siteFonts, script: { head: `<script src="app.${hash}.js" defer></script>\n` } });
+  .map(([, pkg, w]) => `<link rel="preload" href="/fonts/${pkg}-${w}.woff2" as="font" type="font/woff2" crossorigin>\n`).join("");
+const siteHtml = page({ meta: START, body: `<div id="root">${ut.start}</div>`, preload, fonts: siteFonts, script: { head: `<script src="/app.${hash}.js" defer></script>\n` } });
 writeFileSync("site/index.html", siteHtml);
+
+// Undersidorna: färdig HTML utan skript.
+for (const s of ut.sidor) {
+  mkdirSync("site/" + s.path, { recursive: true });
+  writeFileSync(`site/${s.path}index.html`, page({ meta: s, body: s.html, preload, fonts: siteFonts, cls: "doc-page" }));
+}
+
+// En tecknad kvartersbild per annons.
+mkdirSync("site/karta", { recursive: true });
+let kartor = 0;
+for (const h of data.hem) {
+  if (h.lat && h.lng) { const svg = kartbild(h.lat, h.lng); writeFileSync(`site/karta/${h.id}.svg`, svg); kartor += svg.length; }
+}
+
 writeFileSync("site/CNAME", "bochans.se\n");
 writeFileSync("site/.nojekyll", "");
-writeFileSync("site/robots.txt", "User-agent: *\nAllow: /\nSitemap: https://bochans.se/sitemap.xml\n");
-writeFileSync("site/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://bochans.se/</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url></urlset>\n`);
+writeFileSync("site/robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
+writeFileSync("site/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${
+  [START, ...ut.sidor].map((s) => `<url><loc>${SITE}/${s.path}</loc><lastmod>${byggd}</lastmod></url>`).join("")}</urlset>\n`);
 
 // 2) En enda fil för förhandsvisningen i Claude
 const inlineFonts = FONTS.map(([fam, pkg, w]) =>
   face(fam, w, `data:font/woff2;base64,${readFileSync(fontPath(pkg, w)).toString("base64")}`)).join("\n");
 const safeJs = js.replace(/<\/script/gi, "<\\/script").replace(/<!--/g, "<\\!--");
-writeFileSync("dist/index.html", page({ fonts: inlineFonts, script: { body: `<script>${safeJs}</script>\n` } }));
+writeFileSync("dist/index.html", page({ meta: START, body: `<div id="root">${ut.start}</div>`, fonts: inlineFonts, script: { body: `<script>${safeJs}</script>\n` } }));
 
-console.log(JSON.stringify({ app: `app.${hash}.js`, js: js.length, css: css.length, ssr: ssr.length, html: siteHtml.length }));
+console.log(JSON.stringify({ app: `app.${hash}.js`, js: js.length, css: css.length, start: ut.start.length, sidor: ut.sidor.length, annonser: data.hem.length, kartor: Math.round(kartor / 1024) + " kB", kollad }));
