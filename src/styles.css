@@ -255,6 +255,7 @@ legend{padding:0;font-weight:600;font-size:14px}
 .lv-cta-p span{font-size:13px}
 .lv-note{flex-basis:100%;order:-1;font-size:14px;color:var(--ink)}
 .lv-note:empty{display:none}
+.lv-hint{font-size:13px;color:var(--ink2)}
 .chance{display:grid;gap:10px;margin-top:8px;padding:18px;border-radius:18px;background:var(--c1)}
 .chance-head{display:flex;align-items:center;gap:10px}
 .chance-ic{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff}
@@ -317,7 +318,8 @@ legend{padding:0;font-weight:600;font-size:14px}
 .reqs div{padding:12px 14px;background:var(--c1);border-radius:14px}
 .reqs dt{font-size:13px;color:var(--ink2)}
 .reqs dd{margin:2px 0 0;font-weight:600;white-space:nowrap}
-.listing-btn{justify-self:start}
+.listing-btn{justify-self:start;cursor:default;pointer-events:none}
+.listing-tag{position:absolute;left:12px;top:12px}
 .cta-vard{margin-top:32px}
 
 /* frågor */

@@ -772,9 +772,15 @@ function ListingView({ h, prof, saved, onSave, onClose, onEdit, onWatch }) {
           <p className="small lv-sample">Exempelannons. Lägenheten och kraven är påhittade, och fotona kommer från Unsplash.</p>
         </div>
         <div className="lv-cta">
-          <p className="lv-note" role="status" aria-live="polite">{note}</p>
+          <p className={"lv-note" + (note ? "" : " lv-hint")} role="status" aria-live="polite">
+            {note || (h.url ? "" : "Exempelannons. Knappen leder inte till någon värd än.")}
+          </p>
           <div className="lv-cta-p"><span><b>{kr(h.rent)}</b> /mån</span><span>Inflytt {h.move}</span></div>
-          <button type="button" className="btn btn-ink" onClick={apply}>Sök hos värden<ArrowUR size={18} /></button>
+          {h.url ? (
+            <a className="btn btn-ink" href={h.url} target="_blank" rel="noopener noreferrer">Sök hos värden<ArrowUR size={18} /></a>
+          ) : (
+            <button type="button" className="btn btn-ink" onClick={apply}>Sök hos värden<ArrowUR size={18} /></button>
+          )}
         </div>
       </motion.div>
     </div>
@@ -941,7 +947,7 @@ function Landlords({ onPick }) {
     <section className="band band-tint" id="vardar" aria-labelledby="h-vard">
       <div className="wrap split split-rev">
         <Reveal className="listing" role="img" aria-label="Så visas en annons hos Bochans, med bild, värdens krav och en länk till värdens egen ansökan">
-          <div className="ph ph-xl"><Photo h={h} sizes="(max-width: 900px) 100vw, 560px" /></div>
+          <div className="ph ph-xl"><Photo h={h} sizes="(max-width: 900px) 100vw, 560px" /><span className="lc-new listing-tag">Exempel</span></div>
           <div><Chip s="forst" /><h3>{h.title}</h3><p className="meta">{h.area} · {h.rooms} rum · {h.m2} m² · Inflytt {h.move}</p></div>
           <dl className="reqs">
             <div><dt>Hyra</dt><dd>{kr(h.rent)}</dd></div>
@@ -950,7 +956,7 @@ function Landlords({ onPick }) {
             <div><dt>Urval</dt><dd>Först till kvarn</dd></div>
           </dl>
           <span className="btn btn-ink listing-btn">Sök hos värden <ArrowUR size={18} /></span>
-          <p className="small">Knappen leder till värdens egen ansökan.</p>
+          <p className="small">Så ser din annons ut hos oss. Knappen skickar den som söker till din egen ansökan.</p>
         </Reveal>
         <Reveal className="copy" delay={0.1}>
           <h2 id="h-vard">Hyr du ut? Rätt sökande hittar dig.</h2>
