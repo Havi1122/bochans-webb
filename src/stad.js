@@ -3,6 +3,7 @@
 // långsamt i djupled som om kameran svävade. Ren WebGL, inga bibliotek.
 //
 //   teckningen (ink) och fotot (photo) är samma vy, djupkartan (depth) är ljus där något är nära kameran
+//   fotots alfakanal är en landmask: himmel och öppet vatten färgläggs aldrig
 //   en "lins" är en fläck där teckningen går över i foto: en per nål, plus en som följer muspekaren
 //
 // Allt mäts i andelar av stadsbilden (u åt höger, v nedåt). Bilderna tas fram av brand/stad.py.
@@ -45,7 +46,8 @@ void main(){
   uv = clamp(uv, .001, .999);
 
   vec3 col = texture2D(uInk, uv).rgb;
-  vec3 ph = texture2D(uPhoto, uv).rgb;
+  vec4 ph4 = texture2D(uPhoto, uv);
+  vec3 ph = ph4.rgb;
 
   // linserna, med ojämn kant så att färgen ser utflytad ut och inte utstansad
   vec2 q = uv * vec2(2., 1.);
@@ -56,7 +58,8 @@ void main(){
     float d = length(q - L.xy * vec2(2., 1.)) / max(L.z, .0001) + (n - .5) * .3;
     m = max(m, L.w * (1. - smoothstep(.68, 1., d)));
   }
-  m *= smoothstep(0., .05, uv.x) * smoothstep(0., .05, 1. - uv.x) * smoothstep(.17, .26, uv.y) * smoothstep(0., .05, 1. - uv.y);
+  // himmel och öppet vatten färgläggs aldrig (fotots alfakanal), annars blir det en färgad dimma ovanför husen
+  m *= ph4.a * smoothstep(0., .05, uv.x) * smoothstep(0., .05, 1. - uv.x) * smoothstep(0., .05, 1. - uv.y);
 
   // i fläcken: fotots färger, med tuschlinjerna kvar ovanpå. Linjerna tunnas ut mot mitten, där det blir rent foto.
   float line = dot(col, vec3(.299, .587, .114));
@@ -115,11 +118,12 @@ export function createCity({ canvas, media, scene, ink, photo, depth, onFrame })
     const p = gl.getAttribLocation(prog, "p");
     gl.enableVertexAttribArray(p);
     gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
-    const tex = (img, unit, name, mip) => {
+    const tex = (img, unit, name, mip, fmt = gl.RGB) => {
       gl.activeTexture(gl.TEXTURE0 + unit);
       gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+      gl.texImage2D(gl.TEXTURE_2D, 0, fmt, fmt, gl.UNSIGNED_BYTE, img);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
@@ -130,7 +134,7 @@ export function createCity({ canvas, media, scene, ink, photo, depth, onFrame })
       gl.uniform1i(gl.getUniformLocation(prog, name), unit);
     };
     tex(ink, 0, "uInk", true);
-    tex(photo, 1, "uPhoto", true);
+    tex(photo, 1, "uPhoto", true, gl.RGBA);
     tex(depth, 2, "uDepth", false);
     for (const k of ["uRes", "uScene", "uPar", "uLens"]) loc[k] = gl.getUniformLocation(prog, k);
     return true;

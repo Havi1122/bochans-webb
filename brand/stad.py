@@ -11,7 +11,9 @@ Kräver: opencv-python-headless, numpy, pillow, torch (cpu), onnxruntime.
 
 Skriver till public/img/:
   stad-linje-{1000,1600,2000}.webp   teckningen (vit botten, tuschlinjer, svag lavering)
-  stad-foto-{1000,1600,2000}.webp    fotot, ljusare och lite mättare så att färgen bär mot vitt
+  stad-foto-{1000,1600,2000}.webp    fotot, ljusare och lite mättare så att färgen bär mot vitt.
+                                     Alfakanalen är en landmask: genomskinligt där det är himmel eller öppet vatten,
+                                     så att färgen aldrig lägger sig som en dimma ovanför husen.
   stad-djup.webp                     djup, ljust = nära kameran
 Scenen är 2:1. Nålarnas lägen i src/App.jsx anges som andelar av den här bilden.
 """
@@ -148,6 +150,23 @@ def photo_layer(photo):
     return (g + (x - g) * 1.16).clip(0, 1)
 
 
+def land_mask(ink):
+    """1 där det finns stad, 0 på himmel och öppet vatten. Vattnet hittas som tomt papper som hänger ihop med sundet."""
+    dark = 1 - cv2.cvtColor(ink, cv2.COLOR_BGR2GRAY)
+    empty = (cv2.GaussianBlur(dark, (0, 0), 7.0) < 0.030).astype(np.uint8)
+    empty = cv2.erode(empty, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15)))  # stäng smala läckor in mot land
+    sea = np.zeros((H, W), np.uint8)
+    for u, v in ((0.9, 0.30), (0.7, 0.29), (0.52, 0.262), (0.97, 0.36)):   # punkter som ligger i sundet
+        x, y = int(u * W), int(v * H)
+        if empty[y, x]:
+            fill = np.zeros((H + 2, W + 2), np.uint8)
+            cv2.floodFill(empty.copy(), fill, (x, y), 1)
+            sea |= fill[1:-1, 1:-1]
+    sea = cv2.dilate(sea, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (17, 17)))
+    sea[: int((HORIZON + 0.012) * H)] = 1
+    return 1 - cv2.GaussianBlur(sea.astype(np.float32), (0, 0), 9.0)
+
+
 def depth_layer(photo, model):
     import onnxruntime as ort
 
@@ -162,13 +181,15 @@ def depth_layer(photo, model):
     return cv2.GaussianBlur(d, (0, 0), 1.6).clip(0, 1)
 
 
-def save(arr, name, widths, quality):
+def save(arr, name, widths, quality, alpha=None):
     rgb = cv2.cvtColor((arr * 255).round().astype(np.uint8), cv2.COLOR_BGR2RGB)
     im = Image.fromarray(rgb)
+    if alpha is not None:
+        im.putalpha(Image.fromarray((alpha * 255).round().astype(np.uint8)))
     for w in widths:
         out = im if w == im.width else im.resize((w, round(w * im.height / im.width)), Image.LANCZOS)
         path = os.path.join(OUT, f"{name}-{w}.webp")
-        out.save(path, "WEBP", quality=quality, method=6)
+        out.save(path, "WEBP", quality=quality, method=6, alpha_quality=40)
         print(f"{os.path.relpath(path, ROOT):40s} {os.path.getsize(path) / 1024:6.0f} kB")
 
 
@@ -178,8 +199,9 @@ def main():
     weights, depth_model = sys.argv[1:3]
     photo = source()
     la = lineart(photo, weights)
-    save(ink_layer(photo, la), "stad-linje", (1000, 1600, 2000), 74)
-    save(photo_layer(photo), "stad-foto", (1000, 1600, 2000), 72)
+    ink = ink_layer(photo, la)
+    save(ink, "stad-linje", (1000, 1600, 2000), 74)
+    save(photo_layer(photo), "stad-foto", (1000, 1600, 2000), 72, alpha=land_mask(ink))
     d = depth_layer(photo, depth_model)
     path = os.path.join(OUT, "stad-djup.webp")
     Image.fromarray((d * 255).round().astype(np.uint8)).save(path, "WEBP", quality=92, method=6)
