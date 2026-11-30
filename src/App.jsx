@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence, MotionConfig, LayoutGroup, useInView, useReducedMotion } from "framer-motion";
 import { Wordmark, AppIcon } from "./brand.jsx";
 
@@ -22,6 +22,46 @@ const HOMES = [
   { id: "raa", title: "Tvåa nära havet", alt: "Luftigt vardagsrum med stort fönster och ljus soffa", area: "Råå", rooms: 2, m2: 63, rent: 8600, mult: 3, kind: "urval", move: "1 april", host: "Liten hyresvärd", fresh: 3 },
   { id: "stattena", title: "Fyra för familjen", alt: "Stort kök med matbord för hela familjen", area: "Stattena", rooms: 4, m2: 92, rent: 11900, mult: 3, kind: "ko", years: 3, move: "1 maj", host: "Kommunalt bostadsbolag", fresh: 7 },
 ];
+// Detaljer som visas när man klickar på en annons.
+const DETAILS = {
+  soder: { floor: "3 av 4", feat: ["Balkong", "Diskmaskin", "Tvättstuga i huset", "Cykelrum"],
+    desc: "Ljus tvåa i ett 50-talshus med balkong mot gården. Vardagsrummet har fönster åt två håll, köket rymmer ett bord för fyra och sovrummet tar en dubbelsäng. Några minuters promenad till Knutpunkten.",
+    more: [["soder-2", "Kök med matplats vid fönstret"], ["soder-3", "Sovrum med dubbelsäng och ljusa väggar"]] },
+  tagaborg: { floor: "2 av 3", feat: ["Högt i tak", "Stuckatur", "Kamin", "Förråd i källaren"],
+    desc: "Etta i ett hus från tidigt 1900-tal, med högt i tak, stuckatur och en gammal kamin som fått stå kvar. Breda golvplankor och stora fönster. Kaminen är till för att titta på, den får inte eldas i.",
+    more: [["tagaborg-2", "Kök med rosa kakel och fönster mot gården"]] },
+  dalhem: { floor: "Bottenvåning", feat: ["Egen uteplats", "Diskmaskin", "Tvättmaskin", "Förråd"],
+    desc: "Trea på bottenvåningen med glasdörr ut till en egen uteplats. Kök och vardagsrum i ett, två sovrum åt det tysta hållet och egen tvättmaskin i badrummet.",
+    more: [["dalhem-2", "Vardagsrum i öppen planlösning mot köket"], ["dalhem-3", "Sovrum med fönster mot grönska"]] },
+  planteringen: { floor: "4 av 6", feat: ["Inglasad balkong", "Hiss", "Tvättstuga", "Buss utanför"],
+    desc: "Tvåa på fjärde våningen med inglasad balkong i söderläge. Matplatsen ligger vid balkongdörren och sovrummet mot gården. Hiss och tvättstuga i huset.",
+    more: [["planteringen-2", "Vardagsrum med soffa och stora fönster"], ["planteringen-3", "Sovrum med platsbyggda garderober"]] },
+  ramlosa: { floor: "1 av 3", feat: ["Nyrenoverat badrum", "Egen tvättmaskin", "Förråd", "Parkering"],
+    desc: "Rymlig tvåa i ett mindre hus med sex lägenheter. Vardagsrummet vetter mot trädgården, badrummet är nyrenoverat och tvättmaskinen finns i lägenheten. Ramlösa brunnspark ligger en kort promenad bort.",
+    more: [["ramlosa-2", "Matplats med pendellampa vid fönstret"], ["ramlosa-3", "Sovrum med säng och långa gardiner"]] },
+  norr: { floor: "5 av 7", feat: ["Hiss", "Pentry", "Byggt 2019", "Nära havet"],
+    desc: "Smart planerad etta i ett nyare hus nära Norra hamnen. Sovdelen skiljs av med en spaljé och pentryt har induktionshäll. Några minuter ner till havet.",
+    more: [["norr-2", "Pentry och matplats vid entrén"]] },
+  centrum: { floor: "3 av 5", feat: ["Hiss", "Innergård", "Fiber"],
+    desc: "Etta mot en lugn innergård mitt i stan. Rummet rymmer både soffa och säng, och köket har nya vitvaror. Stortorget och Knutpunkten ligger några minuter bort.",
+    more: [["centrum-2", "Kök med vita luckor och gott om arbetsyta"]] },
+  eneborg: { floor: "2 av 4", feat: ["Sovalkov", "Tvättstuga", "Cykelrum"],
+    desc: "Etta med sovalkov, så att vardagsrummet får vara ett vardagsrum. Köket har plats för ett mindre bord, och tvättstuga och cykelrum finns i huset.",
+    more: [["eneborg-2", "Kök med utsikt in mot vardagsrummet"]] },
+  fredriksdal: { floor: "6 av 8", feat: ["Två balkonger", "Hiss", "Badkar", "Diskmaskin"],
+    desc: "Genomgående trea med en balkong åt varje håll: morgonsol i köket och kvällssol i vardagsrummet. Två sovrum och badrum med badkar. Nära Fredriksdals friluftsmuseum.",
+    more: [["fredriksdal-2", "Kök med matbord vid fönstret"], ["fredriksdal-3", "Ljust sovrum med växter"]] },
+  olympia: { floor: "2 av 4", feat: ["Nyrenoverat kök", "Diskmaskin", "Tvättstuga"],
+    desc: "Tvåa med stora fönster och ljust vardagsrum, ett kvarter från Olympia. Köket är nyrenoverat och sovrummet rymmer både dubbelsäng och garderober.",
+    more: [["olympia-2", "Soffhörna vid fönstret"], ["olympia-3", "Sovrum med parkettgolv"]] },
+  raa: { floor: "1 av 2", feat: ["Högt i tak", "Originalgolv", "Förråd", "Nära stranden"],
+    desc: "Tvåa i ett äldre hus i Råå, några minuter från hamnen och stranden. Högt i tak, spröjsade fönster och originalgolv. Värden bor själv i huset.",
+    more: [["raa-2", "Kök med matbord och öppna hyllor"], ["raa-3", "Sovrum med byrå och högt i tak"]] },
+  stattena: { floor: "3 av 4", feat: ["Balkong", "Diskmaskin", "Tvättstuga", "Lekplats på gården"],
+    desc: "Rymlig fyra med stort kök där hela familjen får plats runt bordet. Tre sovrum, balkong och skola och förskola i närheten.",
+    more: [["stattena-2", "Vardagsrum med hörnsoffa"], ["stattena-3", "Sovrum med säng mot spjälvägg"], ["stattena-4", "Sovrum med plats för skrivbord"]] },
+};
+HOMES.forEach((h) => Object.assign(h, DETAILS[h.id]));
 const AREAS = ["Söder", "Centrum", "Tågaborg", "Planteringen", "Ramlösa", "Dalhem", "Norr", "Råå", "Olympia", "Fredriksdal", "Eneborg", "Stattena"];
 
 const ST = {
@@ -74,6 +114,11 @@ const Gift = (p) => <I {...p}><rect x="3" y="8" width="18" height="4" rx="1" /><
 const Pause = (p) => <I {...p}><path d="M9 5v14M15 5v14" /></I>;
 const Play = (p) => <I {...p}><path d="M7 4.5v15l12-7.5z" /></I>;
 
+const XIcon = (p) => <I {...p}><path d="M18 6 6 18" /><path d="m6 6 12 12" /></I>;
+const ChevL = (p) => <I {...p}><path d="m15 18-6-6 6-6" /></I>;
+const ChevR = (p) => <I {...p}><path d="m9 18 6-6-6-6" /></I>;
+const ShareIc = (p) => <I {...p}><path d="M12 3v12" /><path d="m7 8 5-5 5 5" /><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" /></I>;
+
 const ICON = { ja: Check, forst: Bolt, ko: Clock, nej: null };
 
 function Chip({ s, n }) {
@@ -87,16 +132,12 @@ function Chip({ s, n }) {
   );
 }
 
-/* ---------- färger till cyklisten i stadsbilden ---------- */
-const INK = "#2A2622";
-const POT = "#C4805F";
-
 /* ---------- annonsfoton (exempelbilder från Unsplash) ---------- */
 const IMG_W = [320, 640, 1024];
-function Photo({ h, sizes = "(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 400px", eager = false }) {
+function Photo({ h, k = h && h.id, alt = h && h.alt, sizes = "(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 400px", eager = false }) {
   return (
-    <img className="photo" src={`img/${h.id}-640.webp`} srcSet={IMG_W.map((w) => `img/${h.id}-${w}.webp ${w}w`).join(", ")}
-      sizes={sizes} width="640" height="427" alt={h.alt} loading={eager ? "eager" : "lazy"} decoding="async" draggable="false" />
+    <img className="photo" src={`img/${k}-640.webp`} srcSet={IMG_W.map((w) => `img/${k}-${w}.webp ${w}w`).join(", ")}
+      sizes={sizes} width="640" height="427" alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" draggable="false" />
   );
 }
 
@@ -125,147 +166,7 @@ const Words = ({ text, from = 0 }) => text.split(" ").map((w, i) => (
 ));
 
 /* ---------- Helsingborg i naturliga färger, med sundet bakom ---------- */
-const SK = {
-  sea: "#C9D9E0", coast: "#B7C8CF", far: "#CBD7DC", midWin: "#9FB2BA",
-  mid: ["#C9A27E", "#D9C6A6", "#B98D72", "#CFB89B"], midShade: "rgba(60,40,20,.12)", midRoof: "#A86E54",
-  face: ["#F5F0E7", "#EFE5D4", "#F7F3EC"], faceShade: "rgba(60,40,20,.07)", roofL: "#C9876A", roofD: "#A96A50", cap: "#D8CFC1",
-  win: "#9FB2BA", lit: "#F2C46B", door: "#8C735E", tree: "#7E9A6E", treeL: "#9BB38B", trunk: "#7A6553", ground: "#D6CEC2",
-};
-const G = 346;
-const HZ = 200;
-const FAR = [[0, 250, 150], [300, 230, 150], [600, 250, 200], [880, 220, 180], [1080, 250, 170], [1250, 210, 190]];
-const MID = [[0, 160, 175, 0], [176, 140, 205, 1], [330, 150, 160, 0], [600, 170, 190, 1], [786, 130, 228, 0], [930, 170, 170, 1], [1116, 150, 200, 0], [1280, 160, 180, 1]];
-const NEAR = [[24, 190, 118, 0], [230, 150, 150, 1], [396, 210, 104, 0], [622, 170, 140, 1], [808, 200, 122, 0], [1024, 160, 158, 1], [1200, 230, 112, 0]];
-const LIT = new Set(["0-1-3", "3-2-1", "6-0-4"]);
-const TREES = [[220, 22], [612, 18], [1012, 24], [1188, 18]];
-const CLOUDS = [[260, 62, 1.2, 84, -10], [760, 36, 0.9, 100, -45], [1190, 80, 1.05, 72, -25]];
-
-const Cloud = ({ x, y, s }) => (
-  <g transform={`translate(${x} ${y}) scale(${s})`} fill="#fff" opacity=".95">
-    <ellipse cx="0" cy="0" rx="34" ry="11" />
-    <circle cx="-12" cy="-6" r="12" />
-    <circle cx="8" cy="-11" r="15" />
-    <circle cx="24" cy="-3" r="10" />
-  </g>
-);
-// Helsingør och Kronborg på andra sidan sundet
-const Coast = () => (
-  <g fill={SK.coast}>
-    <path d={`M600 ${HZ}C680 ${HZ - 7} 900 ${HZ - 8} 1010 ${HZ}z`} />
-    <rect x="788" y={HZ - 13} width="52" height="9" />
-    <rect x="790" y={HZ - 21} width="5" height="9" /><path d={`M789 ${HZ - 21}h7l-3.5-7z`} />
-    <rect x="833" y={HZ - 22} width="5" height="10" /><path d={`M832 ${HZ - 22}h7l-3.5-8z`} />
-    <rect x="811" y={HZ - 27} width="6" height="15" /><path d={`M810 ${HZ - 27}h8l-4-12z`} />
-  </g>
-);
-// Färjan går fram och tillbaka, precis som de dubbeländade HH-färjorna
-const Ferry = () => (
-  <g>
-    <path d="M-34 0h68l-6 7h-56z" fill="#4F6670" />
-    <rect x="-24" y="-7" width="48" height="7" rx="1" fill="#fff" />
-    <rect x="-14" y="-12" width="28" height="5" rx="1" fill="#fff" />
-    <rect x="-3" y="-17" width="6" height="5" fill="#4F6670" />
-    <path d="M-21-4h42" stroke="#C9D9E0" strokeWidth="1.5" strokeDasharray="3 3" />
-  </g>
-);
-const Bike = () => (
-  <g>
-    <rect x="-17" y="-33" width="15" height="13" rx="1.5" fill="#D6B48A" />
-    <path d="M-17-27h15" stroke="#B8946A" strokeWidth="1.5" />
-    <g className="spin"><circle cx="0" cy="-10" r="9" fill="none" stroke={INK} strokeWidth="2.4" /><path d="M-9-10h18M0-19v18" stroke={INK} strokeWidth="1" /></g>
-    <g className="spin"><circle cx="32" cy="-10" r="9" fill="none" stroke={INK} strokeWidth="2.4" /><path d="M23-10h18M32-19v18" stroke={INK} strokeWidth="1" /></g>
-    <path d="M0-10h11l8-14h11M11-10l7-17M32-10l-4-19h6M-3-20h16M15-28h6" fill="none" stroke={INK} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-    <path d="M18-30l5-12" stroke={POT} strokeWidth="7" strokeLinecap="round" />
-    <path d="M23-40l8 10" stroke={POT} strokeWidth="3.5" strokeLinecap="round" />
-    <path d="M18-29l6 9-4 8" fill="none" stroke={INK} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-    <circle cx="25" cy="-48" r="5.5" fill={INK} />
-  </g>
-);
-
-function Skyline({ className, ambient, lit, pulse }) {
-  const mid = MID.map(([x, w, h, gb], i) => {
-    const t = G - h;
-    const cols = Math.floor((w - 24) / 22);
-    const rows = Math.floor((h - 30) / 26);
-    const sx = x + (w - (cols * 22 - 12)) / 2;
-    const win = [];
-    for (let r = 0; r < rows; r++)
-      for (let c = 0; c < cols; c++)
-        win.push(<rect key={r + "-" + c} x={sx + c * 22} y={t + 16 + r * 26} width="10" height="13" rx="1.5" fill={SK.midWin} />);
-    return (
-      <g key={i}>
-        {gb ? <path d={`M${x - 4} ${t}L${x + w / 2} ${t - w * 0.3}L${x + w + 4} ${t}z`} fill={SK.midRoof} /> : null}
-        <rect x={x} y={t} width={w} height={h} fill={SK.mid[i % SK.mid.length]} />
-        <rect x={x + w - 12} y={t} width="12" height={h} fill={SK.midShade} />
-        {win}
-      </g>
-    );
-  });
-  const pk = pulse ? pulse.split(":")[0] : null;
-  const near = NEAR.map(([x, w, h, gb], b) => {
-    const t = G - h;
-    const cols = Math.floor((w - 28) / 30);
-    const rows = Math.floor((h - 34) / 34);
-    const sx = x + (w - (cols * 30 - 14)) / 2;
-    const win = [];
-    for (let r = 0; r < rows; r++)
-      for (let c = 0; c < cols; c++) {
-        const key = `${b}-${r}-${c}`;
-        const wx = sx + c * 30, wy = t + 18 + r * 34;
-        const on = LIT.has(key) || (lit && lit.has(key));
-        win.push(<rect key={key} className="nw" x={wx} y={wy} width="16" height="20" rx="2" style={{ fill: on ? SK.lit : SK.win }} />);
-        if (pk === key)
-          win.push(<motion.circle key={"p" + pulse} cx={wx + 8} cy={wy + 10} fill="none" stroke={SK.lit} strokeWidth="3"
-            initial={{ r: 8, opacity: 0.9 }} animate={{ r: 48, opacity: 0 }} transition={{ duration: 1.7, ease: "easeOut" }} />);
-      }
-    return (
-      <g key={b}>
-        {gb ? (
-          <>
-            <path d={`M${x - 6} ${t}L${x + w / 2} ${t - w * 0.32}L${x + w + 6} ${t}z`} fill={SK.roofL} />
-            <path d={`M${x + w / 2} ${t - w * 0.32}L${x + w + 6} ${t}L${x + w / 2} ${t}z`} fill={SK.roofD} />
-          </>
-        ) : <rect x={x - 3} y={t - 6} width={w + 6} height="6" fill={SK.cap} />}
-        <rect x={x} y={t} width={w} height={h} fill={SK.face[b % SK.face.length]} />
-        <rect x={x + w - 14} y={t} width="14" height={h} fill={SK.faceShade} />
-        {win}
-        <rect x={x + w / 2 - 11} y={G - 30} width="22" height="30" rx="2" fill={SK.door} />
-      </g>
-    );
-  });
-  return (
-    <svg className={className} viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      {ambient && CLOUDS.map(([x, y, s, d, dl], i) => (
-        <g key={i} className="cloud" style={{ animationDuration: d + "s", animationDelay: dl + "s" }}><Cloud x={x} y={y} s={s} /></g>
-      ))}
-      <rect x="0" y={HZ} width="1440" height="160" fill={SK.sea} />
-      <Coast />
-      {ambient && <g className="ferry"><g transform={`translate(140 ${HZ - 3})`}><Ferry /></g></g>}
-      <g fill={SK.far}>
-        {FAR.map(([x, y, w], i) => <rect key={i} x={x} y={y} width={w} height={360 - y} />)}
-        <rect x="150" y="176" width="46" height="184" />
-        <path d="M146 178 173 62l27 116z" />
-        <rect x="470" y="92" width="78" height="268" />
-        {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={470 + i * 17} y="76" width="10" height="20" />)}
-      </g>
-      {mid}
-      {near}
-      {TREES.map(([x, r], i) => (
-        <g key={i}>
-          <rect x={x - 3} y={G - 30} width="6" height="30" fill={SK.trunk} />
-          <circle cx={x} cy={G - 30 - r * 0.6} r={r} fill={SK.tree} />
-          <circle cx={x - r * 0.3} cy={G - 30 - r * 0.85} r={r * 0.5} fill={SK.treeL} />
-        </g>
-      ))}
-      <rect x="0" y={G} width="1440" height="14" fill={SK.ground} />
-      {ambient && <g className="bike"><g transform={`translate(-100 ${G + 6})`}><Bike /></g></g>}
-    </svg>
-  );
-}
-
-/* ---------- hero: sökruta först, som på bostadssajterna ---------- */
 const FEED_IDS = ["soder", "ramlosa", "dalhem", "norr"];
-const ARRIVE = ["1-0-1", "4-1-2", "2-1-4"];
 
 function useFeed(active) {
   const [k, setK] = useState(0);
@@ -312,7 +213,60 @@ function SearchBar({ filters, onSearch }) {
   );
 }
 
-function FloatCard({ k }) {
+// Riktig film över Helsingborg läggs i public/film/ och pekas ut här, t.ex. "film/karnan". Tills dess visas en stillbild.
+const FILM = null;
+const FILM_CREDIT = "Film: Helsingborgs stad / Stefan Siwersson, CC BY 3.0";
+// Annonsnålar över staden. x/y gäller dator, mx/my mobil (saknas = visas inte i mobilen).
+const PINS = [
+  { id: "soder", x: 71, y: 44, mx: 5, my: 80 },
+  { id: "tagaborg", x: 91, y: 47 },
+  { id: "ramlosa", x: 81, y: 59, mx: 56, my: 78 },
+  { id: "dalhem", x: 88, y: 72, mx: 24, my: 90 },
+  { id: "norr", x: 77, y: 84 },
+  { id: "raa", x: 92, y: 88 },
+];
+
+function HeroMedia({ k }) {
+  const on = useContext(MotionOn);
+  const [ready, setReady] = useState(false);
+  const vid = useRef(null);
+  const all = useMemo(() => rank(24000, 1), []);
+  useEffect(() => { setReady(true); }, []);
+  useEffect(() => {
+    const v = vid.current;
+    if (!v) return;
+    const save = navigator.connection && navigator.connection.saveData;
+    if (on && !save) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
+  }, [on, ready]);
+  return (
+    <div className="hero-media" aria-hidden="true">
+      <img className="hero-img" src="img/hero-1280.webp" srcSet="img/hero-768.webp 768w, img/hero-1280.webp 1280w, img/hero-1600.webp 1600w"
+        sizes="(max-width: 1240px) 100vw, 1240px" width="1600" height="1000" alt="" fetchpriority="high" decoding="async" />
+      {FILM && ready && <video ref={vid} className="hero-vid" muted loop playsInline preload="none" poster="img/hero-1280.webp" data-src={FILM + ".mp4"} />}
+      <div className="hero-shade" />
+      {ready && (
+        <div className="pins">
+          {PINS.map((p, n) => {
+            const h = all.find((x) => x.id === p.id);
+            const Ico = ICON[h.s];
+            const act = FEED_IDS[k] === p.id;
+            return (
+              <motion.span key={p.id} className={"pin" + (act ? " on" : "") + (p.mx == null ? " pin-wide" : "")}
+                style={{ "--x": p.x + "%", "--y": p.y + "%", "--mx": (p.mx ?? 0) + "%", "--my": (p.my ?? 0) + "%" }}
+                initial={{ opacity: 0, y: -16, scale: 0.85 }} animate={{ opacity: 1, y: 0, scale: act ? 1.06 : 1 }}
+                transition={{ delay: 0.5 + n * 0.16, type: "spring", stiffness: 420, damping: 24, scale: { delay: 0 } }}>
+                {Ico && <Ico size={13} sw={2.6} />}{kr(h.rent)}
+                {act && <span className="pin-ring" />}
+              </motion.span>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function FloatCard({ k, onOpen }) {
   const all = useMemo(() => rank(24000, 1), []);
   const h = all.find((x) => x.id === FEED_IDS[k]);
   return (
@@ -323,7 +277,7 @@ function FloatCard({ k }) {
         <div className="ph float-ph"><Photo h={h} sizes="96px" eager /><span className="lc-new">Ny i dag</span></div>
         <div className="float-body">
           <Chip s={h.s} />
-          <b className="float-t">{h.title}</b>
+          <b className="float-t"><a className="lc-link" href={"#annons-" + h.id} onClick={(e) => { e.preventDefault(); onOpen(h.id); }}>{h.title}</a></b>
           <span className="float-m">{h.area} · {h.rooms} rum · {h.m2} m²</span>
           <span className="float-p"><b>{kr(h.rent)}</b> /mån</span>
         </div>
@@ -332,22 +286,22 @@ function FloatCard({ k }) {
   );
 }
 
-function Hero({ filters, onSearch, still, setStill }) {
+function Hero({ filters, onSearch, still, setStill, onOpen }) {
   const on = useContext(MotionOn);
   const cardRef = useRef(null);
   const seen = useInView(cardRef, { amount: 0.3 });
   const k = useFeed(on && seen);
-  const lit = useMemo(() => new Set(ARRIVE.slice(0, k)), [k]);
   return (
     <section className="hero" id="top" aria-labelledby="h1">
       <div className="hero-card" ref={cardRef}>
-        <Skyline className="sky-svg" ambient lit={lit} pulse={k ? ARRIVE[k - 1] + ":" + k : null} />
+        <HeroMedia k={k} />
         <div className="hero-copy">
           <h1 id="h1"><Words text="Lediga hyresrätter i Helsingborg" /></h1>
           <p className="hero-sub fade">Alla värdar på ett ställe, även de små. På varje annons ser du direkt om du kan få den.</p>
           <SearchBar filters={filters} onSearch={onSearch} />
         </div>
-        <FloatCard k={k} />
+        <FloatCard k={k} onOpen={onOpen} />
+        {FILM && <span className="hero-credit">{FILM_CREDIT}</span>}
         <button type="button" className="still-btn" onClick={() => setStill(!still)}>
           {still ? <Play size={18} /> : <Pause size={18} />}
           <span className="sr">{still ? "Starta rörelserna" : "Pausa rörelserna"}</span>
@@ -366,7 +320,7 @@ const PRESETS = [
 const QS = [[0, "Ingen"], [1, "1 år"], [3, "3 år"], [5, "5 år+"]];
 const MIN = 12000, MAX = 50000;
 
-function ListingCard({ h, saved, onSave }) {
+function ListingCard({ h, saved, onSave, onOpen }) {
   return (
     <article className={"lcard is-" + h.s} aria-labelledby={"t-" + h.id}>
       <div className="lc-img">
@@ -384,7 +338,9 @@ function ListingCard({ h, saved, onSave }) {
         </motion.button>
       </div>
       <div className="lc-body">
-        <h3 id={"t-" + h.id}>{h.title}</h3>
+        <h3 id={"t-" + h.id}>
+          <a className="lc-link" href={"#annons-" + h.id} onClick={(e) => { e.preventDefault(); onOpen(h.id); }}>{h.title}</a>
+        </h3>
         <p className="lc-meta">{h.area} · {h.rooms} rum · {h.m2} m²</p>
         <p className="lc-price"><b>{kr(h.rent)}</b> /mån · Inflytt {h.move}</p>
         <p className="lc-why">{h.why}</p>
@@ -394,19 +350,16 @@ function ListingCard({ h, saved, onSave }) {
   );
 }
 
-function Listings({ filters, setFilters, prof, setProf }) {
+function Listings({ filters, setFilters, prof, setProf, saved, toggleSave, open, setOpen, onOpen }) {
   const [sort, setSort] = useState("chans");
   const [only, setOnly] = useState(false);
-  const [open, setOpen] = useState(false);
   const [all, setAll] = useState(false);
-  const [saved, setSaved] = useState(() => new Set());
   const list = useMemo(() => rank(prof.inc, prof.q, sort), [prof, sort]);
   const shown = list.filter((h) => match(h, filters) && (!only || canGet(h.s)));
   const can = shown.filter((h) => canGet(h.s)).length;
   const visible = all ? shown : shown.slice(0, 6);
   const pct = ((prof.inc - MIN) / (MAX - MIN)) * 100;
   const active = filters.area || filters.rooms || filters.max || only;
-  const toggleSave = (id) => setSaved((s) => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n; });
   return (
     <section className="band" id="lediga" aria-labelledby="h-lediga">
       <div className="wrap">
@@ -482,7 +435,7 @@ function Listings({ filters, setFilters, prof, setProf }) {
               {visible.map((h) => (
                 <motion.li key={h.id} layout="position" initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.97, transition: { duration: 0.15 } }} transition={{ type: "spring", stiffness: 380, damping: 34 }}>
-                  <ListingCard h={h} saved={saved.has(h.id)} onSave={() => toggleSave(h.id)} />
+                  <ListingCard h={h} saved={saved.has(h.id)} onSave={() => toggleSave(h.id)} onOpen={onOpen} />
                 </motion.li>
               ))}
             </AnimatePresence>
@@ -506,6 +459,195 @@ function Listings({ filters, setFilters, prof, setProf }) {
         <p className="small sample">Exempel. Lägenheterna och kraven är påhittade för att visa idén, och fotona är lånade från Unsplash.</p>
       </div>
     </section>
+  );
+}
+
+/* ---------- en annons i detalj ---------- */
+const multText = (m) => m.toLocaleString("sv-SE");
+const qShort = (q) => (q === 0 ? "Ingen" : q === 5 ? "5 år+" : q + " år");
+const ago = (d) => (d === 0 ? "i dag" : d === 1 ? "i går" : d + " dagar sedan");
+const URVAL = { urval: "Värden väljer", forst: "Först till kvarn", ko: "Längst kötid först" };
+const VERDICT = {
+  ja: (h) => ({ t: "Du kvalar in", p: h.kind === "ko" ? "Du har kötiden som krävs. Den som stått längst i kön får erbjudandet först." : "Du uppfyller värdens krav. Värden väljer bland alla som gör det, så skicka intresse i god tid." }),
+  forst: () => ({ t: "Du kvalar in, först till kvarn", p: "Du uppfyller kraven, och värden tar den som hör av sig först. Här lönar det sig att vara snabb." }),
+  ko: (h, p) => ({ t: "Du saknar kötid", p: `Värden kräver ${h.years} års kötid och du har ${p.q === 0 ? "ingen" : qShort(p.q).toLowerCase()}. Ställ dig i kön redan nu, så börjar tiden räknas.` }),
+  nej: (h, p, need) => ({ t: "Inkomsten räcker inte", p: `Värden kräver ${kr(need)} i månaden och du har ${kr(p.inc)}.` }),
+};
+
+function ChanceBox({ h, prof, onEdit }) {
+  const need = Math.round(h.rent * h.mult);
+  const v = VERDICT[h.s](h, prof, need);
+  const rows = [
+    { l: "Inkomst", req: `${multText(h.mult)} × hyran, ${kr(need)}`, you: kr(prof.inc), ok: prof.inc >= need },
+    { l: "Kötid", req: h.kind === "ko" ? `${h.years} år` : "Krävs inte", you: qShort(prof.q), ok: h.kind !== "ko" || prof.q >= h.years },
+    { l: "Urval", req: URVAL[h.kind] },
+  ];
+  return (
+    <section className={"chance is-" + h.s} aria-labelledby="lv-ch">
+      <div className="chance-head"><span className="chance-ic" aria-hidden="true">{React.createElement(ICON[h.s] || XIcon, { size: 17, sw: 2.6 })}</span><h3 id="lv-ch">{v.t}</h3></div>
+      <p className="chance-p">{v.p}</p>
+      <ul className="req">
+        {rows.map((r) => (
+          <li key={r.l}>
+            <span className="req-l">{r.l}</span>
+            <span className="req-v">{r.req}</span>
+            {r.you ? (
+              <span className={"you " + (r.ok ? "ok" : "no")}>
+                {r.ok ? <Check size={15} sw={2.6} /> : <XIcon size={15} sw={2.6} />}
+                <span className="sr">{r.ok ? "Uppfyllt, du har " : "Inte uppfyllt, du har "}</span>{r.you}
+              </span>
+            ) : <span />}
+          </li>
+        ))}
+      </ul>
+      <p className="chance-foot">Räknat på {kr(prof.inc)} i månaden och {qText(prof.q)} kötid.{" "}
+        <button type="button" className="linkbtn" onClick={onEdit}>Ändra</button>
+      </p>
+    </section>
+  );
+}
+
+function Gallery({ h }) {
+  const pics = [[h.id, h.alt], ...(h.more || [])];
+  const ref = useRef(null);
+  const [i, setI] = useState(0);
+  const reduce = useReducedMotion();
+  const many = pics.length > 1;
+  const go = (n) => {
+    const el = ref.current;
+    if (!el) return;
+    const t = Math.max(0, Math.min(pics.length - 1, n));
+    el.scrollTo({ left: t * el.clientWidth, behavior: reduce ? "auto" : "smooth" });
+  };
+  const onScroll = () => { const el = ref.current; if (el) setI(Math.round(el.scrollLeft / Math.max(1, el.clientWidth))); };
+  return (
+    <div className="gal">
+      <div className="gal-track" ref={ref} onScroll={onScroll} tabIndex={many ? 0 : -1} role="group" aria-roledescription="bildspel"
+        aria-label={`Bilder, ${pics.length} st. Bläddra med piltangenterna.`}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight") { e.preventDefault(); go(i + 1); }
+          if (e.key === "ArrowLeft") { e.preventDefault(); go(i - 1); }
+        }}>
+        {pics.map(([k, alt], n) => (
+          <figure className="gal-slide" key={k} aria-label={`Bild ${n + 1} av ${pics.length}`}>
+            <Photo k={k} alt={alt} sizes="(max-width: 760px) 100vw, 820px" eager={n < 2} />
+          </figure>
+        ))}
+      </div>
+      {many && (
+        <>
+          <button type="button" className="gal-nav gal-prev" onClick={() => go(i - 1)} disabled={i === 0} aria-label="Föregående bild"><ChevL size={20} /></button>
+          <button type="button" className="gal-nav gal-next" onClick={() => go(i + 1)} disabled={i === pics.length - 1} aria-label="Nästa bild"><ChevR size={20} /></button>
+          <span className="gal-count" aria-hidden="true">{i + 1} / {pics.length}</span>
+        </>
+      )}
+    </div>
+  );
+}
+
+const FOCUSABLE = 'a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])';
+
+function ListingView({ h, prof, saved, onSave, onClose, onEdit, onWatch }) {
+  const ref = useRef(null);
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+  const [note, setNote] = useState("");
+  const [mobile] = useState(() => typeof window !== "undefined" && window.matchMedia("(max-width: 760px)").matches);
+  useEffect(() => {
+    const prev = document.activeElement;
+    const html = document.documentElement;
+    const sw = window.innerWidth - html.clientWidth;
+    html.style.overflow = "hidden";
+    if (sw > 0) document.body.style.paddingRight = sw + "px";
+    if (ref.current) ref.current.focus({ preventScroll: true });
+    const onKey = (e) => { if (e.key === "Escape") { e.preventDefault(); closeRef.current(); } };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      html.style.overflow = "";
+      document.body.style.paddingRight = "";
+      if (prev && prev.focus && document.contains(prev)) prev.focus({ preventScroll: true });
+    };
+  }, []);
+  useEffect(() => { setNote(""); if (ref.current) ref.current.scrollTop = 0; }, [h.id]);
+  const trap = (e) => {
+    if (e.key !== "Tab" || !ref.current) return;
+    const f = [...ref.current.querySelectorAll(FOCUSABLE)].filter((x) => x.getClientRects().length);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1], a = document.activeElement;
+    if (e.shiftKey && (a === first || a === ref.current)) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && a === last) { e.preventDefault(); first.focus(); }
+  };
+  const url = "https://bochans.se/#annons-" + h.id;
+  const share = async () => {
+    try {
+      if (navigator.share) { await navigator.share({ title: h.title + " – Bochans", url }); return; }
+      await navigator.clipboard.writeText(url);
+      setNote("Länken är kopierad.");
+    } catch (e) {
+      if (e && e.name === "AbortError") return;
+      setNote("Kopiera länken: " + url);
+    }
+  };
+  const apply = () => setNote("Det här är en exempelannons, så knappen leder inte vidare än. I den riktiga tjänsten tar den dig till värdens egen ansökan.");
+  const facts = [
+    ["Hyra", kr(h.rent) + " /mån"],
+    ["Storlek", `${h.rooms} rum, ${h.m2} m²`],
+    ["Våning", h.floor],
+    ["Inflytt", h.move],
+    ["Kontrakt", "Förstahand, tills vidare"],
+    ["I hyran ingår", "Värme och vatten"],
+    ["Hyresvärd", h.host],
+    ["Urval", URVAL[h.kind]],
+  ];
+  return (
+    <div className="lv-wrap">
+      <motion.div className="lv-back" onClick={onClose} aria-hidden="true"
+        initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} />
+      <motion.div ref={ref} className="lv" role="dialog" aria-modal="true" aria-labelledby="lv-t" tabIndex={-1} onKeyDown={trap}
+        initial={mobile ? { y: "100%" } : { opacity: 0, y: 28, scale: 0.98 }}
+        animate={mobile ? { y: 0 } : { opacity: 1, y: 0, scale: 1 }}
+        exit={mobile ? { y: "100%", transition: { duration: 0.25, ease: EASE } } : { opacity: 0, y: 18, scale: 0.98, transition: { duration: 0.18 } }}
+        transition={{ type: "spring", stiffness: 320, damping: 34 }}>
+        <div className="lv-bar">
+          <button type="button" className="lv-ic" onClick={onClose} aria-label="Stäng annonsen"><XIcon size={20} /></button>
+          <div className="lv-bar-r">
+            <button type="button" className="lv-ic" onClick={share} aria-label="Dela annonsen"><ShareIc size={18} /></button>
+            <button type="button" className={"lv-ic" + (saved ? " on" : "")} onClick={onSave} aria-pressed={saved}
+              aria-label={saved ? "Ta bort från sparade" : "Spara annonsen"}><Heart on={saved} size={18} /></button>
+          </div>
+        </div>
+        <Gallery key={h.id} h={h} />
+        <div className="lv-body">
+          <div className="lv-badges">
+            <Chip s={h.s} />
+            {h.fresh <= 1 && <span className="lc-new lv-new">Ny</span>}
+            <span className="lv-ago">Upplagd {ago(h.fresh)}</span>
+          </div>
+          <h2 id="lv-t" className="lv-t">{h.title}</h2>
+          <p className="lv-meta">{h.area} · {h.rooms} rum · {h.m2} m² · {/av/.test(h.floor) ? "Våning " + h.floor : h.floor}</p>
+          <ChanceBox h={h} prof={prof} onEdit={onEdit} />
+          <h3 className="lv-h">Om lägenheten</h3>
+          <p className="lv-desc">{h.desc}</p>
+          <ul className="lv-feat" aria-label="Det här finns">
+            {h.feat.map((f) => <li key={f}><Check size={15} sw={2.4} />{f}</li>)}
+          </ul>
+          <h3 className="lv-h">Fakta</h3>
+          <dl className="lv-facts">
+            {facts.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}
+          </dl>
+          <div className="lv-more">
+            <button type="button" className="btn btn-line btn-s" onClick={onWatch}><Bell size={16} />Bevaka liknande i {h.area}</button>
+          </div>
+          <p className="small lv-sample">Exempelannons. Lägenheten och kraven är påhittade, och fotona kommer från Unsplash.</p>
+        </div>
+        <div className="lv-cta">
+          <p className="lv-note" role="status" aria-live="polite">{note}</p>
+          <div className="lv-cta-p"><span><b>{kr(h.rent)}</b> /mån</span><span>Inflytt {h.move}</span></div>
+          <button type="button" className="btn btn-ink" onClick={apply}>Sök hos värden<ArrowUR size={18} /></button>
+        </div>
+      </motion.div>
+    </div>
   );
 }
 
@@ -755,6 +897,10 @@ export default function App() {
   const [role, setRole] = useState("soker");
   const [filters, setFilters] = useState({ area: "", rooms: "", max: "" });
   const [prof, setProf] = useState({ inc: 24000, q: 1 });
+  const [profOpen, setProfOpen] = useState(false);
+  const [saved, setSaved] = useState(() => new Set());
+  const [openId, setOpenId] = useState(null);
+  const toggleSave = useCallback((id) => setSaved((s) => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n; }), []);
   const watchRef = useRef(null);
   const watchIn = useInView(watchRef, { amount: 0.2 });
   const [past, setPast] = useState(false);
@@ -771,14 +917,42 @@ export default function App() {
     const el = document.getElementById("lediga");
     if (el) el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   };
+  useEffect(() => {
+    const read = () => {
+      const m = window.location.hash.match(/^#annons-([a-z]+)$/);
+      setOpenId(m && HOMES.some((x) => x.id === m[1]) ? m[1] : null);
+    };
+    read();
+    window.addEventListener("popstate", read);
+    window.addEventListener("hashchange", read);
+    return () => { window.removeEventListener("popstate", read); window.removeEventListener("hashchange", read); };
+  }, []);
+  const openListing = useCallback((id) => {
+    if (window.location.hash !== "#annons-" + id) window.history.pushState({ annons: id }, "", "#annons-" + id);
+    setOpenId(id);
+  }, []);
+  const closeListing = useCallback(() => {
+    if (window.history.state && window.history.state.annons) window.history.back();
+    else { window.history.replaceState(null, "", window.location.pathname + window.location.search); setOpenId(null); }
+  }, []);
+  const afterClose = (fn) => { closeListing(); setTimeout(fn, 340); };
+  const scrollToId = (id, block = "start") => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block }); };
+  const editProfile = () => afterClose(() => { setProfOpen(true); scrollToId("lediga"); });
+  const watchSimilar = () => afterClose(() => scrollToId("anmal", "center"));
+  const lh = useMemo(() => {
+    const b = HOMES.find((x) => x.id === openId);
+    return b ? { ...b, ...judge(b, prof.inc, prof.q) } : null;
+  }, [openId, prof]);
   const on = mounted && !reduce && !still;
   return (
     <MotionConfig reducedMotion="user">
       <MotionOn.Provider value={on}>
+        <div className="shell" inert={lh ? true : undefined}>
         <Header />
         <main>
-          <Hero filters={filters} onSearch={onSearch} still={still} setStill={setStill} />
-          <Listings filters={filters} setFilters={setFilters} prof={prof} setProf={setProf} />
+          <Hero filters={filters} onSearch={onSearch} still={still} setStill={setStill} onOpen={openListing} />
+          <Listings filters={filters} setFilters={setFilters} prof={prof} setProf={setProf} saved={saved} toggleSave={toggleSave}
+            open={profOpen} setOpen={setProfOpen} onOpen={openListing} />
           <How />
           <Watch role={role} setRole={setRole} watchRef={watchRef} />
           <Landlords onPick={setRole} />
@@ -792,6 +966,13 @@ export default function App() {
               <span>Gratis bevakning i Helsingborg</span>
               <a className="btn btn-ink btn-s" href="#anmal">Skapa bevakning</a>
             </motion.div>
+          )}
+        </AnimatePresence>
+        </div>
+        <AnimatePresence>
+          {lh && (
+            <ListingView key="lv" h={lh} prof={prof} saved={saved.has(lh.id)} onSave={() => toggleSave(lh.id)}
+              onClose={closeListing} onEdit={editProfile} onWatch={watchSimilar} />
           )}
         </AnimatePresence>
       </MotionOn.Provider>

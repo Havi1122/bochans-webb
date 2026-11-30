@@ -70,5 +70,137 @@
   "alt": "Stort kök med matbord för hela familjen",
   "w": 1600,
   "h": 1067
+ },
+ "soder-2": {
+  "unsplash": "photo-1722942432530-0a68d5ab9cf1",
+  "alt": "Kök med matplats vid fönstret",
+  "w": 1600,
+  "h": 1067
+ },
+ "soder-3": {
+  "unsplash": "photo-1723641298357-d05482421a7d",
+  "alt": "Sovrum med dubbelsäng och ljusa väggar",
+  "w": 1600,
+  "h": 1067
+ },
+ "tagaborg-2": {
+  "unsplash": "photo-1721522000055-795cf74e9856",
+  "alt": "Kök med rosa kakel och fönster mot gården",
+  "w": 1600,
+  "h": 1067
+ },
+ "dalhem-2": {
+  "unsplash": "photo-1781249144411-e6495e75e889",
+  "alt": "Vardagsrum i öppen planlösning mot köket",
+  "w": 1600,
+  "h": 1067
+ },
+ "dalhem-3": {
+  "unsplash": "photo-1722248211792-a71ce98237ce",
+  "alt": "Sovrum med fönster mot grönska",
+  "w": 1600,
+  "h": 1067
+ },
+ "planteringen-2": {
+  "unsplash": "photo-1776673687936-65e63a5a3e05",
+  "alt": "Vardagsrum med soffa och stora fönster",
+  "w": 1600,
+  "h": 1067
+ },
+ "planteringen-3": {
+  "unsplash": "photo-1722942432016-7b4bb05c9945",
+  "alt": "Sovrum med platsbyggda garderober",
+  "w": 1600,
+  "h": 1067
+ },
+ "ramlosa-2": {
+  "unsplash": "photo-1722248240765-cba73bf26b54",
+  "alt": "Matplats med pendellampa vid fönstret",
+  "w": 1600,
+  "h": 1067
+ },
+ "ramlosa-3": {
+  "unsplash": "photo-1723810391411-477490be9250",
+  "alt": "Sovrum med säng och långa gardiner",
+  "w": 1600,
+  "h": 1067
+ },
+ "norr-2": {
+  "unsplash": "photo-1702014859908-d48b9b844240",
+  "alt": "Pentry och matplats vid entrén",
+  "w": 1600,
+  "h": 1067
+ },
+ "centrum-2": {
+  "unsplash": "photo-1722248240306-4268d435dfc4",
+  "alt": "Kök med vita luckor och gott om arbetsyta",
+  "w": 1600,
+  "h": 1067
+ },
+ "eneborg-2": {
+  "unsplash": "photo-1722942717806-6e42bce0552d",
+  "alt": "Kök med utsikt in mot vardagsrummet",
+  "w": 1600,
+  "h": 1067
+ },
+ "fredriksdal-2": {
+  "unsplash": "photo-1722942432600-c0d310ad4298",
+  "alt": "Kök med matbord vid fönstret",
+  "w": 1600,
+  "h": 1067
+ },
+ "fredriksdal-3": {
+  "unsplash": "photo-1721523233705-a48032ac1bc8",
+  "alt": "Ljust sovrum med växter",
+  "w": 1600,
+  "h": 1067
+ },
+ "olympia-2": {
+  "unsplash": "photo-1721742148228-0d71e09ad426",
+  "alt": "Soffhörna vid fönstret",
+  "w": 1600,
+  "h": 1067
+ },
+ "olympia-3": {
+  "unsplash": "photo-1721742736294-db991ebc39af",
+  "alt": "Sovrum med parkettgolv",
+  "w": 1600,
+  "h": 1067
+ },
+ "raa-2": {
+  "unsplash": "photo-1722942432806-0c07e4b7a5db",
+  "alt": "Kök med matbord och öppna hyllor",
+  "w": 1600,
+  "h": 1067
+ },
+ "raa-3": {
+  "unsplash": "photo-1722942625318-0b9f8bceebf7",
+  "alt": "Sovrum med byrå och högt i tak",
+  "w": 1600,
+  "h": 1067
+ },
+ "stattena-2": {
+  "unsplash": "photo-1722942434635-0b34e98811d8",
+  "alt": "Vardagsrum med hörnsoffa",
+  "w": 1600,
+  "h": 1067
+ },
+ "stattena-3": {
+  "unsplash": "photo-1722650363574-a3e62663719f",
+  "alt": "Sovrum med säng mot spjälvägg",
+  "w": 1600,
+  "h": 1067
+ },
+ "stattena-4": {
+  "unsplash": "photo-1721739224991-92cf7fe4e0db",
+  "alt": "Sovrum med plats för skrivbord",
+  "w": 1600,
+  "h": 1067
+ },
+ "hero": {
+  "unsplash": "photo-1671528256735-bfd3d7e1b2e5",
+  "alt": "Helsingborg från ovan med Kärnan, takåsarna och Öresund",
+  "w": 1600,
+  "h": 1000
  }
 }
