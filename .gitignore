@@ -1,0 +1,11 @@
+node_modules/
+dist/
+site/
+shots/
+brand/sheet*.py
+brand/icon-1024-alpha.png
+.DS_Store
+.claude/
+__pycache__/
+*.pyc
+design-system/
