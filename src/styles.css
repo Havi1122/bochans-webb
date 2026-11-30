@@ -86,7 +86,7 @@ legend{padding:0;font-weight:600;font-size:14px}
 .pin-l{position:absolute;left:0;bottom:17px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 12px;border-radius:999px;background:#fff;box-shadow:0 0 0 1.5px var(--ink),0 10px 20px -12px rgba(18,18,18,.5);font-size:14px;font-weight:600;white-space:nowrap;transition:background-color .25s,color .25s}
 .pin-l::before{content:"";position:absolute;inset:-8px -6px -24px}
 .pin-l::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:13px;margin-left:-.75px;background:var(--ink)}
-.pin-d{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:#C4A779;box-shadow:0 0 0 2px #fff;transition:transform .25s}
+.pin-d{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px #fff;transition:transform .25s}
 .pin.on .pin-l,.pin-a:hover .pin-l{background:var(--ink);color:#fff}
 .pin.on .pin-d{transform:scale(1.3)}
 .pin-a:focus-visible{outline:none}

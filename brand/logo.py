@@ -8,7 +8,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.boundsPen import BoundsPen
 
 INK, PAPER = "#121212", "#FFFFFF"
-DOT, DOT_DARK = "#C4A779", "#D2B98E"   # sand: djupare på ljus botten, ljusare på mörk
+DOT, DOT_DARK = INK, PAPER   # punkten i sidans egna färger: svart på ljus botten, vit på mörk
 
 def num(v):
     s = f"{v:.2f}".rstrip("0").rstrip(".")

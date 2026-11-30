@@ -6,7 +6,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from PIL import Image
 from logo import Font, mark, wordmark_svg, icon_svg, icon_parts, num, INK, PAPER, DOT, DOT_DARK
 
-# Loggans utseende: "Bochans." i Inter Tight ExtraBold med en punkt i färg, appikonen "Bo."
+# Loggans utseende: "Bochans." i Inter Tight ExtraBold med en punkt, appikonen "Bo."
 FONT = "node_modules/@fontsource/inter-tight/files/inter-tight-latin-800-normal.woff2"
 STYLE = dict(tracking=-0.02)
 ICON = dict(text="Bo", fill=0.66, dot_color=DOT_DARK, **STYLE)
@@ -28,7 +28,7 @@ id_, (icx, icy, ir), it = icon_parts(f, **ICON)
 const DOT = "{DOT}";       // punkten på ljus botten
 const DOT_DARK = "{DOT_DARK}";  // punkten på mörk botten
 
-// "Bochans." – bokstäverna får textfärgen (currentColor), punkten är sandfärgad. dark = loggan står på mörk botten.
+// "Bochans." – bokstäverna får textfärgen (currentColor), punkten är svart, och vit när loggan står på mörk botten. dark = loggan står på mörk botten.
 export function Wordmark({{ height = 28, title = "Bochans", className = "wordmark", dark = false }}) {{
   return (
     <svg className={{className}} viewBox="{vb}" height={{height}} width={{Math.round(height * {ratio:.4f})}} role="img" aria-label={{title}}>
