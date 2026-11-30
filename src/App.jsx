@@ -205,37 +205,36 @@ function useFeed(active, count) {
   return [k % Math.max(1, count), setK];
 }
 
-function SearchBar({ filters, onSearch }) {
+const digits = (s) => s.replace(/\D/g, "").replace(/^0+/, "").slice(0, 6);
+const spaced = (s) => s.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+
+// Sökrutan frågar det ingen annan frågar: vad du tjänar och hur länge du har stått i kö.
+function SearchBar({ filters, prof, onSearch }) {
   const [area, setArea] = useState(filters.area);
-  const [rooms, setRooms] = useState(filters.rooms);
-  const [max, setMax] = useState(filters.max);
-  useEffect(() => { setArea(filters.area); setRooms(filters.rooms); setMax(filters.max); }, [filters.area, filters.rooms, filters.max]);
+  const [inc, setInc] = useState("");
+  const [q, setQ] = useState(prof.q);
+  useEffect(() => { setArea(filters.area); }, [filters.area]);
+  useEffect(() => { setQ(prof.q); if (prof.own) setInc(String(prof.inc)); }, [prof.q, prof.inc, prof.own]);
   return (
-    <form className="search fade" role="search" aria-label="Sök lediga lägenheter"
-      onSubmit={(e) => { e.preventDefault(); onSearch({ area: area.trim(), rooms, max }); }}>
+    <form className="search fade" role="search" aria-label="Se vilka lägenheter du kan få"
+      onSubmit={(e) => { e.preventDefault(); onSearch({ area: area.trim() }, { inc: inc ? +inc : null, q }); }}>
       <label className="s-field s-area">
         <span className="s-lbl">Område</span>
-        <span className="s-in"><Pin size={18} /><input type="text" value={area} placeholder="t.ex. Söder eller Råå" autoComplete="off"
+        <span className="s-in"><Pin size={18} /><input type="text" value={area} placeholder="Hela Helsingborg" autoComplete="off"
           onChange={(e) => setArea(e.target.value)} /></span>
       </label>
       <label className="s-field">
-        <span className="s-lbl">Antal rum</span>
-        <select value={rooms} onChange={(e) => setRooms(e.target.value)}>
-          <option value="">Alla</option>
-          <option value="1">1 rum</option>
-          <option value="2">2 rum</option>
-          <option value="3">3 rum</option>
-          <option value="4">4 rum eller fler</option>
-        </select>
+        <span className="s-lbl">Inkomst före skatt</span>
+        <span className="s-in"><input type="text" inputMode="numeric" value={spaced(inc)} placeholder="t.ex. 28 000" autoComplete="off"
+          onChange={(e) => setInc(digits(e.target.value))} /><span className="s-unit">kr/mån</span></span>
       </label>
       <label className="s-field">
-        <span className="s-lbl">Max hyra</span>
-        <select value={max} onChange={(e) => setMax(e.target.value)}>
-          <option value="">Ingen gräns</option>
-          {[6000, 7000, 8000, 9000, 10000, 12000].map((v) => <option key={v} value={v}>{kr(v)}</option>)}
+        <span className="s-lbl">Kötid</span>
+        <select value={q} onChange={(e) => setQ(+e.target.value)}>
+          {QS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
         </select>
       </label>
-      <motion.button whileTap={{ scale: 0.97 }} className="btn btn-ink s-btn" type="submit"><Search size={18} />Sök</motion.button>
+      <motion.button whileTap={{ scale: 0.97 }} className="btn btn-ink s-btn" type="submit">Visa vad jag kan få</motion.button>
     </form>
   );
 }
@@ -401,7 +400,7 @@ function FloatCard({ id, onOpen, onHold }) {
   );
 }
 
-function Hero({ filters, onSearch, still, setStill, onOpen }) {
+function Hero({ filters, prof, onSearch, still, setStill, onOpen }) {
   const on = useContext(MotionOn);
   const cardRef = useRef(null);
   const seen = useInView(cardRef, { amount: 0.3 });
@@ -423,9 +422,10 @@ function Hero({ filters, onSearch, still, setStill, onOpen }) {
     <section className="hero" id="top" aria-labelledby="h1">
       <div className="hero-card" ref={cardRef}>
         <div className="hero-copy" onFocus={() => setBusy(true)} onBlur={() => setBusy(false)}>
-          <h1 id="h1"><Words text="Lediga hyresrätter i Helsingborg" /></h1>
-          <p className="hero-sub fade">Alla värdar på ett ställe, även de små. På varje annons ser du direkt om du kan få den.</p>
-          <SearchBar filters={filters} onSearch={onSearch} />
+          <h1 id="h1"><Words text="Vilka hyresrätter kan du få i Helsingborg?" /></h1>
+          <p className="hero-sub fade">Alla värdar på ett ställe, även de små. Fyll i inkomst och kötid, så ser du vilka lägenheter du kvalar in på.</p>
+          <SearchBar filters={filters} prof={prof} onSearch={onSearch} />
+          <p className="hero-free fade">Gratis och utan abonnemang. Ansökan gör du direkt hos värden.</p>
         </div>
         <FloatCard id={shown} onOpen={onOpen} onHold={setHold} />
         <City shown={shown} narrow={narrow} onHover={onHover} onOpen={onOpen} onLive={setColour} />
@@ -448,7 +448,8 @@ const PRESETS = [
   { l: "Två som flyttar ihop", inc: 48000, q: 1 },
 ];
 const QS = [[0, "Ingen"], [1, "1 år"], [3, "3 år"], [5, "5 år+"]];
-const MIN = 12000, MAX = 50000;
+const PROFILE_KEY = "bochans-profil";
+const MIN = 8000, MAX = 70000;
 
 function ListingCard({ h, saved, onSave, onOpen }) {
   return (
@@ -488,13 +489,13 @@ function Listings({ filters, setFilters, prof, setProf, saved, toggleSave, open,
   const shown = list.filter((h) => match(h, filters) && (!only || canGet(h.s)));
   const can = shown.filter((h) => canGet(h.s)).length;
   const visible = all ? shown : shown.slice(0, 6);
-  const pct = ((prof.inc - MIN) / (MAX - MIN)) * 100;
+  const pct = Math.min(100, Math.max(0, ((prof.inc - MIN) / (MAX - MIN)) * 100));
   const active = filters.area || filters.rooms || filters.max || only;
   return (
     <section className="band" id="lediga" aria-labelledby="h-lediga">
       <div className="wrap">
         <div className="l-head">
-          <h2 id="h-lediga">Lediga lägenheter just nu</h2>
+          <h2 id="h-lediga">Det här kan du få i dag</h2>
           <p className="l-count" aria-live="polite"><b>{shown.length}</b> lediga{filters.area ? ` som matchar ”${filters.area}”` : " i Helsingborg"}, <b>{can}</b> kan du söka</p>
         </div>
         <div className="chips-row" role="group" aria-label="Välj område">
@@ -513,14 +514,33 @@ function Listings({ filters, setFilters, prof, setProf, saved, toggleSave, open,
             <input type="checkbox" checked={only} onChange={(e) => setOnly(e.target.checked)} />
             <span className="sw-track" aria-hidden="true"><span /></span>Bara där jag kvalar in
           </label>
-          <label className="sort">
-            <span>Sortera</span>
-            <select value={sort} onChange={(e) => setSort(e.target.value)}>
-              <option value="chans">Bäst chans först</option>
-              <option value="hyra">Lägst hyra</option>
-              <option value="ny">Nyast</option>
-            </select>
-          </label>
+          <div className="picks">
+            <label className="sort">
+              <span className="sr">Antal rum</span>
+              <select value={filters.rooms} onChange={(e) => setFilters({ ...filters, rooms: e.target.value })}>
+                <option value="">Alla storlekar</option>
+                <option value="1">1 rum</option>
+                <option value="2">2 rum</option>
+                <option value="3">3 rum</option>
+                <option value="4">4 rum eller fler</option>
+              </select>
+            </label>
+            <label className="sort">
+              <span className="sr">Högsta hyra</span>
+              <select value={filters.max} onChange={(e) => setFilters({ ...filters, max: e.target.value })}>
+                <option value="">Alla hyror</option>
+                {[6000, 7000, 8000, 9000, 10000, 12000].map((v) => <option key={v} value={v}>Högst {kr(v)}</option>)}
+              </select>
+            </label>
+            <label className="sort">
+              <span className="sr">Sortera</span>
+              <select value={sort} onChange={(e) => setSort(e.target.value)}>
+                <option value="chans">Bäst chans först</option>
+                <option value="hyra">Lägst hyra</option>
+                <option value="ny">Nyast</option>
+              </select>
+            </label>
+          </div>
         </div>
         <AnimatePresence initial={false}>
           {open && (
@@ -532,7 +552,7 @@ function Listings({ filters, setFilters, prof, setProf, saved, toggleSave, open,
                   <div className="presets">
                     {PRESETS.map((p) => (
                       <button key={p.l} type="button" aria-pressed={prof.inc === p.inc && prof.q === p.q}
-                        onClick={() => setProf({ inc: p.inc, q: p.q })}>{p.l}</button>
+                        onClick={() => setProf({ ...prof, inc: p.inc, q: p.q })}>{p.l}</button>
                     ))}
                   </div>
                 </fieldset>
@@ -542,7 +562,7 @@ function Listings({ filters, setFilters, prof, setProf, saved, toggleSave, open,
                     <output htmlFor="inkomst">{kr(prof.inc)}</output>
                   </div>
                   <input id="inkomst" className="range" type="range" min={MIN} max={MAX} step={500} value={prof.inc}
-                    onChange={(e) => setProf({ ...prof, inc: +e.target.value })} style={{ "--p": pct + "%" }} />
+                    onChange={(e) => setProf({ ...prof, inc: +e.target.value, own: true })} style={{ "--p": pct + "%" }} />
                   <div className="range-ends"><span>{kr(MIN)}</span><span>{kr(MAX)}</span></div>
                 </div>
                 <fieldset>
@@ -919,8 +939,8 @@ function Watch({ role, setRole, watchRef }) {
     <section className="band" id="bevakning" aria-labelledby="h-bev" ref={watchRef}>
       <div className="wrap split">
         <Reveal className="copy">
-          <h2 id="h-bev">Bevaka lediga lägenheter</h2>
-          <p className="lead">Säg vad du söker en gång. Vi hör av oss när något dyker upp som passar dig och som du faktiskt kan få. Det är gratis.</p>
+          <h2 id="h-bev">Vi säger till när det finns något du kan få</h2>
+          <p className="lead">Säg vad du söker en gång. Vi hör bara av oss om lägenheter som passar dig och som du faktiskt kvalar in på. Det är gratis.</p>
           <div className="card watch-card" id="anmal">
             <Signup id="bev" cta="Skapa bevakning" note="Gratis. Vi mejlar bara om Bochans." withRole role={role} setRole={setRole} />
           </div>
@@ -1032,7 +1052,18 @@ export default function App() {
   const [still, setStill] = useState(false);
   const [role, setRole] = useState("soker");
   const [filters, setFilters] = useState({ area: "", rooms: "", max: "" });
-  const [prof, setProf] = useState({ inc: 24000, q: 1 });
+  const [prof, setProfRaw] = useState({ inc: 24000, q: 0, own: false });
+  // Profilen sparas i webbläsaren, så att den finns kvar nästa gång och på de andra sidorna.
+  const setProf = useCallback((p) => {
+    setProfRaw(p);
+    try { window.localStorage.setItem(PROFILE_KEY, JSON.stringify({ inc: p.inc, q: p.q, own: !!p.own })); } catch (e) { /* privat läge */ }
+  }, []);
+  useEffect(() => {
+    try {
+      const p = JSON.parse(window.localStorage.getItem(PROFILE_KEY) || "null");
+      if (p && p.inc > 0 && p.inc < 1e6 && [0, 1, 3, 5].includes(p.q)) setProfRaw({ inc: p.inc, q: p.q, own: !!p.own });
+    } catch (e) { /* inget sparat */ }
+  }, []);
   const [profOpen, setProfOpen] = useState(false);
   const [saved, setSaved] = useState(() => new Set());
   const [openId, setOpenId] = useState(null);
@@ -1048,8 +1079,9 @@ export default function App() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-  const onSearch = (f) => {
-    setFilters(f);
+  const onSearch = (f, p) => {
+    setFilters({ ...filters, ...f });
+    if (p) setProf({ inc: p.inc || prof.inc, q: p.q, own: prof.own || !!p.inc });
     const el = document.getElementById("lediga");
     if (el) el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   };
@@ -1086,7 +1118,7 @@ export default function App() {
         <div className="shell" inert={lh ? true : undefined}>
         <Header />
         <main>
-          <Hero filters={filters} onSearch={onSearch} still={still} setStill={setStill} onOpen={openListing} />
+          <Hero filters={filters} prof={prof} onSearch={onSearch} still={still} setStill={setStill} onOpen={openListing} />
           <Listings filters={filters} setFilters={setFilters} prof={prof} setProf={setProf} saved={saved} toggleSave={toggleSave}
             open={profOpen} setOpen={setProfOpen} onOpen={openListing} />
           <How />

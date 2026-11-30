@@ -1,10 +1,10 @@
-/* VOICE everyday: a Helsingborg rental portal in the family of Hemnet, Booli and Boio; calm, exact and friendly
-   IDEA the familiar portal: search first over a big picture, then a grid of listings, with Bochans' chance label on every card
+/* VOICE everyday: one city's rental guide, calm, exact and friendly; it answers "what can I get?", not "what exists?"
+   IDEA the question first: income and queue time go in the hero, and every listing answers with Bochans' chance label
    PICTURE Helsingborg from above (Kärnan, the rooftops, Öresund) as a pen drawing on the page's own white, no frame; real photo colour blooms only where a listing is free, and under the cursor
    COLOUR a monochrome interface (white, warm greys, near-black) so the pictures carry the colour, as photos do on the portals
    TYPE Inter Tight 600 for headings, Inter for everything else (the UI/UX Pro Max Minimal Swiss pairing)
    LAYOUT laptop: title, sub and a pill search bar over the drawing's empty sky, the city rising along the bottom, a listing card floating top right; then a 3-column grid; phone: stacked, 1 column */
-:root{color-scheme:light;--c0:#FBFAF8;--c1:#F4F2EE;--c2:#ECE9E4;--c3:#E2DED7;--c4:#CFCAC1;--c5:#B7B1A6;--c6:#948D82;--ink:#121212;--ink2:#55524C;--line:#E6E3DE;--bad:#A4161A;--fd:"Inter Tight","Inter",ui-sans-serif,system-ui,sans-serif;--ft:"Inter",ui-sans-serif,system-ui,sans-serif}
+:root{color-scheme:light;--c0:#FAFAF9;--c1:#F3F3F0;--c2:#EBEAE6;--c3:#E2DED7;--c4:#CFCAC1;--c5:#B7B1A6;--c6:#948D82;--ink:#121212;--ink2:#55524C;--line:#E6E3DE;--bad:#A4161A;--fd:"Inter Tight","Inter",ui-sans-serif,system-ui,sans-serif;--ft:"Inter",ui-sans-serif,system-ui,sans-serif}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
@@ -93,19 +93,22 @@ legend{padding:0;font-weight:600;font-size:14px}
 .pin-a:focus-visible .pin-l{outline:3px solid var(--ink);outline-offset:3px}
 .hero-copy{padding:clamp(24px,4.4vw,56px) 0 clamp(28px,5vw,64px);max-width:860px;pointer-events:none}
 .hero-copy>*{pointer-events:auto}
-.hero h1{max-width:13ch;font-size:clamp(42px,6vw,80px)}
-.hero-sub{margin-top:16px;max-width:44ch;font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:var(--ink2)}
-.search{display:flex;align-items:stretch;max-width:800px;margin-top:28px;padding:8px;background:#fff;border-radius:999px;box-shadow:0 0 0 1px var(--line),0 22px 44px -26px rgba(30,25,20,.45)}
+.hero h1{max-width:17ch;font-size:clamp(38px,5.5vw,72px)}
+.hero-sub{margin-top:16px;max-width:50ch;font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:var(--ink2)}
+.search{display:flex;align-items:stretch;max-width:840px;margin-top:28px;padding:8px;background:#fff;border-radius:999px;box-shadow:0 0 0 1px var(--line),0 22px 44px -26px rgba(30,25,20,.45)}
 .s-field{display:grid;align-content:center;gap:2px;min-height:58px;padding:6px 18px;border-right:1px solid var(--line);cursor:pointer}
-.s-area{flex:1.7;padding-left:22px}
-.s-field:nth-child(2),.s-field:nth-child(3){flex:1}
+.s-area{flex:1.35;padding-left:22px}
+.s-field:nth-child(2){flex:1.15}
+.s-field:nth-child(3){flex:.85}
+.s-unit{flex:none;font-size:14px;color:var(--ink2)}
+.hero-free{display:table;margin-top:12px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.92);font-size:14px;font-weight:500;color:var(--ink)}
 .s-lbl{font-size:13px;font-weight:600}
 .s-in{display:flex;align-items:center;gap:8px;color:var(--ink2)}
 .s-field input,.s-field select{width:100%;min-height:26px;padding:0;border:0;background:transparent;font-size:16px;color:var(--ink);outline:none}
 .s-field select{-webkit-appearance:none;appearance:none;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23121212' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right center;padding-right:22px}
 .s-field input::placeholder{color:#8A857D}
 .s-field:focus-within{background:var(--c1);border-radius:999px}
-.s-btn{flex:none;margin-left:8px;min-height:58px;padding:0 28px}
+.s-btn{flex:none;margin-left:8px;min-height:58px;padding:0 26px}
 .float{position:absolute;z-index:2;right:0;top:clamp(24px,4.4vw,56px);width:330px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:12px;background:#fff;border-radius:20px;box-shadow:0 0 0 1px var(--line),0 22px 44px -26px rgba(30,25,20,.45)}
 .float-ph{width:96px;height:96px;border-radius:14px}
 .float-ph .lc-new{position:absolute;left:6px;bottom:6px;height:24px;padding:0 8px;font-size:12px}
@@ -123,7 +126,8 @@ legend{padding:0;font-weight:600;font-size:14px}
   .hero-shade{background:linear-gradient(0deg,#fff 0,#fff 52px,rgba(255,255,255,0) 100px)}
   .hero-copy{padding:16px 0 0}
   .pin-l{height:30px;padding:0 10px;font-size:13px}
-  .search{display:grid;grid-template-columns:1fr 1fr;border-radius:20px;padding:6px}
+  .search{display:grid;grid-template-columns:3fr 2fr;border-radius:20px;padding:6px}
+  .hero-free{padding:0;background:none}
   .s-area,.s-btn{grid-column:1 / -1}
   .s-field{min-height:0;padding:10px 14px;border-right:0;border-bottom:1px solid var(--line)}
   .s-field:nth-child(2){border-right:1px solid var(--line)}
@@ -155,6 +159,8 @@ legend{padding:0;font-weight:600;font-size:14px}
 .switch input:checked+.sw-track{background:var(--ink)}
 .switch input:checked+.sw-track span{transform:translateX(18px)}
 .switch input:focus-visible+.sw-track{outline:3px solid var(--ink);outline-offset:2px}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width:760px){.picks{flex-wrap:nowrap;width:100%;overflow-x:auto;scrollbar-width:none}.picks::-webkit-scrollbar{display:none}.picks .sort{flex:none}}
 .sort{display:inline-flex;align-items:center;gap:8px;font-size:15px}
 .sort select{-webkit-appearance:none;appearance:none;min-height:44px;padding:0 36px 0 16px;border:1px solid var(--line);border-radius:999px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23121212' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;font-size:15px;cursor:pointer}
 .prof-panel{overflow:hidden}
