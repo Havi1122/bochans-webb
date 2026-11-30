@@ -5,7 +5,6 @@
 import { build } from "esbuild";
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, copyFileSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
-import { createHash } from "node:crypto";
 import { kartbild } from "./scripts/karta.mjs";
 
 import { KONTAKT, NAMN, DOMAN, SAJT, ACC, ACC2 } from "./src/sajt.mjs";
@@ -82,15 +81,21 @@ ${script.body || ""}</body>
 rmSync("site", { recursive: true, force: true });
 mkdirSync("site/fonts", { recursive: true });
 cpSync("public", "site", { recursive: true });
-const hash = createHash("sha256").update(js).digest("hex").slice(0, 10);
-writeFileSync(`site/app.${hash}.js`, js);
+// Skriptet ligger i själva sidan, sist i <body>, och inte i en egen fil.
+// GitHub Pages mellanlagrar sidan i tio minuter eller mer efter en publicering, och varje publicering ersätter alla filer.
+// När skriptet låg i en fil med innehållets kontrollsumma i namnet pekade den mellanlagrade sidan därför på en fil
+// som inte längre fanns. Då visades sidan men stod stilla: ingen rörelse i staden, ingen sökning, ingen annonsvy.
+// Frågesträngar (app.js?v=…) hjälper inte, eftersom mellanlagret bortser från dem. Nu följer skriptet alltid med sin sida.
+const safeJs = js.replace(/<\/script/gi, "<\\/script").replace(/<!--/g, "<\\!--");
 const siteFonts = FONTS.map(([fam, pkg, w]) => {
   copyFileSync(fontPath(pkg, w), `site/fonts/${pkg}-${w}.woff2`);
   return face(fam, w, `/fonts/${pkg}-${w}.woff2`);
 }).join("\n");
 const preload = FONTS.filter((f) => f[3])
   .map(([, pkg, w]) => `<link rel="preload" href="/fonts/${pkg}-${w}.woff2" as="font" type="font/woff2" crossorigin>\n`).join("");
-const siteHtml = page({ meta: START, body: `<div id="root">${ut.start}</div>`, preload, fonts: siteFonts, script: { head: `<script src="/app.${hash}.js" defer></script>\n` } });
+const siteHtml = page({ meta: START, body: `<div id="root">${ut.start}</div>`, preload, fonts: siteFonts, script: { body: `<script>${safeJs}</script>\n` } });
+// Före det inbäddade skriptet får det inte finnas någon annan skripttagg.
+if (/<script/i.test(siteHtml.slice(0, siteHtml.indexOf("<script>")))) throw new Error("Startsidan får inte peka på en egen skriptfil, se kommentaren ovan.");
 writeFileSync("site/index.html", siteHtml);
 
 // Undersidorna: färdig HTML utan skript.
@@ -115,7 +120,6 @@ writeFileSync("site/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urls
 // 2) En enda fil för förhandsvisningen i Claude
 const inlineFonts = FONTS.map(([fam, pkg, w]) =>
   face(fam, w, `data:font/woff2;base64,${readFileSync(fontPath(pkg, w)).toString("base64")}`)).join("\n");
-const safeJs = js.replace(/<\/script/gi, "<\\/script").replace(/<!--/g, "<\\!--");
 writeFileSync("dist/index.html", page({ meta: START, body: `<div id="root">${ut.start}</div>`, fonts: inlineFonts, script: { body: `<script>${safeJs}</script>\n` } }));
 
-console.log(JSON.stringify({ app: `app.${hash}.js`, js: js.length, css: css.length, start: ut.start.length, sidor: ut.sidor.length, annonser: data.hem.length, kartor: Math.round(kartor / 1024) + " kB", kollad }));
+console.log(JSON.stringify({ startsida: Math.round(siteHtml.length / 1024) + " kB", js: js.length, css: css.length, start: ut.start.length, sidor: ut.sidor.length, annonser: data.hem.length, kartor: Math.round(kartor / 1024) + " kB", kollad }));

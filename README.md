@@ -47,7 +47,10 @@ Tjänsten hette Bochans när den startade i november 2026, och repot har kvar de
 - Varje annons har en egen länk, till exempel `lediq.se/#annons-hbg-1261-01-0084`, som öppnar annonsvyn direkt.
 - `build.mjs` bygger `site/` (det som publiceras) och `dist/index.html` (startsidan som en enda fil).
 
-Startsidan renderas färdigt vid bygget, så innehållet syns direkt. Skript och typsnitt laddas efteråt.
+Startsidan renderas färdigt vid bygget, så innehållet syns direkt. Typsnitten laddas efteråt.
+Skriptet ligger i själva sidan, sist i den, och inte i en egen fil. GitHub Pages mellanlagrar sidan i tio minuter eller mer
+efter en publicering, och varje publicering ersätter alla filer. En mellanlagrad sida som pekar på en egen skriptfil
+kan därför peka på en fil som inte längre finns, och då står sidan stilla utan rörelse, sökning och annonsvy.
 
 ## Publicering
 
