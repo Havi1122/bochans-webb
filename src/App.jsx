@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence, MotionConfig, LayoutGroup, useInView, useReducedMotion } from "framer-motion";
+import { Wordmark, AppIcon } from "./brand.jsx";
 
 const kr = (n) => n.toLocaleString("sv-SE") + " kr";
 const EASE = [0.22, 1, 0.36, 1];
@@ -8,18 +9,18 @@ const norm = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,
 
 // Exempelannonser. Påhittade, med rimliga hyror för Helsingborg.
 const HOMES = [
-  { id: "soder", title: "Ljus tvåa med balkong", area: "Söder", rooms: 2, m2: 58, rent: 7450, mult: 3, kind: "urval", move: "1 feb", v: 0, host: "Privat hyresvärd", fresh: 0 },
-  { id: "tagaborg", title: "Etta med kakelugn", area: "Tågaborg", rooms: 1, m2: 38, rent: 5900, mult: 3, kind: "forst", move: "1 jan", v: 1, host: "Liten hyresvärd", fresh: 1 },
-  { id: "dalhem", title: "Trea med egen uteplats", area: "Dalhem", rooms: 3, m2: 69, rent: 7950, mult: 3, kind: "urval", move: "1 mars", v: 2, flip: true, host: "Fastighetsbolag", fresh: 0 },
-  { id: "planteringen", title: "Tvåa med inglasad balkong", area: "Planteringen", rooms: 2, m2: 61, rent: 6950, mult: 2.5, kind: "ko", years: 1, move: "1 feb", v: 3, host: "Kommunalt bostadsbolag", fresh: 3 },
-  { id: "ramlosa", title: "Tvåa i lugnt område", area: "Ramlösa", rooms: 2, m2: 57, rent: 7100, mult: 3, kind: "forst", move: "15 jan", v: 4, flip: true, host: "Privat hyresvärd", fresh: 0 },
-  { id: "norr", title: "Etta nära Norra hamnen", area: "Norr", rooms: 1, m2: 36, rent: 5650, mult: 3, kind: "ko", years: 1, move: "1 feb", v: 5, host: "Kommunalt bostadsbolag", fresh: 1 },
-  { id: "centrum", title: "Etta mitt i stan", area: "Centrum", rooms: 1, m2: 34, rent: 6400, mult: 3, kind: "ko", years: 5, move: "1 april", v: 5, flip: true, host: "Fastighetsbolag", fresh: 5 },
-  { id: "eneborg", title: "Etta med alkov", area: "Eneborg", rooms: 1, m2: 33, rent: 5200, mult: 3, kind: "forst", move: "1 jan", v: 4, flip: true, host: "Fastighetsbolag", fresh: 2 },
-  { id: "fredriksdal", title: "Trea med två balkonger", area: "Fredriksdal", rooms: 3, m2: 74, rent: 9800, mult: 3, kind: "ko", years: 3, move: "1 mars", v: 2, host: "Kommunalt bostadsbolag", fresh: 4 },
-  { id: "olympia", title: "Tvåa nära Olympia", area: "Olympia", rooms: 2, m2: 55, rent: 8200, mult: 3, kind: "forst", move: "15 jan", v: 4, host: "Fastighetsbolag", fresh: 6 },
-  { id: "raa", title: "Tvåa nära havet", area: "Råå", rooms: 2, m2: 63, rent: 8600, mult: 3, kind: "urval", move: "1 april", v: 0, flip: true, host: "Liten hyresvärd", fresh: 3 },
-  { id: "stattena", title: "Fyra för familjen", area: "Stattena", rooms: 4, m2: 92, rent: 11900, mult: 3, kind: "ko", years: 3, move: "1 maj", v: 3, flip: true, host: "Kommunalt bostadsbolag", fresh: 7 },
+  { id: "soder", title: "Ljus tvåa med balkong", alt: "Ljust vardagsrum med grå soffa och balkongdörr", area: "Söder", rooms: 2, m2: 58, rent: 7450, mult: 3, kind: "urval", move: "1 feb", host: "Privat hyresvärd", fresh: 0 },
+  { id: "tagaborg", title: "Sekelskiftesetta med kamin", alt: "Sekelskiftesrum med stuckatur, kamin och breda golvplankor", area: "Tågaborg", rooms: 1, m2: 38, rent: 5900, mult: 3, kind: "forst", move: "1 jan", host: "Liten hyresvärd", fresh: 1 },
+  { id: "dalhem", title: "Trea med egen uteplats", alt: "Kök med köksö och glasdörr ut mot uteplatsen", area: "Dalhem", rooms: 3, m2: 69, rent: 7950, mult: 3, kind: "urval", move: "1 mars", host: "Fastighetsbolag", fresh: 0 },
+  { id: "planteringen", title: "Tvåa med inglasad balkong", alt: "Kök med matbord framför balkongdörren", area: "Planteringen", rooms: 2, m2: 61, rent: 6950, mult: 2.5, kind: "ko", years: 1, move: "1 feb", host: "Kommunalt bostadsbolag", fresh: 3 },
+  { id: "ramlosa", title: "Tvåa i lugnt område", alt: "Vardagsrum i beige med utsikt mot träd", area: "Ramlösa", rooms: 2, m2: 57, rent: 7100, mult: 3, kind: "forst", move: "15 jan", host: "Privat hyresvärd", fresh: 0 },
+  { id: "norr", title: "Etta nära Norra hamnen", alt: "Nybyggd etta med pentry och sovdel bakom spaljé", area: "Norr", rooms: 1, m2: 36, rent: 5650, mult: 3, kind: "ko", years: 1, move: "1 feb", host: "Kommunalt bostadsbolag", fresh: 1 },
+  { id: "centrum", title: "Etta mitt i stan", alt: "Soffhörna vid fönster mot innergården", area: "Centrum", rooms: 1, m2: 34, rent: 6400, mult: 3, kind: "ko", years: 5, move: "1 april", host: "Fastighetsbolag", fresh: 5 },
+  { id: "eneborg", title: "Etta med alkov", alt: "Sovalkov med säng under fönstret och hängväxter", area: "Eneborg", rooms: 1, m2: 33, rent: 5200, mult: 3, kind: "forst", move: "1 jan", host: "Fastighetsbolag", fresh: 2 },
+  { id: "fredriksdal", title: "Trea med två balkonger", alt: "Stort vardagsrum med hörnsoffa och balkongdörr", area: "Fredriksdal", rooms: 3, m2: 74, rent: 9800, mult: 3, kind: "ko", years: 3, move: "1 mars", host: "Kommunalt bostadsbolag", fresh: 4 },
+  { id: "olympia", title: "Tvåa nära Olympia", alt: "Vardagsrum med grå soffa och stora fönster", area: "Olympia", rooms: 2, m2: 55, rent: 8200, mult: 3, kind: "forst", move: "15 jan", host: "Fastighetsbolag", fresh: 6 },
+  { id: "raa", title: "Tvåa nära havet", alt: "Luftigt vardagsrum med stort fönster och ljus soffa", area: "Råå", rooms: 2, m2: 63, rent: 8600, mult: 3, kind: "urval", move: "1 april", host: "Liten hyresvärd", fresh: 3 },
+  { id: "stattena", title: "Fyra för familjen", alt: "Stort kök med matbord för hela familjen", area: "Stattena", rooms: 4, m2: 92, rent: 11900, mult: 3, kind: "ko", years: 3, move: "1 maj", host: "Kommunalt bostadsbolag", fresh: 7 },
 ];
 const AREAS = ["Söder", "Centrum", "Tågaborg", "Planteringen", "Ramlösa", "Dalhem", "Norr", "Råå", "Olympia", "Fredriksdal", "Eneborg", "Stattena"];
 
@@ -86,211 +87,16 @@ function Chip({ s, n }) {
   );
 }
 
-function Mark({ size = 36, dark }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 100 100" aria-hidden="true" className="mark">
-      <rect width="100" height="100" rx="26" fill={dark ? "#fff" : "#121212"} />
-      <g fill="none" strokeWidth="8.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M21.25 77V47L50 24l28.75 23" stroke={dark ? "#121212" : "#fff"} />
-        <circle cx="32.25" cy="66" r="11" stroke={dark ? "#121212" : "#fff"} />
-        <circle cx="67.75" cy="66" r="11" stroke={dark ? "#E3A63E" : "#F2C46B"} />
-      </g>
-    </svg>
-  );
-}
-
-/* ---------- rumsbilder i naturliga toner, som foton i en annons ---------- */
+/* ---------- färger till cyklisten i stadsbilden ---------- */
 const INK = "#2A2622";
-const RP = [
-  { wall: "#F3EFE9", floor: "#D9BF9B", line: "#C7A983", mid: "#7F9D97", deep: "#5E7C76", rug: "#E6DCCD", art: "#E4D9C8" },
-  { wall: "#EEF0EC", floor: "#D3B994", line: "#C2A47E", mid: "#B7A89A", deep: "#8E7F72", rug: "#E3DBCF", art: "#D9CFC1" },
-  { wall: "#F2ECE4", floor: "#CFB28C", line: "#BC9C74", mid: "#A8907A", deep: "#7E6A57", rug: "#E6DCCD", art: "#E4D9C8" },
-  { wall: "#ECE7E0", floor: "#D6BB96", line: "#C4A57E", mid: "#9E8B78", deep: "#6F5F50", rug: "#E1D6C6", art: "#E4D9C8" },
-  { wall: "#F5F2ED", floor: "#CDB38F", line: "#BCA07A", mid: "#7F9D97", deep: "#5E7C76", rug: "#E6DCCD", art: "#E4D9C8" },
-  { wall: "#EDEFF0", floor: "#D4BA95", line: "#C3A57F", mid: "#7F9D97", deep: "#5E7C76", rug: "#E3DBCF", art: "#D9CFC1" },
-];
-const LEAF1 = "#6E8B63", LEAF2 = "#93AB84", POT = "#C4805F", TERRA = "#C99A7A";
+const POT = "#C4805F";
 
-function Win({ x, y, w, h }) {
-  const gx = x + 4, gy = y + 4, gw = w - 8, gh = h - 8;
+/* ---------- annonsfoton (exempelbilder från Unsplash) ---------- */
+const IMG_W = [320, 640, 1024];
+function Photo({ h, sizes = "(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 400px", eager = false }) {
   return (
-    <g>
-      <path d={`M${x - 2} 84H${x + w + 2}L${x + w + 22} 120H${x + 10}z`} fill="#fff" opacity=".45" />
-      <rect x={x} y={y} width={w} height={h} rx="3" fill="#fff" />
-      <rect x={gx} y={gy} width={gw} height={gh} rx="1.5" fill="#DCE7EC" />
-      <rect x={gx} y={gy + gh * 0.5} width={gw} height={gh * 0.5} fill="#BFD1D8" />
-      <path d={`M${gx} ${gy + gh * 0.72}h${gw * 0.18}v${-gh * 0.14}h${gw * 0.16}v${gh * 0.08}h${gw * 0.2}v${-gh * 0.2}h${gw * 0.12}v${gh * 0.16}h${gw * 0.34}V${gy + gh}H${gx}z`} fill="#C9A98C" />
-      <path d={`M${x + w / 2} ${gy}V${gy + gh}M${gx} ${gy + gh * 0.42}H${gx + gw}`} stroke="#fff" strokeWidth="2.5" />
-    </g>
-  );
-}
-const Art = ({ x, y, w, h, kind, c }) => (
-  <g>
-    <rect x={x} y={y} width={w} height={h} rx="2" fill="#fff" />
-    <rect x={x + 3} y={y + 3} width={w - 6} height={h - 6} rx="1" fill={c.art} />
-    {kind === 0
-      ? <path d={`M${x + 3} ${y + h - 3}l${(w - 6) * 0.35} ${-(h - 6) * 0.5} ${(w - 6) * 0.2} ${(h - 6) * 0.22} ${(w - 6) * 0.2} ${-(h - 6) * 0.36} ${(w - 6) * 0.25} ${(h - 6) * 0.64}z`} fill={c.mid} />
-      : <circle cx={x + w / 2} cy={y + h / 2} r={Math.min(w, h) / 4} fill={TERRA} />}
-  </g>
-);
-const Sofa = ({ x, y, w = 60, c }) => (
-  <g>
-    <rect x={x} y={y - 30} width={w} height="20" rx="7" fill={c.mid} />
-    <rect x={x - 3} y={y - 16} width={w + 6} height="13" rx="5" fill={c.mid} />
-    <rect x={x - 7} y={y - 22} width="11" height="19" rx="5" fill={c.deep} />
-    <rect x={x + w - 4} y={y - 22} width="11" height="19" rx="5" fill={c.deep} />
-    <rect x={x + 7} y={y - 26} width="17" height="11" rx="4" fill="#F1E8DA" />
-    <rect x={x + w - 26} y={y - 25} width="15" height="10" rx="4" fill={TERRA} />
-    <path d={`M${x + 2} ${y - 3}v4M${x + w - 2} ${y - 3}v4`} stroke={INK} strokeWidth="2" strokeLinecap="round" />
-  </g>
-);
-const Lamp = ({ x, y }) => (
-  <g>
-    <path d={`M${x} ${y}V${y - 44}`} stroke={INK} strokeWidth="1.8" />
-    <path d={`M${x - 10} ${y - 44}h20l-5-13h-10z`} fill="#F7F1E6" stroke={INK} strokeWidth="1.2" strokeLinejoin="round" />
-    <ellipse cx={x} cy={y} rx="7" ry="2" fill={INK} />
-  </g>
-);
-const Plant = ({ x, y, s = 1 }) => (
-  <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <path d="M0-12C-2-22-10-26-15-24c5 2 10 6 15 12z" fill={LEAF1} />
-    <path d="M0-12C2-24 10-28 16-26c-6 3-11 8-16 14z" fill={LEAF2} />
-    <path d="M0-12c-1-12 2-21 7-26 0 8-3 17-7 26z" fill={LEAF1} />
-    <path d="M-7 0h14l-2-12H-5z" fill={POT} />
-  </g>
-);
-const Bed = ({ x, y, w = 80, c }) => (
-  <g>
-    <rect x={x} y={y - 38} width="7" height="38" rx="3" fill={c.deep} />
-    <rect x={x + 4} y={y - 14} width={w - 4} height="10" rx="3" fill={c.mid} />
-    <rect x={x + 6} y={y - 23} width={w - 8} height="11" rx="4" fill="#FBF8F3" />
-    <rect x={x + 30} y={y - 24} width={w - 32} height="13" rx="4" fill="#E8DFD2" />
-    <rect x={x + w - 26} y={y - 24} width="22" height="13" rx="3" fill={TERRA} />
-    <rect x={x + 10} y={y - 30} width="17" height="8" rx="3.5" fill="#fff" stroke="#E3D9CB" strokeWidth="1.2" />
-    <path d={`M${x + 6} ${y - 4}v4M${x + w - 3} ${y - 4}v4`} stroke={INK} strokeWidth="2" strokeLinecap="round" />
-  </g>
-);
-const Chair = ({ x, y, flip, c }) => (
-  <g>
-    <rect x={flip ? x + 5 : x - 8.5} y={y - 32} width="3.5" height="20" rx="1.5" fill={c.deep} />
-    <rect x={x - 8} y={y - 16} width="16" height="4" rx="2" fill={c.mid} />
-    <path d={`M${x - 6} ${y - 12}V${y}M${x + 6} ${y - 12}V${y}`} stroke={c.deep} strokeWidth="1.8" strokeLinecap="round" />
-  </g>
-);
-const Armchair = ({ x, y }) => (
-  <g>
-    <rect x={x - 15} y={y - 36} width="30" height="26" rx="9" fill={TERRA} />
-    <rect x={x - 18} y={y - 18} width="36" height="12" rx="5" fill={TERRA} />
-    <rect x={x - 21} y={y - 24} width="9" height="18" rx="4.5" fill="#B07F61" />
-    <rect x={x + 12} y={y - 24} width="9" height="18" rx="4.5" fill="#B07F61" />
-    <path d={`M${x - 14} ${y - 6}v6M${x + 14} ${y - 6}v6`} stroke={INK} strokeWidth="2" strokeLinecap="round" />
-  </g>
-);
-const BOOKS = [[0, 14, INK], [5, 11, POT], [9, 13, "#F1E8DA"], [14, 9, "#7F9D97"], [19, 12, "#B7A89A"]];
-const Shelf = ({ x, y, w, h, c }) => {
-  const rh = (h - 6) / 3;
-  return (
-    <g>
-      <rect x={x} y={y} width={w} height={h} rx="2" fill={c.mid} />
-      {[0, 1, 2].map((r) => {
-        const by = y + 3 + rh * (r + 1);
-        return (
-          <g key={r}>
-            {BOOKS.map(([dx, bh, col], i) => <rect key={i} x={x + 5 + dx + r * 4} y={by - bh} width="4" height={bh} rx="0.8" fill={col} />)}
-            <rect x={x + 2} y={by} width={w - 4} height="2.5" fill={c.deep} />
-          </g>
-        );
-      })}
-    </g>
-  );
-};
-
-const ROOMS = [
-  (c) => (
-    <>
-      <Art x={22} y={22} w={36} h={26} kind={0} c={c} />
-      <Win x={98} y={16} w={46} h={52} />
-      <ellipse cx="50" cy="103" rx="44" ry="8" fill={c.rug} />
-      <Sofa x={20} y={88} w={58} c={c} />
-      <Lamp x={89} y={88} />
-      <Plant x={150} y={88} />
-    </>
-  ),
-  (c) => (
-    <>
-      <Win x={14} y={14} w={42} h={56} />
-      <Art x={98} y={22} w={24} h={30} kind={1} c={c} />
-      <rect x="60" y="72" width="13" height="16" rx="2" fill={c.deep} />
-      <path d="M66.5 72v-9" stroke={INK} strokeWidth="1.5" />
-      <circle cx="66.5" cy="60" r="5" fill="#F7F1E6" stroke={INK} strokeWidth="1.2" />
-      <Bed x={76} y={94} w={78} c={c} />
-    </>
-  ),
-  (c) => (
-    <>
-      <Win x={58} y={12} w={50} h={52} />
-      <path d="M30 0v24" stroke={INK} strokeWidth="1.5" />
-      <path d="M21 33h18l-4-9H25z" fill="#F7F1E6" stroke={INK} strokeWidth="1.2" strokeLinejoin="round" />
-      <rect x="118" y="40" width="34" height="3" rx="1.5" fill={c.deep} />
-      <rect x="124" y="30" width="6" height="10" rx="2" fill={POT} />
-      <rect x="134" y="33" width="9" height="7" rx="2" fill="#7F9D97" />
-      <rect x="42" y="68" width="78" height="4" rx="2" fill={c.deep} />
-      <path d="M48 72v18M114 72v18" stroke={c.deep} strokeWidth="2.5" strokeLinecap="round" />
-      <Plant x={81} y={68} s={0.6} />
-      <Chair x={30} y={92} c={c} />
-      <Chair x={132} y={92} flip c={c} />
-    </>
-  ),
-  (c) => (
-    <>
-      <Shelf x={12} y={20} w={44} h={66} c={c} />
-      <Win x={104} y={18} w={42} h={50} />
-      <ellipse cx="84" cy="104" rx="34" ry="7" fill={c.rug} />
-      <Armchair x={82} y={92} />
-      <Plant x={150} y={90} s={0.95} />
-    </>
-  ),
-  (c) => (
-    <>
-      <rect x="8" y="12" width="66" height="26" rx="2" fill="#fff" />
-      <path d="M41 12v26M36 30h-3M46 30h3" stroke="#E3DACD" strokeWidth="1.6" />
-      <Win x={86} y={12} w={46} h={40} />
-      <rect x="6" y="60" width="148" height="26" fill="#fff" />
-      <path d="M43 60v26M80 60v26M117 60v26" stroke="#E3DACD" strokeWidth="1.6" />
-      <rect x="4" y="56" width="152" height="5" rx="1.5" fill={INK} />
-      <path d="M20 56c0-8 3-11 8-11s8 3 8 11z" fill={c.mid} />
-      <path d="M28 45v-3M34 48l4-3" stroke={INK} strokeWidth="1.6" strokeLinecap="round" />
-      <path d="M56 56a8 5 0 0 0 16 0z" fill={POT} />
-      <Plant x={142} y={56} s={0.7} />
-    </>
-  ),
-  (c) => (
-    <>
-      <Win x={14} y={14} w={44} h={58} />
-      <Art x={112} y={20} w={32} h={24} kind={0} c={c} />
-      <rect x="70" y="64" width="82" height="4" rx="2" fill={c.deep} />
-      <path d="M76 68v20M146 68v20" stroke={c.deep} strokeWidth="2.5" strokeLinecap="round" />
-      <rect x="94" y="46" width="30" height="18" rx="2" fill="#3A3A3A" />
-      <rect x="97" y="49" width="24" height="12" rx="1" fill="#9DB1BC" />
-      <rect x="132" y="56" width="7" height="8" rx="1.5" fill="#fff" stroke={INK} strokeWidth="1.2" />
-      <Chair x={104} y={94} c={c} />
-      <Plant x={64} y={88} s={1.1} />
-    </>
-  ),
-];
-
-function Room({ v = 0, flip }) {
-  const c = RP[v % RP.length];
-  return (
-    <svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <g transform={flip ? "translate(160 0) scale(-1 1)" : undefined}>
-        <rect width="160" height="120" fill={c.wall} />
-        <rect y="84" width="160" height="36" fill={c.floor} />
-        <path d="M0 96h160M0 109h160" stroke={c.line} strokeWidth="1.2" opacity=".7" />
-        <rect y="81.5" width="160" height="2.5" fill="#fff" />
-        {ROOMS[v % ROOMS.length](c)}
-      </g>
-    </svg>
+    <img className="photo" src={`img/${h.id}-640.webp`} srcSet={IMG_W.map((w) => `img/${h.id}-${w}.webp ${w}w`).join(", ")}
+      sizes={sizes} width="640" height="427" alt={h.alt} loading={eager ? "eager" : "lazy"} decoding="async" draggable="false" />
   );
 }
 
@@ -514,7 +320,7 @@ function FloatCard({ k }) {
       <motion.div key={h.id} className="float" initial={{ opacity: 0, y: 18, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: -10, transition: { duration: 0.2 } }}
         transition={{ delay: k === 0 ? 1.1 : 0.1, type: "spring", stiffness: 260, damping: 24 }}>
-        <div className="ph float-ph"><Room v={h.v} flip={h.flip} /><span className="lc-new">Ny i dag</span></div>
+        <div className="ph float-ph"><Photo h={h} sizes="96px" eager /><span className="lc-new">Ny i dag</span></div>
         <div className="float-body">
           <Chip s={h.s} />
           <b className="float-t">{h.title}</b>
@@ -564,7 +370,7 @@ function ListingCard({ h, saved, onSave }) {
   return (
     <article className={"lcard is-" + h.s} aria-labelledby={"t-" + h.id}>
       <div className="lc-img">
-        <Room v={h.v} flip={h.flip} />
+        <Photo h={h} />
         <div className="lc-badges">
           <AnimatePresence mode="wait" initial={false}>
             <motion.span key={h.s} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }}
@@ -697,7 +503,7 @@ function Listings({ filters, setFilters, prof, setProf }) {
             <button type="button" className="linkbtn" onClick={() => { setFilters({ area: "", rooms: "", max: "" }); setOnly(false); }}>Rensa filtren</button>
           )}
         </div>
-        <p className="small sample">Exempel. Lägenheterna, bilderna och kraven är påhittade för att visa idén.</p>
+        <p className="small sample">Exempel. Lägenheterna och kraven är påhittade för att visa idén, och fotona är lånade från Unsplash.</p>
       </div>
     </section>
   );
@@ -784,7 +590,7 @@ function Header() {
   return (
     <header className={"hdr" + (up ? " is-up" : "")}>
       <div className="hdr-in">
-        <a className="logo" href="#top"><Mark size={32} /><span className="logo-t">Bochans</span></a>
+        <a className="logo" href="#top"><Wordmark height={30} /></a>
         <nav className="nav" aria-label="Huvudmeny">
           <a href="#lediga">Lediga lägenheter</a>
           <a href="#bevakning">Bevakning</a>
@@ -847,7 +653,7 @@ function Watch({ role, setRole, watchRef }) {
           {NOTES.map((x, i) => (
             <motion.div className="note" key={x.t} initial={{ opacity: 0, y: -22, scale: 0.96 }} whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, amount: 0.6 }} transition={{ delay: 0.35 + i * 0.5, type: "spring", stiffness: 260, damping: 22 }}>
-              <Mark size={36} />
+              <AppIcon size={36} />
               <div><div className="toast-h"><b>Bochans</b><span>{x.t}</span></div><p>{x.p}</p></div>
             </motion.div>
           ))}
@@ -863,7 +669,7 @@ function Landlords({ onPick }) {
     <section className="band band-tint" id="vardar" aria-labelledby="h-vard">
       <div className="wrap split split-rev">
         <Reveal className="listing" role="img" aria-label="Så visas en annons hos Bochans, med bild, värdens krav och en länk till värdens egen ansökan">
-          <div className="ph ph-xl"><Room v={h.v} /></div>
+          <div className="ph ph-xl"><Photo h={h} sizes="(max-width: 900px) 100vw, 560px" /></div>
           <div><Chip s="forst" /><h3>{h.title}</h3><p className="meta">{h.area} · {h.rooms} rum · {h.m2} m² · Inflytt {h.move}</p></div>
           <dl className="reqs">
             <div><dt>Hyra</dt><dd>{kr(h.rent)}</dd></div>
@@ -918,7 +724,7 @@ function Footer() {
     <footer className="foot">
       <div className="wrap foot-grid">
         <div className="foot-brand">
-          <a className="logo" href="#top"><Mark size={32} dark /><span className="logo-t">Bochans</span></a>
+          <a className="logo" href="#top"><Wordmark height={30} /></a>
           <p>Alla lediga hyresrätter i Helsingborg, och vilka du kan få.</p>
         </div>
         <nav aria-label="För dig som söker">
@@ -936,7 +742,7 @@ function Footer() {
       </div>
       <div className="wrap foot-bottom">
         <span>© 2026 Bochans, Helsingborg</span>
-        <span>Förhandsvisning. Lägenheter, bilder, krav och notiser på sidan är exempel, och formulären sparar inget än.</span>
+        <span>Förhandsvisning. Lägenheter, krav och notiser på sidan är exempel, fotona kommer från Unsplash och formulären sparar inget än.</span>
       </div>
     </footer>
   );

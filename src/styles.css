@@ -52,7 +52,7 @@ legend{padding:0;font-weight:600;font-size:14px}
 .st-nej{background:rgba(255,255,255,.92);color:var(--ink2);border:1.5px dashed var(--c6)}
 .mark{flex:none;display:block}
 .ph{position:relative;flex:none;overflow:hidden;background:var(--c1)}
-.ph svg{display:block;width:100%;height:100%}
+.ph>img{display:block;width:100%;height:100%;object-fit:cover}
 .ph-xl{width:100%;aspect-ratio:16/9;border-radius:16px}
 .lc-new{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:999px;background:#fff;color:var(--ink);font-size:13px;font-weight:600}
 .num{position:relative;display:inline-block}
@@ -62,7 +62,8 @@ legend{padding:0;font-weight:600;font-size:14px}
 .hdr{position:sticky;top:0;z-index:40;padding-left:max(5vw,16px);padding-right:max(5vw,16px);background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
 .hdr.is-up{border-bottom-color:var(--line)}
 .hdr-in{max-width:1240px;min-height:68px;margin-inline:auto;display:flex;align-items:center;gap:20px}
-.logo{display:inline-flex;align-items:center;gap:10px;margin-right:auto;font:700 21px/1 var(--fd);letter-spacing:-.04em;text-decoration:none}
+.logo{display:inline-flex;align-items:center;margin-right:auto;padding:6px 0;color:var(--ink);text-decoration:none}
+.wordmark{display:block;overflow:visible}
 .nav{display:flex;gap:2px}
 .nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;font-size:15px;font-weight:500;color:var(--ink);text-decoration:none;transition:background-color .2s}
 .nav a:hover{background:var(--c1)}
@@ -162,9 +163,9 @@ legend{padding:0;font-weight:600;font-size:14px}
 @media (max-width:600px){.grid{grid-template-columns:minmax(0,1fr);gap:28px}}
 .lcard{display:grid;gap:12px}
 .lc-img{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:18px;background:var(--c1)}
-.lc-img>svg{display:block;width:100%;height:100%;transition:transform .5s cubic-bezier(.22,1,.36,1)}
-.lcard:hover .lc-img>svg{transform:scale(1.035)}
-.lcard.is-nej .lc-img>svg{filter:grayscale(.5);opacity:.85}
+.lc-img>img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.lcard:hover .lc-img>img{transform:scale(1.035)}
+.lcard.is-nej .lc-img>img{filter:grayscale(.55);opacity:.85}
 .lc-badges{position:absolute;left:12px;top:12px;display:flex;flex-wrap:wrap;gap:6px}
 .lc-badges>span:first-child{display:inline-flex}
 .heart{position:absolute;right:10px;top:10px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.95);color:var(--ink);cursor:pointer}
@@ -283,6 +284,6 @@ legend{padding:0;font-weight:600;font-size:14px}
 .is-still .cloud,.is-still .ferry,.is-still .bike,.is-still .spin{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){
   .w,.fade,.cloud,.ferry,.bike,.spin{animation:none}
-  .nw,.lc-img>svg{transition:none}
+  .nw,.lc-img>img{transition:none}
   .still-btn{display:none}
 }

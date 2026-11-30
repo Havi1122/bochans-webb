@@ -1,0 +1,74 @@
+{
+ "soder": {
+  "unsplash": "photo-1723257131998-99c7f90b53f6",
+  "alt": "Ljust vardagsrum med grå soffa och balkongdörr",
+  "w": 1600,
+  "h": 1067
+ },
+ "tagaborg": {
+  "unsplash": "photo-1721738861237-3e804f0c9bcc",
+  "alt": "Sekelskiftesrum med stuckatur, kamin och breda golvplankor",
+  "w": 1600,
+  "h": 1067
+ },
+ "dalhem": {
+  "unsplash": "photo-1781249144562-e15ab4c9f63c",
+  "alt": "Kök med köksö och glasdörr ut mot uteplatsen",
+  "w": 1600,
+  "h": 1067
+ },
+ "planteringen": {
+  "unsplash": "photo-1722942722201-686fb0622d1a",
+  "alt": "Kök med matbord framför balkongdörren",
+  "w": 1600,
+  "h": 1067
+ },
+ "ramlosa": {
+  "unsplash": "photo-1722858813922-699fe2d0ff9a",
+  "alt": "Vardagsrum i beige med utsikt mot träd",
+  "w": 1600,
+  "h": 1067
+ },
+ "norr": {
+  "unsplash": "photo-1702014862053-946a122b920d",
+  "alt": "Nybyggd etta med pentry och sovdel bakom spaljé",
+  "w": 1600,
+  "h": 1067
+ },
+ "centrum": {
+  "unsplash": "photo-1587048595115-553751fdc150",
+  "alt": "Soffhörna vid fönster mot innergården",
+  "w": 1600,
+  "h": 1201
+ },
+ "eneborg": {
+  "unsplash": "photo-1721902021681-84291658bccb",
+  "alt": "Sovalkov med säng under fönstret och hängväxter",
+  "w": 1600,
+  "h": 1067
+ },
+ "fredriksdal": {
+  "unsplash": "photo-1721521912219-fa70b255ada8",
+  "alt": "Stort vardagsrum med hörnsoffa och balkongdörr",
+  "w": 1600,
+  "h": 1067
+ },
+ "olympia": {
+  "unsplash": "photo-1721742125748-45f3ddb58542",
+  "alt": "Vardagsrum med grå soffa och stora fönster",
+  "w": 1600,
+  "h": 1067
+ },
+ "raa": {
+  "unsplash": "photo-1722942116368-3f8739b3b190",
+  "alt": "Luftigt vardagsrum med stort fönster och ljus soffa",
+  "w": 1600,
+  "h": 1067
+ },
+ "stattena": {
+  "unsplash": "photo-1722942430362-bcf80ac81fd5",
+  "alt": "Stort kök med matbord för hela familjen",
+  "w": 1600,
+  "h": 1067
+ }
+}

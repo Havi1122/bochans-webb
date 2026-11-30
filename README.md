@@ -6,7 +6,9 @@ Alla lediga hyresrätter i Helsingborg, och vilka du kan få. Sajten ligger på 
 
 - `src/` – sidan (React). `App.jsx` är innehållet, `styles.css` utseendet.
 - `public/` – ikoner, delningsbild, manifest och 404-sida. Kopieras rakt in i sajten.
-- `brand/` – app-ikonen som SVG och i 1024 px, plus skripten som ritar ikonerna.
+- `brand/` – loggan ("bochans." i Instrument Serif Italic) och app-ikonen "bo." som SVG och i 1024 px, plus skripten som ritar dem.
+  Kör `python3 brand/make_assets.py` och `python3 brand/og.py` efter en ändring i loggan.
+- `public/img/` – fotona på exempelannonserna. De kommer från Unsplash och används enligt Unsplash-licensen; id:n finns i `brand/foton.json`.
 - `build.mjs` – bygger `site/` (för bochans.se) och `dist/index.html` (en enda fil för förhandsvisning).
 
 Sidan renderas färdigt vid bygget, så innehållet syns direkt. Skript och typsnitt laddas efteråt.
