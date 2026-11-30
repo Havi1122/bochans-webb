@@ -1,8 +1,8 @@
 {
-  "name": "bochans-webb",
+  "name": "lediq-webb",
   "version": "1.0.0",
   "private": true,
-  "description": "Bochans – lediga hyresrätter i Helsingborg (bochans.se)",
+  "description": "Lediq – lediga hyresrätter i Helsingborg (lediq.se)",
   "scripts": {
     "build": "node build.mjs"
   },

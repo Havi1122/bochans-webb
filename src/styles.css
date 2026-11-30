@@ -1,11 +1,11 @@
 /* VOICE everyday: one city's rental guide, calm, exact and friendly; it answers "what can I get?", not "what exists?"
-   IDEA the question first: income and queue time go in the hero, and every listing answers with Bochans' chance label
+   IDEA the question first: income and queue time go in the hero, and every listing answers with Lediq's chance label
    PICTURE Helsingborg from above (Kärnan, the rooftops, Öresund) as a pen drawing on the page's own white, no frame; real photo colour blooms only where a listing is free, and under the cursor
-   LISTINGS no landlord photos: each listing gets its own block drawn from above in the same ink, with its house in the page's sand tone and a pin
-   COLOUR a monochrome interface (white, warm greys, near-black) with one accent, a fresh green (--acc): the logo dot, the pins, the listing's house and "Du kvalar in". It marks what is free and what you can get, nothing else
+   LISTINGS the landlord's own photo where the landlord has agreed; every listing also gets its own block drawn from above in the same ink, with its house in the accent green and a pin
+   COLOUR a monochrome interface (white, warm greys, near-black) with one accent, a light pastel green (--acc, set from src/sajt.mjs when building): the logo dot, the pins, the listing's house and "Du kvalar in". It marks what is free and what you can get, nothing else
    TYPE Inter Tight 600 for headings, Inter for everything else (the UI/UX Pro Max Minimal Swiss pairing)
    LAYOUT laptop: title, sub and a pill search bar on white, the city beginning right under them, a listing card floating top right; then a 3-column grid; phone: stacked, 1 column */
-:root{color-scheme:light;--c0:#FAFAF9;--c1:#F3F3F0;--c2:#EBEAE6;--c3:#E2DED7;--c4:#CFCAC1;--c5:#B7B1A6;--c6:#948D82;--ink:#121212;--ink2:#55524C;--line:#E6E3DE;--bad:#A4161A;--acc:#2FD58A;--acc2:#1E9E63;--fd:"Inter Tight","Inter",ui-sans-serif,system-ui,sans-serif;--ft:"Inter",ui-sans-serif,system-ui,sans-serif}
+:root{color-scheme:light;--c0:#FAFAF9;--c1:#F3F3F0;--c2:#EBEAE6;--c3:#E2DED7;--c4:#CFCAC1;--c5:#B7B1A6;--c6:#948D82;--ink:#121212;--ink2:#55524C;--line:#E6E3DE;--bad:#A4161A;--acc:#86E3B4;--acc2:#41CA85;--fd:"Inter Tight","Inter",ui-sans-serif,system-ui,sans-serif;--ft:"Inter",ui-sans-serif,system-ui,sans-serif}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}

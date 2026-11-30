@@ -15,7 +15,7 @@ export function Header({ hem = "", here = "" }) {
   return (
     <header className={"hdr" + (up ? " is-up" : "")}>
       <div className="hdr-in">
-        <a className="logo" href={hem ? "/" : "#top"} aria-label="Bochans, till startsidan"><Wordmark height={24} /></a>
+        <a className="logo" href={hem ? "/" : "#top"} aria-label="Lediq, till startsidan"><Wordmark height={24} /></a>
         <nav className="nav" aria-label="Huvudmeny">
           <a href={hem + "#lediga"}>Lediga lägenheter</a>
           <a href="/hyresvardar/" {...cur("vardar")}>Hyresvärdar</a>
@@ -35,7 +35,7 @@ export function Footer({ hem = "" }) {
     <footer className="foot" id="meny">
       <div className="wrap foot-grid">
         <div className="foot-brand">
-          <a className="logo" href={hem ? "/" : "#top"} aria-label="Bochans, till startsidan"><Wordmark height={24} dark /></a>
+          <a className="logo" href={hem ? "/" : "#top"} aria-label="Lediq, till startsidan"><Wordmark height={24} dark /></a>
           <p>Lediga hyresrätter i Helsingborg, och vilka du kan få.</p>
         </div>
         <nav aria-label="För dig som söker">
@@ -46,15 +46,15 @@ export function Footer({ hem = "" }) {
           <a href={hem + "#bevakning"}>Bevakning</a>
           <a href={hem + "#fragor"}>Frågor och svar</a>
         </nav>
-        <nav aria-label="Om Bochans">
-          <b>Om Bochans</b>
+        <nav aria-label="Om Lediq">
+          <b>Om Lediq</b>
           <a href={hem + "#sa-funkar-det"}>Så funkar det</a>
           <a href="/om/">Så hämtar vi annonserna</a>
           <a href="/om/#for-hyresvardar">För hyresvärdar</a>
         </nav>
       </div>
       <div className="wrap foot-bottom">
-        <span>© 2026 Bochans, Helsingborg</span>
+        <span>© 2026 Lediq, Helsingborg</span>
         <span>Annonserna kommer från värdarnas egna sidor, och det är värdens annons som gäller. Kartdata © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>.</span>
       </div>
     </footer>

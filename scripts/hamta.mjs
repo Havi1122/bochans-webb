@@ -10,8 +10,11 @@
 //   node scripts/hamta.mjs --torr     hämtar och skriver ut en sammanfattning, utan att ändra något
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { VARDAR } from "../src/vardar.mjs";
+import { ROBOT, ROBOT_TIDIGARE, SAJT } from "../src/sajt.mjs";
 
-const UA = "BochansBot/1.0 (+https://bochans.se/om/)";
+const UA = `${ROBOT}/1.0 (+${SAJT}/om/)`;
+// Regler i robots.txt som är skrivna för roboten gäller, även om de står under ett namn den hade förut.
+const EGET_NAMN = new RegExp([ROBOT, ...ROBOT_TIDIGARE].join("|"), "i");
 const UT = "data/annonser.json";
 const STATUS = "data/status.json";
 const TORR = process.argv.includes("--torr");
@@ -44,7 +47,7 @@ async function robotsTillater(origin, path) {
     const m = rad.replace(/#.*/, "").match(/^\s*([A-Za-z-]+)\s*:\s*(.*?)\s*$/);
     if (!m) continue;
     const [, k, v] = m; const key = k.toLowerCase();
-    if (key === "user-agent") { aktiv = v === "*"; egen = /bochansbot/i.test(v); }
+    if (key === "user-agent") { aktiv = v === "*"; egen = EGET_NAMN.test(v); }
     else if (key === "disallow" || key === "allow") {
       if (egen) regler.egna.push([key, v]); else if (aktiv) regler.alla.push([key, v]);
     }

@@ -3,6 +3,7 @@ import { motion, AnimatePresence, MotionConfig, LayoutGroup, useInView, useReduc
 import { Wordmark, AppIcon } from "./brand.jsx";
 import { createCity, loadImage, FOCUS } from "./stad.js";
 import { Header, Footer } from "./ram.jsx";
+import { NAMN, SAJT } from "./sajt.mjs";
 import { kr, norm, HOMES, BYGGD, KOLLAD, tid, datum, idagISO, aktuella, ST, canGet, rank, match, omraden, fotoUrl, VARD, VARDAR } from "./hem.js";
 
 const EASE = [0.22, 1, 0.36, 1];
@@ -388,7 +389,7 @@ const PRESETS = [
   { l: "Två som flyttar ihop", inc: 48000, q: 1 },
 ];
 const QS = [[0, "Ingen"], [1, "1 år"], [3, "3 år"], [5, "5 år+"]];
-const PROFILE_KEY = "bochans-profil";
+const PROFILE_KEY = "lediq-profil";
 const MIN = 8000, MAX = 70000;
 
 function ListingCard({ h, saved, onSave, onOpen }) {
@@ -656,10 +657,10 @@ function ListingView({ h, prof, saved, onSave, onClose, onEdit }) {
     if (e.shiftKey && (a === first || a === ref.current)) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && a === last) { e.preventDefault(); first.focus(); }
   };
-  const url = "https://bochans.se/#annons-" + h.id;
+  const url = SAJT + "/#annons-" + h.id;
   const share = async () => {
     try {
-      if (navigator.share) { await navigator.share({ title: `${h.title}, ${h.area} – Bochans`, url }); return; }
+      if (navigator.share) { await navigator.share({ title: `${h.title}, ${h.area} – ${NAMN}`, url }); return; }
       await navigator.clipboard.writeText(url);
       setNote("Länken är kopierad.");
     } catch (e) {
@@ -748,7 +749,7 @@ function How() {
     <section className="band band-tint" id="sa-funkar-det" aria-labelledby="h-how">
       <div className="wrap">
         <Reveal className="sec-head">
-          <h2 id="h-how">Så funkar Bochans</h2>
+          <h2 id="h-how">Så funkar Lediq</h2>
           <p className="lead">Sedan Blockets bostadsdel stängde i november 2025 ligger hyresrätterna i Helsingborg utspridda på elva bostadsköer, portaler och värdarnas egna sajter. Vi samlar dem, en värd i taget.</p>
         </Reveal>
         <div className="how-grid">
@@ -784,14 +785,14 @@ function Watch({ watchRef }) {
             <a className="btn btn-ink" href="#lediga">Se lediga lägenheter</a>
           </div>
         </Reveal>
-        <Reveal className="lock" delay={0.1} role="img" aria-label="Så kan notiserna från Bochans se ut på låsskärmen">
+        <Reveal className="lock" delay={0.1} role="img" aria-label="Så kan notiserna från Lediq se ut på låsskärmen">
           <div className="lock-date">tisdag 1 december</div>
           <div className="lock-time">07:42</div>
           {NOTES.map((x, i) => (
             <motion.div className="note" key={x.t} initial={{ opacity: 0, y: -22, scale: 0.96 }} whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, amount: 0.6 }} transition={{ delay: 0.35 + i * 0.5, type: "spring", stiffness: 260, damping: 22 }}>
               <AppIcon size={36} />
-              <div><div className="toast-h"><b>Bochans</b><span>{x.t}</span></div><p>{x.p}</p></div>
+              <div><div className="toast-h"><b>Lediq</b><span>{x.t}</span></div><p>{x.p}</p></div>
             </motion.div>
           ))}
         </Reveal>
@@ -805,7 +806,7 @@ function Landlords({ h }) {
     <section className="band band-tint" id="vardar" aria-labelledby="h-vard">
       <div className="wrap split split-rev">
         {h && (
-          <Reveal className="listing" role="img" aria-label="Så visas en annons hos Bochans: bilden, värdens krav och en länk till värdens egen annons">
+          <Reveal className="listing" role="img" aria-label="Så visas en annons hos Lediq: bilden, värdens krav och en länk till värdens egen annons">
             <div className="ph ph-xl"><Photo h={h} size="stor" /></div>
             <div><Chip s={h.s} /><h3>{h.title}</h3><p className="meta">{h.area} · {h.rooms} rum · {h.m2} m² · Inflytt {h.move}</p></div>
             <dl className="reqs">
@@ -820,7 +821,7 @@ function Landlords({ h }) {
         )}
         <Reveal className="copy" delay={0.1}>
           <h2 id="h-vard">Hyr du ut? Rätt sökande hittar dig.</h2>
-          <p className="lead">Bochans visar dina lediga lägenheter med dina krav och skickar den som söker vidare till din egen annons. Du behåller ditt system och dina regler.</p>
+          <p className="lead">Lediq visar dina lediga lägenheter med dina krav och skickar den som söker vidare till din egen annons. Du behåller ditt system och dina regler.</p>
           <ul className="ticks">
             <li><span className="ic"><Filter size={20} /></span><div><b>Färre ansökningar som inte håller</b><span>Den som söker ser kraven innan den klickar vidare.</span></div></li>
             <li><span className="ic"><Plug size={20} /></span><div><b>Inget nytt system</b><span>Vi läser det du redan publicerar och länkar tillbaka till dig.</span></div></li>

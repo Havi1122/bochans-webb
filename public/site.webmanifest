@@ -1,7 +1,7 @@
 {
- "name": "Bochans",
- "short_name": "Bochans",
- "description": "Alla lediga hyresrätter i Helsingborg, och vilka du kan få.",
+ "name": "Lediq",
+ "short_name": "Lediq",
+ "description": "Lediga hyresrätter i Helsingborg, och vilka du kan få.",
  "lang": "sv",
  "start_url": "./",
  "scope": "./",

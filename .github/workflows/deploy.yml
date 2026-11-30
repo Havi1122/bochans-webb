@@ -1,4 +1,4 @@
-name: Publicera bochans.se
+name: Publicera lediq.se
 
 on:
   push:

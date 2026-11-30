@@ -1,14 +1,21 @@
-# Bochans logga. Bokstäverna formas med typsnittets egna kerning och görs om till konturer (SVG-paths),
+# Loggan. Bokstäverna formas med typsnittets egna kerning och görs om till konturer (SVG-paths),
 # så loggan ser likadan ut överallt utan att typsnittet behöver laddas på sajten.
-import io
+import io, re
+from pathlib import Path
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.boundsPen import BoundsPen
 
+def sajt(nyckel):
+    """Ett värde ur src/sajt.mjs (namnet, adressen, accentfärgen), så att de bara står på ett ställe."""
+    text = (Path(__file__).resolve().parent.parent / "src/sajt.mjs").read_text()
+    return re.search(r'export const %s = "([^"]*)"' % nyckel, text).group(1)
+
+NAMN, IKON, DOMAN = sajt("NAMN"), sajt("IKON"), sajt("DOMAN")
 INK, PAPER = "#121212", "#FFFFFF"
-DOT, DOT_DARK = "#2FD58A", "#2FD58A"   # sajtens accentfärg, samma på ljus och mörk botten (--acc i src/styles.css)
+DOT = DOT_DARK = sajt("ACC")   # sajtens accentfärg, samma på ljus och mörk botten
 
 def num(v):
     s = f"{v:.2f}".rstrip("0").rstrip(".")
@@ -58,14 +65,14 @@ def mark(font, text, size=100, dot=True, dot_scale=1.0, dot_dx=0.0, tracking=0.0
 def _dot(circle, color):
     return f'<circle fill="{color}" cx="{num(circle[0])}" cy="{num(circle[1])}" r="{num(circle[2])}"/>' if circle else ""
 
-def wordmark_svg(font, text="bochans", ink=INK, dot_color=DOT, size=100, pad=0.04, **kw):
+def wordmark_svg(font, text=NAMN, ink=INK, dot_color=DOT, size=100, pad=0.04, **kw):
     d, circle, (x1, y1, x2, y2) = mark(font, text, size, **kw)
     p = size * pad
     vb = (x1 - p, y1 - p, x2 - x1 + 2 * p, y2 - y1 + 2 * p)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{" ".join(num(v) for v in vb)}">'
             f'<path fill="{ink}" d="{d}"/>{_dot(circle, dot_color)}</svg>'), vb
 
-def icon_parts(font, text="b", fill=0.5, dy=0.0, dot_color=None, **kw):
+def icon_parts(font, text=IKON, fill=0.5, dy=0.0, dot_color=None, **kw):
     """Bokstäver och punkt placerade i en 100x100-ruta. fill = andel av rutans bredd."""
     d, circle, (x1, y1, x2, y2) = mark(font, text, 100, **kw)
     k = 100 * fill / (x2 - x1)
@@ -73,7 +80,7 @@ def icon_parts(font, text="b", fill=0.5, dy=0.0, dot_color=None, **kw):
     ty = 50 - (y1 + y2) / 2 * k + dy
     return d, circle, f"translate({num(tx)} {num(ty)}) scale({k:.4f})"
 
-def icon_svg(font, text="b", bg=INK, ink=PAPER, dot_color=DOT, rx=22.5, full=False, scale=1.0, fill=0.5, dy=0.0, **kw):
+def icon_svg(font, text=IKON, bg=INK, ink=PAPER, dot_color=DOT, rx=22.5, full=False, scale=1.0, fill=0.5, dy=0.0, **kw):
     d, circle, t = icon_parts(font, text, fill, dy, **kw)
     rect = f'<rect width="100" height="100" fill="{bg}"/>' if full else f'<rect width="100" height="100" rx="{rx}" fill="{bg}"/>'
     outer = f"translate(50 50) scale({scale}) translate(-50 -50) " if scale != 1 else ""

@@ -1,6 +1,7 @@
-# Bochans
+# Lediq
 
-Lediga hyresrätter i Helsingborg, och vilka du kan få. Sajten ligger på [bochans.se](https://bochans.se).
+Lediga hyresrätter i Helsingborg, och vilka du kan få. Sajten ligger på [lediq.se](https://lediq.se).
+Tjänsten hette Bochans när den startade i november 2026, och repot har kvar det namnet.
 
 ## Så hänger det ihop
 
@@ -8,7 +9,8 @@ Lediga hyresrätter i Helsingborg, och vilka du kan få. Sajten ligger på [boch
 
 - `scripts/hamta.mjs` läser listan över lediga lägenheter på hyresvärdarnas egna sidor och skriver `data/annonser.json`.
   Vi tar fakta (adress, rum, yta, hyra, datum, läge) och länken till värdens annons. Värdens texter tar vi inte.
-  Hämtaren presenterar sig som `BochansBot`, följer robots.txt och läser en sida per värd och körning.
+  Hämtaren presenterar sig som `LediqBot`, följer robots.txt och läser en sida per värd och körning.
+  Regler i en värds robots.txt som är skrivna för det tidigare namnet `BochansBot` gäller fortfarande.
   För värdar som har sagt ja till bilder (`bilder: true` i `src/vardar.mjs`) läser den också varje ny annons sida en gång
   och noterar vilken bild sidan anger som förhandsbild. Bilden kopieras inte: sajten visar den direkt från värdens server.
 - `src/vardar.mjs` är registret över värdarna: var listan finns och vilka krav värden själv har publicerat, med källa och datum.
@@ -19,13 +21,14 @@ Lediga hyresrätter i Helsingborg, och vilka du kan få. Sajten ligger på [boch
 
 - `src/App.jsx` är startsidan (React), `src/hem.js` datalagret och bedömningen ("du kvalar in", "utan kö", "kräver kötid", "utom räckhåll"),
   `src/skatt.mjs` räknar lön efter skatt ur Skatteverkets tabell 32 för 2026 och `src/ram.jsx` är sidhuvud och sidfot.
-- `src/sidor.jsx` är undersidorna: hyresvärdarna och deras krav, guiderna och Om Bochans. De byggs till ren HTML utan skript.
-- `src/sajt.mjs` har kontaktadressen som visas på Om Bochans, dit hämtaren pekar. Är den tom påminner bygget om det.
+- `src/sidor.jsx` är undersidorna: hyresvärdarna och deras krav, guiderna och Om Lediq. De byggs till ren HTML utan skript.
+- `src/sajt.mjs` har det som behövs på flera ställen: namnet, adressen, robotens namn, accentfärgen och kontaktadressen
+  som visas på Om Lediq, dit hämtaren pekar. Är kontaktadressen tom påminner bygget om det.
 - `src/styles.css` är utseendet och `src/stad.js` ritar staden på startsidan.
 - `public/` – ikoner, delningsbild, manifest, 404-sida och stadsbilderna. Kopieras rakt in i sajten.
-- `brand/` – loggan ("Bochans." i Inter Tight ExtraBold med en grön punkt) och app-ikonen "Bo." som SVG och i 1024 px, plus skripten som ritar dem.
-  Det gröna (`--acc` i `src/styles.css`, #2FD58A) är sajtens enda accentfärg och märker det som är ledigt och det du kan få.
-  Kör `python3 brand/make_assets.py` och `python3 brand/og.py` efter en ändring i loggan.
+- `brand/` – loggan ("Lediq." i Inter Tight ExtraBold med en grön punkt) och app-ikonen "Le." som SVG och i 1024 px, plus skripten som ritar dem.
+  Det ljusgröna (`ACC` i `src/sajt.mjs`, `--acc` i stilmallen) är sajtens enda accentfärg och märker det som är ledigt och det du kan få.
+  Kör `python3 brand/make_assets.py` och `python3 brand/og.py` efter en ändring i namnet, adressen eller färgen.
 
 **Bilderna**
 
@@ -41,15 +44,16 @@ Lediga hyresrätter i Helsingborg, och vilka du kan få. Sajten ligger på [boch
 
 **Övrigt**
 
-- Varje annons har en egen länk, till exempel `bochans.se/#annons-hbg-1261-01-0084`, som öppnar annonsvyn direkt.
-- `build.mjs` bygger `site/` (för bochans.se) och `dist/index.html` (startsidan som en enda fil).
+- Varje annons har en egen länk, till exempel `lediq.se/#annons-hbg-1261-01-0084`, som öppnar annonsvyn direkt.
+- `build.mjs` bygger `site/` (det som publiceras) och `dist/index.html` (startsidan som en enda fil).
 
 Startsidan renderas färdigt vid bygget, så innehållet syns direkt. Skript och typsnitt laddas efteråt.
 
 ## Publicering
 
 Varje push till `main` bygger sajten och publicerar den på GitHub Pages via `.github/workflows/deploy.yml`.
-Hämtningen publicerar också, två gånger om dagen. Domänen bochans.se är registrerad hos One och pekar hit via A-, AAAA- och CNAME-poster.
+Hämtningen publicerar också, två gånger om dagen. Domänen lediq.se är registrerad hos One och pekar hit via A-, AAAA- och CNAME-poster.
+Vilken domän sajten svarar på ställs in i repots inställningar på GitHub (Settings, Pages, Custom domain), inte i koden.
 
 ## Bygga lokalt
 

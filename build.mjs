@@ -1,5 +1,5 @@
-// Bygger Bochans.
-//  site/  – sajten för bochans.se: startsidan (React, färdigrenderad och sedan levande), undersidorna (ren HTML),
+// Bygger sajten.
+//  site/  – det som publiceras: startsidan (React, färdigrenderad och sedan levande), undersidorna (ren HTML),
 //           en tecknad kvartersbild per annons, typsnitt och bilder
 //  dist/  – startsidan som en enda fil (för förhandsvisningen i Claude)
 import { build } from "esbuild";
@@ -8,11 +8,11 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { kartbild } from "./scripts/karta.mjs";
 
-import { KONTAKT } from "./src/sajt.mjs";
+import { KONTAKT, NAMN, DOMAN, SAJT, ACC, ACC2 } from "./src/sajt.mjs";
 
-const SITE = "https://bochans.se";
-// Kontaktadressen ska stå på sidan Om Bochans, dit hämtarens User-Agent pekar. Saknas den påminner bygget om det.
-if (!KONTAKT) console.warn("OBS: kontaktadress saknas i src/sajt.mjs. Sidan Om Bochans säger att den läggs upp inom kort.");
+const SITE = SAJT;
+// Kontaktadressen ska stå på sidan Om Lediq, dit hämtarens User-Agent pekar. Saknas den påminner bygget om det.
+if (!KONTAKT) console.warn(`OBS: kontaktadress saknas i src/sajt.mjs. Sidan Om ${NAMN} säger att den läggs upp inom kort.`);
 const data = JSON.parse(readFileSync("data/annonser.json", "utf8"));
 // När värdarnas sidor senast lästes: hämtaren skriver det i data/status.json. Saknas den gäller annonsfilens egen tid.
 const kollad = existsSync("data/status.json") ? JSON.parse(readFileSync("data/status.json", "utf8")).kollad : data.uppdaterad;
@@ -25,7 +25,9 @@ await build({ ...common, entryPoints: ["src/client.jsx"], format: "iife", target
 await build({ ...common, entryPoints: ["src/server.jsx"], platform: "node", format: "cjs", target: "node20", outfile: "dist/server.cjs" });
 const ut = JSON.parse(execFileSync(process.execPath, ["dist/server.cjs"], { encoding: "utf8", maxBuffer: 64e6 }));
 
-const css = readFileSync("src/styles.css", "utf8");
+// Accentfärgen står i src/sajt.mjs. Värdena i styles.css är bara platshållare som byts här.
+const css = readFileSync("src/styles.css", "utf8").replace(/--acc:#[0-9A-Fa-f]{6}/, "--acc:" + ACC).replace(/--acc2:#[0-9A-Fa-f]{6}/, "--acc2:" + ACC2);
+if (!css.includes("--acc:" + ACC + ";") || !css.includes("--acc2:" + ACC2 + ";")) throw new Error("Accentfärgen gick inte att sätta i styles.css");
 const js = readFileSync("dist/client.js", "utf8");
 
 // Typsnitt: [familj, paket, vikt, förladda]
@@ -38,7 +40,7 @@ const face = (fam, w, src) =>
   `@font-face{font-family:"${fam}";font-style:normal;font-weight:${w};font-display:swap;src:url(${src}) format("woff2")}`;
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
-const START = { path: "", title: "Bochans – Lediga hyresrätter i Helsingborg", desc: "Lediga hyresrätter i Helsingborg, direkt från värdarna, och vilka du kan få." };
+const START = { path: "", title: `${NAMN} – Lediga hyresrätter i Helsingborg`, desc: "Lediga hyresrätter i Helsingborg, direkt från värdarna, och vilka du kan få." };
 const head = ({ path, title, desc }) => `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
@@ -49,9 +51,9 @@ const head = ({ path, title, desc }) => `<meta charset="utf-8">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#FFFFFF">
-<meta name="apple-mobile-web-app-title" content="Bochans">
+<meta name="apple-mobile-web-app-title" content="${NAMN}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Bochans">
+<meta property="og:site_name" content="${NAMN}">
 <meta property="og:locale" content="sv_SE">
 <meta property="og:url" content="${SITE}/${path}">
 <meta property="og:title" content="${esc(title)}">
@@ -76,7 +78,7 @@ ${script.body || ""}</body>
 </html>
 `;
 
-// 1) bochans.se
+// 1) Sajten
 rmSync("site", { recursive: true, force: true });
 mkdirSync("site/fonts", { recursive: true });
 cpSync("public", "site", { recursive: true });
@@ -104,7 +106,7 @@ for (const h of data.hem) {
   if (h.lat && h.lng) { const svg = kartbild(h.lat, h.lng); writeFileSync(`site/karta/${h.id}.svg`, svg); kartor += svg.length; }
 }
 
-writeFileSync("site/CNAME", "bochans.se\n");
+writeFileSync("site/CNAME", DOMAN + "\n");
 writeFileSync("site/.nojekyll", "");
 writeFileSync("site/robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 writeFileSync("site/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${

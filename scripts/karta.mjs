@@ -1,6 +1,7 @@
 // Ritar en liten kvartersbild för en adress: husen sedda snett uppifrån i tusch, med annonsens hus i färg.
 // Bilden görs av OpenStreetMap-data (data/karta.json, se scripts/kartdata.py) och används där vi inte har rätt till värdens foton.
 import { readFileSync } from "node:fs";
+import { ACC, ACC2 } from "../src/sajt.mjs";
 
 const CELL = 400; // rutnät för uppslag, i kartenheter (200 m)
 let K = null;
@@ -61,7 +62,7 @@ function avstand(pts, x, y) { // kortaste avståndet från punkten till husets k
 
 // Färgerna är sajtens egna: papper, tusch och den grå-beige skalan.
 const INK = "#121212", WALL = "#E2DED7", ROOF = "#FFFFFF", STREET = "#F1EFEA", GREEN = "#E9E6DF", WATER = "#DAD6CE";
-const HOME_ROOF = "#2FD58A", HOME_WALL = "#1E9E63";   // accentfärgen: huset som annonsen gäller
+const HOME_ROOF = ACC, HOME_WALL = ACC2;   // accentfärgen: huset som annonsen gäller
 const TILT = 0.6;      // hur mycket marken trycks ihop: vi ser staden snett från söder
 const WIDTHS = [15, 11, 8, 4.5]; // gatornas bredd i meter, efter klass
 

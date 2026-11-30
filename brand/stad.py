@@ -54,7 +54,7 @@ def source():
     os.makedirs(SRC_DIR, exist_ok=True)
     path = os.path.join(SRC_DIR, "src.jpg")
     if not os.path.exists(path):
-        req = urllib.request.Request(PHOTO, headers={"User-Agent": "bochans-webb"})
+        req = urllib.request.Request(PHOTO, headers={"User-Agent": "lediq-webb"})
         with urllib.request.urlopen(req, timeout=90) as r, open(path, "wb") as f:
             f.write(r.read())
     img = cv2.imread(path)

@@ -1,4 +1,4 @@
-// Hyresvärdarna Bochans hämtar lediga lägenheter från, och kraven de själva har publicerat.
+// Hyresvärdarna som sajten hämtar lediga lägenheter från, och kraven de själva har publicerat.
 // Allt här kommer från värdens egen sida: `kalla` är sidan och `kollad` dagen vi senast läste den.
 // Filen används av hämtaren (scripts/hamta.mjs), av sajten och av sidorna om värdarna.
 // `bilder` är bara true för värdar som uttryckligen har sagt ja till att vi visar deras bilder. Sätt den till false så försvinner de.

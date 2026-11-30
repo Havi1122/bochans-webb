@@ -1,11 +1,11 @@
-// Undersidorna: hyresvärdarna och deras krav, guiderna och sidan om Bochans.
+// Undersidorna: hyresvärdarna och deras krav, guiderna och sidan om Lediq.
 // Sidorna byggs till ren HTML (se build.mjs). Fakta om värdarna kommer från deras egna sidor, se `kalla` i src/vardar.mjs.
 import React from "react";
 import { Header, Footer } from "./ram.jsx";
 import { VARDAR, VARD } from "./vardar.mjs";
 import { aktuella, BYGGD, KOLLAD, tid, kr, datum } from "./hem.js";
 import { netto } from "./skatt.mjs";
-import { KONTAKT } from "./sajt.mjs";
+import { KONTAKT, ROBOT, ROBOT_TIDIGARE } from "./sajt.mjs";
 
 const NU = aktuella(BYGGD);
 const hos = (id) => NU.filter((h) => h.vard === id);
@@ -407,7 +407,7 @@ function Inkomstkrav() {
         <li><b>Titta på hyran, inte på lägenheten.</b> Kravet följer hyran. En äldre tvåa kan vara inom räckhåll där en nybyggd etta inte är det.</li>
       </ul>
 
-      <h2>Så räknar Bochans</h2>
+      <h2>Så räknar Lediq</h2>
       <p>När du fyller i din inkomst på startsidan jämför vi den med varje värds krav för varje lägenhet. För Helsingborgshem räknar vi om din lön till lön efter skatt med Skatteverkets tabell för Helsingborg. Bedömningen är en vägledning. Värden gör sin egen prövning, och den kan gå både bättre och sämre än vår.</p>
 
       <p className="kalla">Källor: {VARDAR.map((v, i) => <React.Fragment key={v.id}>{i ? ", " : ""}<a href={v.kalla} rel="noopener">{v.namn}</a></React.Fragment>)}. Lästa {helDag(hbg.kollad)}. Reglerna kan ändras, och det är värdens egen text som gäller.</p>
@@ -450,11 +450,11 @@ function Byta() {
   );
 }
 
-/* ---------- om Bochans ---------- */
+/* ---------- om Lediq ---------- */
 function Om() {
   return (
-    <Sida stig={[["Om Bochans"]]} h1="Om Bochans"
-      ingress="Bochans samlar lediga hyresrätter i Helsingborg och visar vilka du har en chans på. Tjänsten är gratis för dig som söker, och du söker alltid lägenheten hos värden själv.">
+    <Sida stig={[["Om Lediq"]]} h1="Om Lediq"
+      ingress="Lediq samlar lediga hyresrätter i Helsingborg och visar vilka du har en chans på. Tjänsten är gratis för dig som söker, och du söker alltid lägenheten hos värden själv.">
       <h2 id="hamtning">Så hämtar vi annonserna</h2>
       <p>Annonserna kommer från hyresvärdarnas egna sidor. Två gånger om dagen läser vi listan över lediga lägenheter hos {lista(VARDAR.map((v) => v.namn))}, alltså samma lista som värdens egen sida visar. Senast lästes den {LAST}.</p>
       <ul>
@@ -462,7 +462,7 @@ function Om() {
         <li><b>Bilderna</b> är värdarnas egna. Från värdar som har sagt ja visar vi annonsens första bild, och den laddas direkt från värdens server. Fler bilder finns i värdens annons.</li>
         <li><b>Det vi inte tar</b> är värdens beskrivande texter. De finns kvar i värdens annons.</li>
         <li><b>När annonsen försvinner hos värden</b> försvinner den hos oss vid nästa läsning.</li>
-        <li><b>Roboten heter BochansBot.</b> Den läser en sida per värd och tillfälle och följer värdens robots.txt.</li>
+        <li><b>Roboten heter {ROBOT}.</b> Den läser en sida per värd och tillfälle och följer värdens robots.txt. Fram till den 30 november 2026 hette den {ROBOT_TIDIGARE[0]}.</li>
       </ul>
 
       <h2 id="bedomning">Så gör vi bedömningen</h2>
@@ -485,17 +485,17 @@ function Om() {
         : <p className="kontakt">En mejladress för hyresvärdar läggs upp här inom kort.</p>}
 
       <h2 id="kontakt">Kontakt</h2>
-      <p>Bochans drivs i Helsingborg. {KONTAKT ? <>Frågor, rättelser och förslag: <a href={"mailto:" + KONTAKT}>{KONTAKT}</a>.</> : "En mejladress för frågor, rättelser och förslag läggs upp här inom kort."}</p>
+      <p>Lediq drivs i Helsingborg och hette Bochans när tjänsten startade i november 2026. {KONTAKT ? <>Frågor, rättelser och förslag: <a href={"mailto:" + KONTAKT}>{KONTAKT}</a>.</> : "En mejladress för frågor, rättelser och förslag läggs upp här inom kort."}</p>
     </Sida>
   );
 }
 
 export const SIDOR = [
-  { path: "hyresvardar/", title: "Hyresvärdar i Helsingborg: kö, inkomstkrav och lediga lägenheter – Bochans", desc: "Så hyr Helsingborgshem, Heimstaden, Brinova och Jefast ut, vad de kräver i inkomst och hur många lägenheter de har lediga just nu.", el: <VardIndex /> },
-  ...VARDAR.map((v) => ({ path: `hyresvardar/${v.id}/`, title: `Hyra lägenhet hos ${v.namn} i Helsingborg: kö, krav och lediga just nu – Bochans`, desc: `Så väljer ${v.namn} hyresgäst, vad de kräver i inkomst och vilka lägenheter de har lediga i Helsingborg just nu.`, el: <VardSida v={v} /> })),
-  { path: "guider/", title: "Guider för dig som söker hyresrätt i Helsingborg – Bochans", desc: "Snabbspåret, inkomstkraven och lägenhetsbyten, förklarade utifrån värdarnas egna regler och lagen.", el: <GuideIndex /> },
-  { path: "guider/snabbsparet/", title: "Snabbspåret: lägenhet hos Helsingborgshem utan kötid – Bochans", desc: "Så fungerar Helsingborgshems Snabbspår, vad det kostar dig i köpoäng och vilka lägenheter som ligger där just nu.", el: <Snabbsparet /> },
-  { path: "guider/inkomstkrav/", title: "Inkomstkrav hos hyresvärdarna i Helsingborg – Bochans", desc: "Vad du behöver tjäna för att få hyra hos Helsingborgshem, Heimstaden, Brinova och Jefast, räknat vid olika hyror.", el: <Inkomstkrav /> },
-  { path: "guider/byta-lagenhet/", title: "Byta hyresrätt: regler, steg och byten i flera led – Bochans", desc: "Vad hyreslagen kräver för ett lägenhetsbyte, varför du aldrig ska betala för ett kontrakt och hur ett byte i flera led går till.", el: <Byta /> },
-  { path: "om/", title: "Om Bochans: så hämtar vi annonserna – Bochans", desc: "Var annonserna kommer ifrån, hur bedömningen görs och vad som gäller för hyresvärdar som vill vara med, ändra något eller tas bort.", el: <Om /> },
+  { path: "hyresvardar/", title: "Hyresvärdar i Helsingborg: kö, inkomstkrav och lediga lägenheter – Lediq", desc: "Så hyr Helsingborgshem, Heimstaden, Brinova och Jefast ut, vad de kräver i inkomst och hur många lägenheter de har lediga just nu.", el: <VardIndex /> },
+  ...VARDAR.map((v) => ({ path: `hyresvardar/${v.id}/`, title: `Hyra lägenhet hos ${v.namn} i Helsingborg: kö, krav och lediga just nu – Lediq`, desc: `Så väljer ${v.namn} hyresgäst, vad de kräver i inkomst och vilka lägenheter de har lediga i Helsingborg just nu.`, el: <VardSida v={v} /> })),
+  { path: "guider/", title: "Guider för dig som söker hyresrätt i Helsingborg – Lediq", desc: "Snabbspåret, inkomstkraven och lägenhetsbyten, förklarade utifrån värdarnas egna regler och lagen.", el: <GuideIndex /> },
+  { path: "guider/snabbsparet/", title: "Snabbspåret: lägenhet hos Helsingborgshem utan kötid – Lediq", desc: "Så fungerar Helsingborgshems Snabbspår, vad det kostar dig i köpoäng och vilka lägenheter som ligger där just nu.", el: <Snabbsparet /> },
+  { path: "guider/inkomstkrav/", title: "Inkomstkrav hos hyresvärdarna i Helsingborg – Lediq", desc: "Vad du behöver tjäna för att få hyra hos Helsingborgshem, Heimstaden, Brinova och Jefast, räknat vid olika hyror.", el: <Inkomstkrav /> },
+  { path: "guider/byta-lagenhet/", title: "Byta hyresrätt: regler, steg och byten i flera led – Lediq", desc: "Vad hyreslagen kräver för ett lägenhetsbyte, varför du aldrig ska betala för ett kontrakt och hur ett byte i flera led går till.", el: <Byta /> },
+  { path: "om/", title: "Om Lediq: så hämtar vi annonserna – Lediq", desc: "Var annonserna kommer ifrån, hur bedömningen görs och vad som gäller för hyresvärdar som vill vara med, ändra något eller tas bort.", el: <Om /> },
 ];

@@ -4,12 +4,12 @@ import json, subprocess, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from PIL import Image
-from logo import Font, mark, wordmark_svg, icon_svg, icon_parts, num, INK, PAPER, DOT, DOT_DARK
+from logo import Font, mark, wordmark_svg, icon_svg, icon_parts, num, INK, PAPER, DOT, DOT_DARK, NAMN, IKON
 
-# Loggans utseende: "Bochans." i Inter Tight ExtraBold med en punkt, appikonen "Bo."
+# Loggans utseende: namnet i Inter Tight ExtraBold med en punkt ("Lediq."), appikonen är de två första bokstäverna ("Le.")
 FONT = "node_modules/@fontsource/inter-tight/files/inter-tight-latin-800-normal.woff2"
 STYLE = dict(tracking=-0.02)
-ICON = dict(text="Bo", fill=0.66, dot_color=DOT_DARK, **STYLE)
+ICON = dict(text=IKON, fill=0.66, dot_color=DOT_DARK, **STYLE)
 
 ROOT = Path(__file__).resolve().parent.parent
 P, B = ROOT / "public", ROOT / "brand"
@@ -19,17 +19,20 @@ def png(svg, path, size):
     subprocess.run(["rsvg-convert", "-w", str(size), "-h", str(size), "-o", str(path)], input=svg.encode(), check=True)
 
 # 1) React-komponenter
-d, (cx, cy, r), (x1, y1, x2, y2) = mark(f, "Bochans", 100, **STYLE)
+d, (cx, cy, r), (x1, y1, x2, y2) = mark(f, NAMN, 100, **STYLE)
 pad = 1.5
-vb = " ".join(num(v) for v in (x1 - pad, y1 - pad, x2 - x1 + 2 * pad, y2 - y1 + 2 * pad))
-ratio = (x2 - x1 + 2 * pad) / (y2 - y1 + 2 * pad)
+# Rutan slutar vid baslinjen (y = 0). En svans under den (q, g, p) hänger nedanför rutan, som i vanlig text,
+# så att loggan linjerar efter bokstävernas höjd och inte efter svansen. .wordmark har overflow:visible.
+vb = " ".join(num(v) for v in (x1 - pad, y1 - pad, x2 - x1 + 2 * pad, -y1 + 2 * pad))
+ratio = (x2 - x1 + 2 * pad) / (-y1 + 2 * pad)
 id_, (icx, icy, ir), it = icon_parts(f, **ICON)
 (ROOT / "src/brand.jsx").write_text(f"""// Skapad av brand/make_assets.py – ändra där, inte här.
 const DOT = "{DOT}";       // punkten på ljus botten
 const DOT_DARK = "{DOT_DARK}";  // punkten på mörk botten
 
-// "Bochans." – bokstäverna får textfärgen (currentColor), punkten har sidans sandton, ljusare när loggan står på mörk botten. dark = loggan står på mörk botten.
-export function Wordmark({{ height = 28, title = "Bochans", className = "wordmark", dark = false }}) {{
+// "{NAMN}." – bokstäverna får textfärgen (currentColor), punkten har accentfärgen. dark = loggan står på mörk botten.
+// height är bokstävernas höjd: rutan slutar vid baslinjen och en svans (q) hänger nedanför, som i vanlig text.
+export function Wordmark({{ height = 28, title = "{NAMN}", className = "wordmark", dark = false }}) {{
   return (
     <svg className={{className}} viewBox="{vb}" height={{height}} width={{Math.round(height * {ratio:.4f})}} role="img" aria-label={{title}}>
       <path fill="currentColor" d="{d}" />
@@ -38,7 +41,7 @@ export function Wordmark({{ height = 28, title = "Bochans", className = "wordmar
   );
 }}
 
-// Appikonen "b."
+// Appikonen "{IKON}."
 export function AppIcon({{ size = 36, className = "mark" }}) {{
   return (
     <svg className={{className}} width={{size}} height={{size}} viewBox="0 0 100 100" aria-hidden="true">
@@ -53,8 +56,8 @@ export function AppIcon({{ size = 36, className = "mark" }}) {{
 """)
 
 # 2) Logga som filer
-(B / "wordmark.svg").write_text(wordmark_svg(f, text="Bochans", **STYLE)[0])
-(B / "wordmark-vit.svg").write_text(wordmark_svg(f, text="Bochans", ink=PAPER, dot_color=DOT_DARK, **STYLE)[0])
+(B / "wordmark.svg").write_text(wordmark_svg(f, **STYLE)[0])
+(B / "wordmark-vit.svg").write_text(wordmark_svg(f, ink=PAPER, dot_color=DOT_DARK, **STYLE)[0])
 (B / "icon-master.svg").write_text(icon_svg(f, full=True, **ICON))      # fyrkantig: iOS/Android rundar själva
 (B / "icon-rounded.svg").write_text(icon_svg(f, **ICON))
 png(icon_svg(f, full=True, **ICON), "/tmp/i1024.png", 1024)
@@ -67,10 +70,10 @@ png(icon_svg(f, **ICON), P / "icon-192.png", 192)
 png(icon_svg(f, **ICON), P / "icon-512.png", 512)
 png(icon_svg(f, full=True, scale=0.84, **ICON), P / "icon-maskable-512.png", 512)
 frames = []
-for s, fill in ((16, 0.78), (32, 0.72), (48, 0.69)):   # lite större Bo i de minsta storlekarna
+for s, fill in ((16, 0.78), (32, 0.72), (48, 0.69)):   # lite större bokstäver i de minsta storlekarna
     png(icon_svg(f, **{**ICON, "fill": fill}), f"/tmp/fav{s}.png", s); frames.append(Image.open(f"/tmp/fav{s}.png").convert("RGBA"))
 frames[2].save(P / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)], append_images=frames[:2])
-man = {"name": "Bochans", "short_name": "Bochans", "description": "Alla lediga hyresrätter i Helsingborg, och vilka du kan få.",
+man = {"name": NAMN, "short_name": NAMN, "description": "Lediga hyresrätter i Helsingborg, och vilka du kan få.",
        "lang": "sv", "start_url": "./", "scope": "./", "display": "standalone",
        "background_color": "#FFFFFF", "theme_color": "#FFFFFF",
        "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
