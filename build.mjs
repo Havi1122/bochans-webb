@@ -22,7 +22,8 @@ const byggd = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Stockholm" })
 // av hela staden, där varje ledig lägenhet står på sin riktiga plats. HERO är den som ligger på startsidan,
 // den andra byggs till /prov/ så att den går att titta på innan den byts in.
 const HERO = "foto";
-const PROV = HERO === "foto" ? "ritad" : null;
+// Provsidan är avstängd: den ritade staden valdes bort (1 dec 2026). Sätt PROV = "ritad" för att bygga den till /prov/ igen.
+const PROV = null;
 const bygg = async (hero, namn) => {
   const common = { bundle: true, jsx: "automatic", minify: true, legalComments: "none", logLevel: "warning",
     define: { "process.env.NODE_ENV": '"production"', __KOLLAD__: JSON.stringify(kollad), __BYGGD__: JSON.stringify(byggd), __RITAD__: String(hero === "ritad") } };
