@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-11-30T21:37:19.804Z",
+ "uppdaterad": "2026-12-01T06:48:51.283Z",
  "hem": [
   {
    "id": "bri-21810016",
@@ -342,70 +342,6 @@
    }
   },
   {
-   "id": "hbg-1021-01-0817",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1021-01-0817",
-   "gata": "Rökullagatan 32B",
-   "postnr": "254 58",
-   "ort": "Helsingborg",
-   "omrade": "Drottninghög",
-   "rum": 3,
-   "m2": 92,
-   "hyra": 8881,
-   "van": 2,
-   "byggar": 1967,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-11-27",
-   "sista": "2026-11-30",
-   "lat": 56.064453,
-   "lng": 12.729456,
-   "urval": "ko",
-   "finns": [
-    "Balkong",
-    "Diskmaskin",
-    "Inglasad balkong",
-    "Säkerhetsdörr",
-    "Vatten ingår",
-    "Värme ingår"
-   ],
-   "sedd": "2026-11-30",
-   "foto": {
-    "g": "93456003-1a3e-4bde-8713-79616f2ea412"
-   }
-  },
-  {
-   "id": "hbg-1661-01-0055",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1661-01-0055",
-   "gata": "Månskensgatan 37",
-   "postnr": "254 73",
-   "ort": "Ödåkra",
-   "omrade": "Ödåkra",
-   "rum": 3,
-   "m2": 80,
-   "hyra": 9350,
-   "van": null,
-   "byggar": 1978,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-11-27",
-   "sista": "2026-11-30",
-   "lat": 56.10042,
-   "lng": 12.756842,
-   "urval": "ko",
-   "finns": [
-    "Diskmaskin",
-    "Radhus",
-    "Torktumlare",
-    "Tvättmaskin",
-    "Uteplats",
-    "Vatten ingår"
-   ],
-   "sedd": "2026-11-30",
-   "foto": {
-    "g": "42db6669-eeab-494b-bbd9-51c5022e62cb"
-   }
-  },
-  {
    "id": "bri-21010010",
    "vard": "brinova",
    "url": "https://marknad.brinova.se/ledigt/detalj/id/21010010",
@@ -675,33 +611,6 @@
    "sedd": "2026-11-30",
    "foto": {
     "g": "7047a6d5-646c-42c1-8ea5-c319a29d918b"
-   }
-  },
-  {
-   "id": "bri-21720010",
-   "vard": "brinova",
-   "url": "https://marknad.brinova.se/ledigt/detalj/id/21720010",
-   "gata": "Sparvhöksgatan 21 B",
-   "postnr": "254 50",
-   "ort": "Helsingborg",
-   "omrade": "Maria Park",
-   "rum": 3,
-   "m2": 75,
-   "hyra": 12484,
-   "van": 2,
-   "byggar": 2016,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-11-24",
-   "sista": "2026-12-25",
-   "lat": 56.08231,
-   "lng": 12.697954,
-   "urval": "urval",
-   "finns": [
-    "Uteplats"
-   ],
-   "sedd": "2026-11-30",
-   "foto": {
-    "g": "d801268a-9dca-4f0e-b39b-3a908231d421"
    }
   },
   {
@@ -1325,31 +1234,6 @@
    "sedd": "2026-11-30",
    "foto": {
     "g": "bfb2f91b-9592-408c-8028-3fe5628e28e3"
-   }
-  },
-  {
-   "id": "bri-21240006",
-   "vard": "brinova",
-   "url": "https://marknad.brinova.se/ledigt/detalj/id/21240006",
-   "gata": "Kullavägen 45",
-   "postnr": "254 52",
-   "ort": "Helsingborg",
-   "omrade": "Ringstorp",
-   "rum": 2,
-   "m2": 57,
-   "hyra": 10523,
-   "van": 1,
-   "byggar": 2017,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-11-14",
-   "sista": "2026-11-30",
-   "lat": 56.06554,
-   "lng": 12.707337,
-   "urval": "urval",
-   "finns": [],
-   "sedd": "2026-11-30",
-   "foto": {
-    "g": "95c90ed1-6a14-4ac7-a204-9b9cd2deba7c"
    }
   },
   {
