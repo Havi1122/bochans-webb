@@ -240,8 +240,9 @@ export function createFlygkarta({ canvas, media, bas = "/flyg/", farg, riktning 
   };
   // Hur kameran tar sig till ett mål: 0 = ligger kvar (målet står redan bra i bild), 1 = flyger, 2 = klipper.
   const vag = (x, y) => {
-    const vila = kameraVid(st.tx, st.ty, hojden(), tmp), p = skarmFran(vila, x, y), kant = W < 600 ? 56 : 110;
-    if (p && p[0] > kant && p[0] < W - kant && p[1] > vy.topp + 120 && p[1] < (vy.botten || H) - 44 && p[2] < 2.2 * vy.mpp * vy.f) return 0;
+    // "bra i bild" är en bit in från kanterna, under texten och ovanför raden längst ner i hjälten
+    const vila = kameraVid(st.tx, st.ty, hojden(), tmp), p = skarmFran(vila, x, y), smal = W < 600, kant = smal ? 56 : Math.max(120, W * 0.12);
+    if (p && p[0] > kant && p[0] < W - kant && p[1] > vy.topp + 120 && p[1] < (vy.botten || H) - (smal ? 64 : 120) && p[2] < 2.2 * vy.mpp * vy.f) return 0;
     const c = kameraVid(st.x + (x - st.x) * 0.6, st.y + (y - st.y) * 0.6, hojden() * (1 + LYFT.tak), tmp);
     return Math.hypot(x - st.x, y - st.y) < LANGST && trygg(skarmFran(c, x, y)) ? 1 : 2;
   };
