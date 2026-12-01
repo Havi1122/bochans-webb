@@ -2,8 +2,8 @@
 
     python3 brand/flygkarta/plan.py            (skriver public/verktyg/flygkarta/plan.json, och en bild av planen i shots/)
 
-Rutnätet ligger i SWEREF 99 TM. Nivå 0 har 0,4 m per bildpunkt och rutor om 512 punkter (204,8 m), varje nivå över den
-är dubbelt så grov. Nivå 0 görs bara där det är tätbebyggt, och alltid kring de annonser som finns just nu. De grövre
+Rutnätet ligger i SWEREF 99 TM. Nivå 0 har 0,4 m per bildpunkt och rutor om 256 punkter (102,4 m), varje nivå över den
+är dubbelt så grov. Områdena räknas ut i celler om 204,8 m (två rutor på nivå 0), och varje cell blir sedan fyra rutor. Nivå 0 görs bara där det är tätbebyggt, och alltid kring de annonser som finns just nu. De grövre
 nivåerna görs runt om, så att kameran har något att se på håll. Inget görs i havet.
 Husen och kusten kommer från data/karta.json (OpenStreetMap), samma underlag som kvarterskartorna.
 """
@@ -13,8 +13,8 @@ HAR = os.path.dirname(os.path.abspath(__file__)); ROT = os.path.dirname(os.path.
 sys.path.insert(0, HAR)
 from sweref import sweref, wgs
 
-M0, RUTA, NIV = 0.4, 512, 4
-S0 = M0 * RUTA; STOR = S0 * 2 ** (NIV - 1)
+M0, RUTA, NIV = 0.4, 256, 4
+S0 = M0 * 512; STOR = S0 * 2 ** (NIV - 1)       # cellerna som områdena räknas i är 512 punkter, alltså 2 x 2 rutor
 TAT_YTA, TAT_HUS = 5000, 3          # en ruta räknas som tätbebyggd med så här mycket byggd yta (m2) eller så här många större hus
 MITT = sweref(56.0462, 12.6945)     # Stortorget: härifrån och utåt görs rutorna, så att en provbild kommer tidigt
 UT = os.path.join(ROT, "public", "verktyg", "flygkarta", "plan.json")
@@ -61,15 +61,15 @@ z1 = cv2.dilate(upp(z0), k3) & l1
 z2 = (cv2.dilate(upp(z1), k3) & l2) | upp(z1)
 z3 = (cv2.dilate(upp(z2), k3) & l3) | upp(z2)       # varje ruta har sin förälder, så att det finns något att visa medan den laddas
 f1 = upp(z0)
-lista = lambda m: [[int(x), int(y)] for y, x in zip(*np.nonzero(m))]
+lista = lambda m: [[2 * int(x) + i, 2 * int(y) + j] for y, x in zip(*np.nonzero(m)) for j in (0, 1) for i in (0, 1)]
 ys, xs = np.nonzero(z3); horn = [wgs(E0 + x * STOR, N0 - y * STOR) for x in (xs.min(), xs.max() + 1) for y in (ys.min(), ys.max() + 1)]
 bbox = [round(min(h[1] for h in horn), 5), round(min(h[0] for h in horn), 5), round(max(h[1] for h in horn), 5), round(max(h[0] for h in horn), 5)]
 plan = dict(namn="helsingborg", stac="https://api.lantmateriet.se/stac-bild/v1", samling="orto-a2-2026", bbox=bbox, origo=[E0, N0], m0=M0, ruta=RUTA, nivaer=NIV,
             mitt=[round(MITT[0], 1), round(MITT[1], 1)], t={str(z): lista(m) for z, m in ((0, z0), (1, z1), (2, z2), (3, z3))}, f={"1": lista(f1)})
 json.dump(plan, open(UT, "w"), separators=(",", ":"))
 print("origo", E0, N0, "| område (lng, lat)", bbox, "| annonser i planen:", int(sum(z0[int((N0 - sweref(h["lat"], h["lng"])[1]) // S0), int((sweref(h["lat"], h["lng"])[0] - E0) // S0)] for h in hem)), "av", len(hem))
-for z, m in ((0, z0), (1, z1), (2, z2), (3, z3)): print(f"  nivå {z}: {int(m.sum())} rutor, {m.sum() * (S0 * 2 ** z / 1000) ** 2:.0f} km2")
-print(f"  färg: {int(f1.sum())} rutor. Planfilen är {os.path.getsize(UT) // 1024} kB.")
+for z, m in ((0, z0), (1, z1), (2, z2), (3, z3)): print(f"  nivå {z}: {4 * int(m.sum())} rutor, {m.sum() * (S0 * 2 ** z / 1000) ** 2:.0f} km2")
+print(f"  färg: {4 * int(f1.sum())} rutor. Planfilen är {os.path.getsize(UT) // 1024} kB.")
 vis = np.full((H, W, 3), 255, np.uint8); vis[landandel == 0] = (235, 225, 215)
 for m, c in ((z3, (236, 244, 236)), (z2, (222, 238, 222)), (z1, (200, 228, 200))): vis[cv2.resize(m, (W, H), interpolation=cv2.INTER_NEAREST) > 0] = c
 vis[z0 > 0] = (110, 160, 110); vis[kring > 0] = (60, 90, 200)

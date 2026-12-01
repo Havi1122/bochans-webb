@@ -9,9 +9,9 @@
 //   arbetare.js   kör linjemodellen (linje.onnx)
 import { oppna } from "./cog.js";
 
-export const VERSION = "2026-12-01a";
+export const VERSION = "2026-12-01b";
 const K = 128;                      // marginal runt varje block som tecknas, i bildpunkter. Den skärs bort efteråt.
-const BLOCK = 2;                    // ett block är 2 x 2 rutor
+const BLOCKPX = 1024;               // ett block är 1024 x 1024 bildpunkter som tecknas på en gång och sedan skärs i rutor
 const TUSCH = { gain: 1.5, lavering: 0.7, k: 0.88 };
 const KVAL = { t: 0.34, f: 0.5 };   // WebP-kvalitet för teckning och färg
 const DELSTORLEK = 23e6;            // största storlek på en zip-fil som sparas ut
@@ -287,14 +287,16 @@ async function kor() {
   plan = await (await fetch(new URL(planNamn, import.meta.url), { cache: "no-store" })).json();
   await oppnaLager();
   await oppnaUt(fraga.has("nystart"));
-  const S = plan.ruta, n = BLOCK * S + 2 * K;
-  // blocken: 2 x 2 rutor, grövsta nivån först. Inom varje nivå tas de närmast stadens mitt först, så att provbilden kommer tidigt.
+  const S = plan.ruta, B = BLOCKPX / S, n = BLOCKPX + 2 * K;
+  if (!Number.isInteger(B)) throw new Error("Planens rutstorlek går inte jämnt upp i ett block");
+  // blocken, grövsta nivån först. Inom varje nivå tas de närmast stadens mitt först, så att provbilden kommer tidigt.
   const block = [];
   for (let z = plan.nivaer - 1; z >= 0; z--) {
     const m = new Map();
-    for (const [x, y] of plan.t[z] || []) { const k = (x >> 1) + "_" + (y >> 1); if (!m.has(k)) m.set(k, { z, bx: x >> 1, by: y >> 1, t: [], f: [] }); m.get(k).t.push([x, y]); }
-    for (const [x, y] of (plan.f && plan.f[z]) || []) { const k = (x >> 1) + "_" + (y >> 1); if (m.has(k)) m.get(k).f.push([x, y]); }
-    const sida = BLOCK * S * plan.m0 * 2 ** z, mitt = plan.mitt || plan.origo;
+    const bi = (v) => Math.floor(v / B);
+    for (const [x, y] of plan.t[z] || []) { const k = bi(x) + "_" + bi(y); if (!m.has(k)) m.set(k, { z, bx: bi(x), by: bi(y), t: [], f: [] }); m.get(k).t.push([x, y]); }
+    for (const [x, y] of (plan.f && plan.f[z]) || []) { const k = bi(x) + "_" + bi(y); if (m.has(k)) m.get(k).f.push([x, y]); }
+    const sida = BLOCKPX * plan.m0 * 2 ** z, mitt = plan.mitt || plan.origo;
     const lista = [...m.values()].map((b) => ({ ...b, d: Math.hypot(plan.origo[0] + (b.bx + 0.5) * sida - mitt[0], plan.origo[1] - (b.by + 0.5) * sida - mitt[1]) })).sort((a, b) => a.d - b.d);
     block.push(...lista);
   }
@@ -317,7 +319,7 @@ async function kor() {
   }
   let gjorda = 0, tomma = 0, tidTeckna = 0;
   const forbered = async (b) => {
-    const mpp = plan.m0 * 2 ** b.z, sida = BLOCK * S * mpp;
+    const mpp = plan.m0 * 2 ** b.z, sida = BLOCKPX * mpp;
     const rgb = await fotoFonster(mpp, plan.origo[0] + b.bx * sida - K * mpp, plan.origo[1] - b.by * sida + K * mpp, n);
     if (!rgb) return null;
     const data = new Float32Array(3 * n * n);
@@ -337,8 +339,8 @@ async function kor() {
       tidTeckna += performance.now() - t1;
       if (la.length !== n * n) throw new Error("Linjemodellen gav fel storlek på bilden");
       const L = tusch(f.rgb, la, n), fa = b.f.length ? farg(f.rgb, n) : null;
-      for (const [x, y] of b.t) await sparaFil(`t/${b.z}/${x}_${y}.webp`, await somWebp(L, n, 1, K + (x - 2 * b.bx) * S, K + (y - 2 * b.by) * S, S, KVAL.t));
-      for (const [x, y] of b.f) await sparaFil(`f/${b.z}/${x}_${y}.webp`, await somWebp(fa, n, 3, K + (x - 2 * b.bx) * S, K + (y - 2 * b.by) * S, S, KVAL.f));
+      for (const [x, y] of b.t) await sparaFil(`t/${b.z}/${x}_${y}.webp`, await somWebp(L, n, 1, K + (x - B * b.bx) * S, K + (y - B * b.by) * S, S, KVAL.t));
+      for (const [x, y] of b.f) await sparaFil(`f/${b.z}/${x}_${y}.webp`, await somWebp(fa, n, 3, K + (x - B * b.bx) * S, K + (y - B * b.by) * S, S, KVAL.f));
       if (b.z === 0 || !visa.senaste) { forhandsvisa(L, f.rgb, n); visa.senaste = b; }
     }
     gjorda++;
@@ -402,7 +404,7 @@ async function starta() {
 async function provaModellen() {
   $("prova").disabled = true;
   try {
-    const n = BLOCK * 512 + 2 * K, tk = tecknare(), t0 = performance.now();
+    const n = BLOCKPX + 2 * K, tk = tecknare(), t0 = performance.now();
     logga("Startar linjemodellen …");
     const vag = await tk.starta(), t1 = performance.now();
     const bild = (m) => { const d = new Float32Array(3 * m * m); for (let y = 0; y < m; y++) for (let x = 0; x < m; x++) { const i = y * m + x, v = ((x >> 5) + (y >> 5)) & 1 ? 0.78 : 0.3; d[i] = v; d[m * m + i] = v * (0.6 + (0.4 * x) / m); d[2 * m * m + i] = v * (0.6 + (0.4 * y) / m); } return d; };
