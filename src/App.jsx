@@ -128,6 +128,9 @@ const feedOf = (pins) => {
 };
 // Vilken stad hjälten visar bestäms vid bygget (__RITAD__): pappersmodellen av hela staden, eller flygbilden över centrum.
 // Bygget sätter in sant eller falskt direkt i koden, så att den stad som inte används inte följer med i filen.
+// Fokus räknas bara som att man pekar när det syns, alltså när man går med tangentbordet. I en telefon får en knapp annars
+// fokus tillbaka när en annons stängs, och då skulle flödet stå stilla tills man trycker någon annanstans.
+const synligtFokus = (e) => { try { return e.target.matches(":focus-visible"); } catch (x) { return true; } };
 const NARROW = "(max-width: 760px)";
 const IMG = __FLYG__ ? "/img/" : "img/"; // provsidan ligger i en egen mapp och behöver hela sökvägen
 // Hur stor färgfläcken är, i andelar av stadsbildens höjd: på nålen som visas, på övriga nålar (0 = ingen) och under muspekaren.
@@ -342,7 +345,7 @@ function City({ pins, shown, current, narrow, ute, onHover, onOpen, onLive }) {
                   transition={{ delay: 0.6 + n * 0.12, type: "spring", stiffness: 420, damping: 26 }}
                   onClick={(e) => { e.preventDefault(); onOpen(h.id); }}
                   onPointerEnter={(e) => { if (e.pointerType === "mouse") onHover(p.id); }} onPointerLeave={() => onHover(null)}
-                  onFocus={() => onHover(p.id)} onBlur={() => onHover(null)}>
+                  onFocus={(e) => { if (synligtFokus(e)) onHover(p.id); }} onBlur={() => onHover(null)}>
                   <span className="pin-l">
                     {Ico && <Ico size={13} sw={2.6} />}
                     <span className="sr">{h.area}, {h.rooms} rum, </span>{kr(h.rent)}<span className="sr">, {ST[h.s].label}</span>
@@ -531,7 +534,7 @@ function Stad({ tour, k, narrow, onOpen, onLive, onHold, onVisad, onUtan }) {
         <div className="pin on lnal" ref={nal}>
           <a key={h.id} className="pin-a lnal-a" href={"#annons-" + h.id} onClick={(e) => { e.preventDefault(); onOpen(h.id); }}
             onPointerEnter={(e) => { if (e.pointerType === "mouse") onHold(true); }} onPointerLeave={() => onHold(false)}
-            onFocus={() => onHold(true)} onBlur={() => onHold(false)}>
+            onFocus={(e) => { if (synligtFokus(e)) onHold(true); }} onBlur={() => onHold(false)}>
             <span className="ph lnal-f"><Photo h={h} eager size="liten" /></span>
             <span className="pin-l">
               {Ico && <Ico size={13} sw={2.6} />}
@@ -560,9 +563,39 @@ const paKartan = (lat, lng) => {
   const { fran, till, skala } = FLYGPROV, k = Math.cos((fran[0] * Math.PI) / 180) / Math.cos((till[0] * Math.PI) / 180);
   return flygplats(till[0] + (lat - fran[0]) * skala, till[1] + (lng - fran[1]) * skala * k);
 };
+// Felsökningsraden under hjälten: skriver ut vad kartan gör och i vilken telefon, så att en skärmbild räcker för att se var det tar stopp.
+const enhet = () => {
+  const u = navigator.userAgent, m = (re) => (u.match(re) || [])[1], c = navigator.connection;
+  const os = m(/(?:iPhone|CPU) OS (\d+_\d+)/) ? "iOS " + m(/(?:iPhone|CPU) OS (\d+_\d+)/).replace("_", ".") : m(/Android (\d+)/) ? "Android " + m(/Android (\d+)/) : /Mac OS X/.test(u) ? "Mac" : /Windows/.test(u) ? "Windows" : "annat system";
+  const br = m(/CriOS\/(\d+)/) ? "Chrome " + m(/CriOS\/(\d+)/) : m(/FxiOS\/(\d+)/) ? "Firefox " + m(/FxiOS\/(\d+)/) : m(/SamsungBrowser\/(\d+)/) ? "Samsung " + m(/SamsungBrowser\/(\d+)/)
+    : m(/Chrome\/(\d+)/) ? "Chrome " + m(/Chrome\/(\d+)/) : m(/Version\/(\d+\.\d+).*Safari/) ? "Safari " + m(/Version\/(\d+\.\d+).*Safari/) : /AppleWebKit/.test(u) ? "webbvy i en app" : "annan webbläsare";
+  return os + ", " + br + ", " + window.innerWidth + "×" + window.innerHeight + " @" + Math.round((window.devicePixelRatio || 1) * 100) / 100 + (c ? ", nät " + (c.effectiveType || "?") + (c.saveData ? " med datasparläge" : "") : "");
+};
+function Diag({ lage, hero }) {
+  const [rad, setRad] = useState("");
+  const fel = useRef("");
+  useEffect(() => {
+    const onFel = (e) => { if (!fel.current) fel.current = String(e.message || (e.reason && e.reason.message) || e.reason || "okänt fel").slice(0, 140); };
+    window.addEventListener("error", onFel);
+    window.addEventListener("unhandledrejection", onFel);
+    return () => { window.removeEventListener("error", onFel); window.removeEventListener("unhandledrejection", onFel); };
+  }, []);
+  useEffect(() => {
+    const skriv = () => {
+      const s = lage.current ? lage.current() : null;
+      const karta = !s ? "" : s.rutor + " rutor" + (s.fel ? ", " + s.fel + " fel" : "") + (s.ko ? ", " + s.ko + " kvar" : "") + (s.lugn ? ", lugnt läge" : "") + (s.bitmap ? "" : ", bildelement") + (s.gra ? "" : ", färgformat")
+        + ", yta " + s.yta + (s.sista ? ", senaste felet: " + s.sista : "");
+      setRad([hero, karta, fel.current ? "skriptfel: " + fel.current : "", enhet()].filter(Boolean).join(" · "));
+    };
+    skriv();
+    const t = setInterval(skriv, 700);
+    return () => clearInterval(t);
+  }, [lage, hero]);
+  return <p className="hero-diag" aria-hidden="true">{rad}</p>;
+}
 const flygtur = (homes) => tur(homes, paKartan, (a, b) => flygkostnad(a, b, FLYGPROV ? FLYGPROV.riktning : FLYG.riktning));
 
-function Flyg({ tour, k, narrow, visas, onOpen, onLive, onHold, onVisad, onKarta, onUtan, redo }) {
+function Flyg({ tour, k, narrow, visas, onOpen, onLive, onHold, onVisad, onKarta, onUtan, redo, lage }) {
   const on = useContext(MotionOn);
   const media = useRef(null);
   const cv = useRef(null);
@@ -615,13 +648,14 @@ function Flyg({ tour, k, narrow, visas, onOpen, onLive, onHold, onVisad, onKarta
     const made = createFlygkarta({ canvas: cv.current, media: media.current, bas: FLYGPROV ? FLYGPROV.bas : FLYG.bas, farg: [ACC, ACC2],
       riktning: FLYGPROV ? FLYGPROV.riktning : FLYG.riktning, onFrame: place,
       onKarta: () => { if (!dead) onKarta((lat, lng) => { const p = paKartan(lat, lng); return made.finns(p[0], p[1]); }); },
-      onKlar: () => { if (!dead) { setLive(true); onLive(true); } }, onTappad: () => { if (!dead) { setLive(false); onLive(false); onUtan(); } } });
-    if (!made) { onUtan(); return undefined; }
+      onKlar: () => { if (!dead) { setLive(true); onLive(true); } }, onTappad: (varfor) => { if (!dead) { setLive(false); onLive(false); onUtan(varfor); } } });
+    if (!made) { onUtan(createFlygkarta.fel || "kartan gick inte att starta"); return undefined; }
     karta.current = made;
     redo.current = (i) => { const a = turRef.current[i]; return !a || made.forbered(a.xy[0], a.xy[1]); };
+    if (lage) lage.current = () => made.status();
     setMotor(true);
-    return () => { dead = true; redo.current = null; made.destroy(); karta.current = null; };
-  }, [place, onLive, onKarta, onUtan, redo]);
+    return () => { dead = true; redo.current = null; if (lage) lage.current = null; made.destroy(); karta.current = null; };
+  }, [place, onLive, onKarta, onUtan, redo, lage]);
 
   useEffect(() => {
     if (!motor) return undefined;
@@ -693,7 +727,7 @@ function Flyg({ tour, k, narrow, visas, onOpen, onLive, onHold, onVisad, onKarta
         <div className="pin on lnal" ref={nal}>
           <a key={h.id} className="pin-a lnal-a" href={"#annons-" + h.id} onClick={(e) => { e.preventDefault(); onOpen(h.id); }}
             onPointerEnter={(e) => { if (e.pointerType === "mouse") onHold(true); }} onPointerLeave={() => onHold(false)}
-            onFocus={() => onHold(true)} onBlur={() => onHold(false)}>
+            onFocus={(e) => { if (synligtFokus(e)) onHold(true); }} onBlur={() => onHold(false)}>
             <span className="ph lnal-f"><Photo h={h} eager size="liten" /></span>
             <span className="pin-l">
               {Ico && <Ico size={13} sw={2.6} />}
@@ -717,7 +751,7 @@ function FloatCard({ h, onOpen, onHold }) {
   if (!h) return null;
   return (
     <AnimatePresence mode="wait">
-      <motion.div key={h.id} className="float" onPointerEnter={() => onHold(true)} onPointerLeave={() => onHold(false)}
+      <motion.div key={h.id} className="float" onPointerEnter={(e) => { if (e.pointerType === "mouse") onHold(true); }} onPointerLeave={() => onHold(false)}
         initial={{ opacity: 0, y: 18, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: -10, transition: { duration: 0.18 } }}
         transition={{ delay, type: "spring", stiffness: 260, damping: 24 }}>
@@ -766,12 +800,16 @@ function Hero({ homes, filters, prof, onSearch, still, setStill, onOpen }) {
   const [k, setK] = useFeed(on && seen && !hover && !hold && !busy && !stilla && (!__RITAD__ || colour || utan), feed.length,
     (__RITAD__ && !utan) || flyger ? (i) => (feed[i] || {}).pin === visad : null, flyger ? (i) => !redo.current || redo.current(i) : null);
   const onKarta = useCallback((fn) => setTacker(() => fn), []);
-  const flygUtan = useCallback(() => { setFlygklar(false); setFas("intro"); setFlygPa(false); setFlygDod(true); }, []);
+  const lage = useRef(null);                        // frågar kartan om läget, för felsökningsraden
+  const [flygFel, setFlygFel] = useState("");       // varför kartan inte visas
+  const [diag, setDiag] = useState(false);          // felsökningsraden: på provsidan, eller med ?diag i adressen
+  useEffect(() => { if (__FLYG__ && (FLYGPROV || /[?&]diag\b/.test(window.location.search))) setDiag(true); }, []);
+  const flygUtan = useCallback((varfor) => { setFlygklar(false); setFas("intro"); setFlygPa(false); setFlygDod(true); setFlygFel(typeof varfor === "string" && varfor ? varfor : "kartan gick inte att visa"); }, []);
   // Kartan börjar laddas en stund efter att sidan har visats, så att den inte tävlar med resten av sidan.
   useEffect(() => {
     if (!__FLYG__ || flygPa || flygDod || !on || !seen) return undefined;
     const c = navigator.connection;
-    if (c && (c.saveData || /2g/.test(c.effectiveType || ""))) { setFlygDod(true); return undefined; } // datasparläge eller mycket långsamt nät: ingen karta
+    if (c && (c.saveData || /2g/.test(c.effectiveType || ""))) { setFlygDod(true); setFlygFel(c.saveData ? "datasparläge är på i telefonen" : "nätet är för långsamt (" + c.effectiveType + ")"); return undefined; } // datasparläge eller mycket långsamt nät: ingen karta
     const t = setTimeout(() => setFlygPa(true), 500);
     return () => clearTimeout(t);
   }, [flygPa, flygDod, on, seen]);
@@ -800,6 +838,12 @@ function Hero({ homes, filters, prof, onSearch, still, setStill, onOpen }) {
     if (i >= 0) setK(i);
   }, [feed, setK]);
   const shown = feed[k] && feed[k].pin;
+  const diagrad = !diag ? "" : "byggd " + __BYGGD__ + " " + __BYGGTID__ + " · " + (flygDod ? "kartan är av: " + flygFel
+    : fas === "flyg" ? "flyger" : fas === "byt" ? "byter till kartan"
+    : !flygPa ? "väntar med kartan" + (!seen ? " (hjälten syns inte)" : !on ? " (rörelser är pausade)" : "")
+    : !tacker ? "hämtar kartans index" : !flygstopp.length ? "inga lägenheter ligger på kartan" : !flygklar ? "ritar kartan"
+    : "kartan är ritad" + (hover ? ", men en nål pekas på" : hold ? ", men kortet hålls" : busy ? ", men sökfältet har fokus" : !seen ? ", men hjälten syns inte" : !on ? ", men rörelser är pausade" : ", byter strax"))
+    + " · " + flygstopp.length + " stopp";
   const curH = feed[k] && feed[k].h;
   return (
     <section className="hero" id="top" aria-labelledby="h1">
@@ -812,7 +856,7 @@ function Hero({ homes, filters, prof, onSearch, still, setStill, onOpen }) {
         </div>
         <FloatCard h={curH} onOpen={onOpen} onHold={setHold} />
         {__FLYG__ && flygPa && <Flyg tour={flygstopp} k={flyger ? k : 0} narrow={narrow} visas={flyger} onOpen={onOpen} onLive={setFlygklar} onHold={setHold}
-          onVisad={setVisad} onKarta={onKarta} onUtan={flygUtan} redo={redo} />}
+          onVisad={setVisad} onKarta={onKarta} onUtan={flygUtan} redo={redo} lage={lage} />}
         {__RITAD__
           ? <Stad tour={tour} k={k} narrow={narrow} onOpen={onOpen} onLive={setColour} onHold={setHold} onVisad={setVisad} onUtan={onUtan} />
           : fas !== "flyg" && <City pins={flyger ? [] : pins} shown={flyger ? null : shown} current={flyger ? null : curH} narrow={narrow} ute={flyger} onHover={onHover} onOpen={onOpen} onLive={setColour} />}
@@ -825,6 +869,7 @@ function Hero({ homes, filters, prof, onSearch, still, setStill, onOpen }) {
           {flyger && (FLYGPROV ? <span className="hero-kalla">{FLYGPROV.kalla}</span> : <a className="hero-kalla" href="/om/#bilderna">Flygfoto ©Lantmäteriet</a>)}
         </div>
       </div>
+      {__FLYG__ && diag && <Diag lage={lage} hero={diagrad} />}
     </section>
   );
 }

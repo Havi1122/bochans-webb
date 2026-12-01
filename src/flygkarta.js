@@ -105,7 +105,8 @@ const hex = (h) => [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 1
 //       mpp: meter på marken per bildpunkt vid målet, lut: hur många grader kameran tittar nedåt, topp, botten }
 export function createFlygkarta({ canvas, media, bas = "/flyg/", farg, riktning = 255, onFrame, onKlar, onKarta, onTappad, prov = {} }) {
   const gl = canvas.getContext("webgl", { alpha: false, antialias: false, depth: false, stencil: true, powerPreference: "low-power" });
-  if (!gl) return null;
+  createFlygkarta.fel = "";
+  if (!gl) { createFlygkarta.fel = "webgl saknas"; return null; }
   const ACC = hex(farg[0]);
   if (prov.rho) RHO = prov.rho;
   let lost = false, dead = false;
@@ -117,7 +118,12 @@ export function createFlygkarta({ canvas, media, bas = "/flyg/", farg, riktning 
       gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs));
       gl.bindAttribLocation(p, 0, "aPos");
       gl.linkProgram(p);
-      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { if (prov.logg) prov.logg(gl.getProgramInfoLog(p) + " " + gl.getAttachedShaders(p).map((s) => gl.getShaderInfoLog(s)).join(" | ")); return null; }
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+        const logg = (gl.getProgramInfoLog(p) + " " + gl.getAttachedShaders(p).map((s) => gl.getShaderInfoLog(s)).join(" | ")).trim();
+        createFlygkarta.fel = "shader: " + logg.slice(0, 200);
+        if (prov.logg) prov.logg(logg);
+        return null;
+      }
       const loc = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
       for (let i = 0; i < n; i++) { const u = gl.getActiveUniform(p, i), namn = u.name.replace("[0]", ""); loc[namn] = gl.getUniformLocation(p, namn); }
       return { p, loc };
@@ -128,7 +134,8 @@ export function createFlygkarta({ canvas, media, bas = "/flyg/", farg, riktning 
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
     return true;
   };
-  try { if (!setup()) return null; } catch (e) { return null; }
+  try { if (!setup()) { createFlygkarta.fel = createFlygkarta.fel || "shader"; return null; } }
+  catch (e) { createFlygkarta.fel = "webgl: " + String((e && e.message) || e).slice(0, 120); return null; }
   const fyrkant = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, fyrkant);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 0, 1, 1, 0, 1]), gl.STATIC_DRAW);
@@ -161,7 +168,7 @@ export function createFlygkarta({ canvas, media, bas = "/flyg/", farg, riktning 
   const textur = (bild, gra) => {
     const tx = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, tx);
-    const fmt = gra ? gl.LUMINANCE : gl.RGB;
+    const fmt = gra && !utanGra ? gl.LUMINANCE : gl.RGB;
     gl.texImage2D(gl.TEXTURE_2D, 0, fmt, fmt, gl.UNSIGNED_BYTE, bild);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
@@ -171,6 +178,18 @@ export function createFlygkarta({ canvas, media, bas = "/flyg/", farg, riktning 
     if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(prov.aniso || 4, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
     return tx;
   };
+  // Läget, för felsökning: hur många rutor som har kommit, hur många som har gått fel och det senaste felet.
+  let nKlara = 0, nFel = 0, sistaFel = "", provsteg = 0;
+  const misslyckad = (j) => { j.r.fel = true; setTimeout(() => { if (j.karta.get(j.nyckel) === j.r && !j.r.klar) j.karta.delete(j.nyckel); }, 5000); }; // får försöka igen om en stund
+  // En ruta avkodas helst utanför huvudtråden. Går inte det i den här webbläsaren görs det med ett vanligt bildelement.
+  let utanBitmap = !self.createImageBitmap, utanGra = false;
+  const viaBild = (b) => new Promise((ok, fel) => {
+    const im = new Image(), adr = URL.createObjectURL(b);
+    im.onload = () => { URL.revokeObjectURL(adr); ok(im); };
+    im.onerror = () => { URL.revokeObjectURL(adr); fel(new Error("bilden gick inte att läsa")); };
+    im.src = adr;
+  });
+  const avkoda = (b) => (utanBitmap ? viaBild(b) : createImageBitmap(b).catch(() => { utanBitmap = true; return viaBild(b); }));
   const pump = () => {
     const nu = performance.now();
     ko.sort((a, b) => b.vikt - a.vikt);
@@ -181,10 +200,10 @@ export function createFlygkarta({ canvas, media, bas = "/flyg/", farg, riktning 
       hamtar++;
       // en ruta som inte kommer inom tio sekunder ges upp, så att ett nät som hänger sig inte stoppar allt
       const stopp = new AbortController(), tid = setTimeout(() => stopp.abort(), 10000);
-      fetch(bas + j.adr, { signal: stopp.signal }).then((r) => (r.ok ? r.blob() : Promise.reject(new Error(String(r.status)))))
-        .then((b) => (self.createImageBitmap ? createImageBitmap(b) : new Promise((ok, fel) => { const im = new Image(); im.onload = () => ok(im); im.onerror = fel; im.src = URL.createObjectURL(b); })))
+      fetch(bas + j.adr, { signal: stopp.signal }).then((r) => (r.ok ? r.blob() : Promise.reject(new Error("svar " + r.status))))
+        .then(avkoda)
         .then((bild) => { if (!dead) uppladd.push([j, bild]); })
-        .catch(() => { j.r.fel = true; setTimeout(() => { if (j.karta.get(j.nyckel) === j.r && !j.r.klar) j.karta.delete(j.nyckel); }, 5000); }) // får försöka igen om en stund
+        .catch((e) => { nFel++; sistaFel = String((e && e.message) || e).slice(0, 80); misslyckad(j); })
         .finally(() => { clearTimeout(tid); hamtar--; if (!dead) { pump(); kick(); } });
     }
   };
@@ -461,7 +480,21 @@ export function createFlygkarta({ canvas, media, bas = "/flyg/", farg, riktning 
     let moving = false;
     // ett fåtal rutor per bild förs över till grafikkortet, så att det inte hackar
     let nya = false;
-    for (let n = 0; n < 6 && uppladd.length; n++) { const [j, bild] = uppladd.shift(); j.r.tex = textur(bild, j.gra); j.r.klar = true; j.r.fodd = now; if (bild.close) bild.close(); moving = true; nya = true; }
+    for (let n = 0; n < 6 && uppladd.length; n++) {
+      const [j, bild] = uppladd.shift();
+      let tex = null, om = false;
+      try { tex = textur(bild, j.gra); } catch (e) { sistaFel = "textur: " + String((e && e.message) || e).slice(0, 60); }
+      // De första rutorna kontrolleras. Tar grafikkortet inte emot dem byts sättet ut: först bildelement i stället för
+      // ImageBitmap, sedan färg i stället för gråskala. Rutan hämtas då om direkt.
+      if (tex && provsteg < 3) {
+        const fel = gl.getError();
+        if (!fel) provsteg = 3;
+        else { gl.deleteTexture(tex); tex = null; om = true; sistaFel = "textur: gl " + fel; provsteg++; if (provsteg === 1 && !utanBitmap) utanBitmap = true; else utanGra = true; }
+      }
+      if (bild.close) bild.close();
+      if (!tex) { nFel++; if (om) { j.karta.delete(j.nyckel); dirty = true; } else misslyckad(j); continue; }
+      j.r.tex = tex; j.r.klar = true; j.r.fodd = now; nKlara++; moving = true; nya = true;
+    }
     // rutorna laddas grövsta nivån först. När en nivå har kommit begärs nästa, också för målet som laddas i förväg.
     if (forberett && (nya || now - forberettNar > 400)) { forberettNar = now; runtom(forberett[0], forberett[1], forberett[2]); if (!kvarAttLadda) forberett = null; pump(); }
     const ease = (cur, to, k) => {
@@ -526,7 +559,7 @@ export function createFlygkarta({ canvas, media, bas = "/flyg/", farg, riktning 
   io.observe(media);
   const onVis = () => kick();
   document.addEventListener("visibilitychange", onVis);
-  const onLost = (e) => { e.preventDefault(); lost = true; if (raf) cancelAnimationFrame(raf); raf = 0; if (onTappad) onTappad(); };
+  const onLost = (e) => { e.preventDefault(); lost = true; if (raf) cancelAnimationFrame(raf); raf = 0; if (onTappad) onTappad("grafikminnet togs ifrån sidan"); };
   canvas.addEventListener("webglcontextlost", onLost);
 
   const buffert = (a) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(a), gl.STATIC_DRAW); return { b, n: a.length / 2 }; };
@@ -546,7 +579,7 @@ export function createFlygkarta({ canvas, media, bas = "/flyg/", farg, riktning 
       for (const p of l.kust) for (let i = 0; i + 3 < p.length; i += 2) k.push(p[i] - O[0], p[i + 1] - O[1], p[i + 2] - O[0], p[i + 3] - O[1]);
       land = buffert(m); kust = buffert(k); dirty = true; kick();
     }).catch(() => {});
-  }).catch(() => { if (onTappad) onTappad(); });
+  }).catch((e) => { if (onTappad) onTappad("kartans index kom inte: " + String((e && e.message) || e).slice(0, 60)); });
 
   // Det som sägs innan index.json har kommit sparas och görs när kartan finns.
   let pending = { lediga: [], mal: null };
@@ -597,6 +630,8 @@ export function createFlygkarta({ canvas, media, bas = "/flyg/", farg, riktning 
     finns(E, N) { const s = S0 * 2; return !!ix && finns[1].has(Math.floor((E - O[0]) / s) + "_" + Math.floor(-(N - O[1]) / s)); },
     // är allt som syns just nu laddat och ritat?
     redo() { return !!ix && klarSagt && !saknas && !ko.length && !hamtar && !uppladd.length && st.vit === 0; },
+    // läget just nu, för felsökningsraden
+    status() { return { klar: klarSagt, index: !!ix, satt: st.satt, rutor: nKlara, fel: nFel, ko: ko.length + hamtar + uppladd.length, sista: sistaFel, lugn, bitmap: !utanBitmap, gra: !utanGra, yta: canvas.width + "x" + canvas.height }; },
     orbit(on) { st.orbitTo = on ? 1 : 0; kick(); },
     tilt(x, y) { st.lxTo = x; st.lyTo = y; kick(); },
     scroll(y) { st.scTo = y; kick(); },

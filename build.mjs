@@ -18,6 +18,7 @@ const data = JSON.parse(readFileSync("data/annonser.json", "utf8"));
 // När värdarnas sidor senast lästes: hämtaren skriver det i data/status.json. Saknas den gäller annonsfilens egen tid.
 const kollad = existsSync("data/status.json") ? JSON.parse(readFileSync("data/status.json", "utf8")).kollad : data.uppdaterad;
 const byggd = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Stockholm" }).format(new Date()); // 2026-11-30
+const byggtid = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Stockholm", hour: "2-digit", minute: "2-digit" }).format(new Date()); // 21:58, står i felsökningsraden
 
 // Sajten byggs med en av två städer i hjälten (__RITAD__ i koden): "foto" är flygbilden över centrum, "ritad" är pappersmodellen
 // av hela staden, där varje ledig lägenhet står på sin riktiga plats. HERO är den som ligger på startsidan,
@@ -35,7 +36,7 @@ const FLYGPROV = !FLYGKARTA && existsSync("public/flyg-prov/index.json")
 const PROV = (FLYGKARTA || FLYGPROV) && HERO !== "flyg" ? "flyg" : null;
 const bygg = async (hero, namn) => {
   const common = { bundle: true, jsx: "automatic", minify: true, legalComments: "none", logLevel: "warning",
-    define: { "process.env.NODE_ENV": '"production"', __KOLLAD__: JSON.stringify(kollad), __BYGGD__: JSON.stringify(byggd), __RITAD__: String(hero === "ritad"), __FLYG__: String(hero === "flyg"), __FLYGKARTA__: String(FLYGKARTA), __FLYGPROV__: JSON.stringify(hero === "flyg" ? FLYGPROV : null) } };
+    define: { "process.env.NODE_ENV": '"production"', __KOLLAD__: JSON.stringify(kollad), __BYGGD__: JSON.stringify(byggd), __BYGGTID__: JSON.stringify(byggtid), __RITAD__: String(hero === "ritad"), __FLYG__: String(hero === "flyg"), __FLYGKARTA__: String(FLYGKARTA), __FLYGPROV__: JSON.stringify(hero === "flyg" ? FLYGPROV : null) } };
   await build({ ...common, entryPoints: ["src/client.jsx"], format: "iife", target: "es2020", outfile: `dist/client${namn}.js` });
   await build({ ...common, entryPoints: ["src/server.jsx"], platform: "node", format: "cjs", target: "node20", outfile: `dist/server${namn}.cjs` });
   return { ut: JSON.parse(execFileSync(process.execPath, [`dist/server${namn}.cjs`], { encoding: "utf8", maxBuffer: 64e6 })), js: readFileSync(`dist/client${namn}.js`, "utf8") };
