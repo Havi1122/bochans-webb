@@ -1,6 +1,101 @@
 {
- "uppdaterad": "2026-12-01T06:48:51.283Z",
+ "uppdaterad": "2026-12-01T13:36:26.285Z",
  "hem": [
+  {
+   "id": "hbg-1151-01-0178",
+   "vard": "helsingborgshem",
+   "url": "https://helsingborgshem.se/ledigt/detalj/id/1151-01-0178",
+   "gata": "Brunnbäcksgatan 2A",
+   "postnr": "252 31",
+   "ort": "Helsingborg",
+   "omrade": "Lussebäcken",
+   "rum": 1,
+   "m2": 41,
+   "hyra": 6597,
+   "van": null,
+   "byggar": 1951,
+   "inflytt": "2027-03-01",
+   "upplagd": "2026-12-01",
+   "sista": "2026-12-04",
+   "lat": 56.020206,
+   "lng": 12.725081,
+   "urval": "ko",
+   "finns": [
+    "Balkong",
+    "Inglasad balkong",
+    "Säkerhetsdörr",
+    "Uteplats",
+    "Vatten ingår",
+    "Värme ingår"
+   ],
+   "sedd": "2026-12-01",
+   "foto": {
+    "g": "a24844bb-da5f-4388-8fdb-8ceb1ee556d9"
+   }
+  },
+  {
+   "id": "hbg-2131-01-0060",
+   "vard": "helsingborgshem",
+   "url": "https://helsingborgshem.se/ledigt/detalj/id/2131-01-0060",
+   "gata": "Ringstorpsvägen 28",
+   "postnr": "254 45",
+   "ort": "Helsingborg",
+   "omrade": "Ringstorp",
+   "rum": 2,
+   "m2": 65,
+   "hyra": 12139,
+   "van": null,
+   "byggar": 2015,
+   "inflytt": "2027-03-01",
+   "upplagd": "2026-12-01",
+   "sista": "2026-12-04",
+   "lat": 56.062237,
+   "lng": 12.701607,
+   "urval": "ko",
+   "finns": [
+    "Diskmaskin",
+    "Hiss",
+    "Säkerhetsdörr",
+    "Torktumlare",
+    "Tvättmaskin",
+    "Uteplats"
+   ],
+   "sedd": "2026-12-01",
+   "foto": {
+    "g": "942f6878-f615-4346-a2c6-b8167d97ad47"
+   }
+  },
+  {
+   "id": "hbg-1221-01-0014",
+   "vard": "helsingborgshem",
+   "url": "https://helsingborgshem.se/ledigt/detalj/id/1221-01-0014",
+   "gata": "Mellersta Stenbocksgatan 23",
+   "postnr": "254 37",
+   "ort": "Helsingborg",
+   "omrade": "Olympia",
+   "rum": 4,
+   "m2": 85,
+   "hyra": 14520,
+   "van": 2,
+   "byggar": 1957,
+   "inflytt": "2027-02-01",
+   "upplagd": "2026-12-01",
+   "sista": "2026-12-04",
+   "lat": 56.051594,
+   "lng": 12.704241,
+   "urval": "snabb",
+   "finns": [
+    "Balkong",
+    "Diskmaskin",
+    "Tvättmaskin",
+    "Vatten ingår",
+    "Värme ingår"
+   ],
+   "sedd": "2026-11-30",
+   "foto": {
+    "g": "367b8058-1398-47e8-959f-86a2cc2560c4"
+   }
+  },
   {
    "id": "bri-21810016",
    "vard": "brinova",
@@ -88,37 +183,6 @@
    "sedd": "2026-11-30",
    "foto": {
     "g": "8ed40051-05e2-4c63-a052-11d6aa656673"
-   }
-  },
-  {
-   "id": "hbg-1351-01-0371",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1351-01-0371",
-   "gata": "Grubbagatan 12A",
-   "postnr": "254 44",
-   "ort": "Helsingborg",
-   "omrade": "Stattena",
-   "rum": 2,
-   "m2": 54,
-   "hyra": 8237,
-   "van": null,
-   "byggar": 1976,
-   "inflytt": "2027-02-01",
-   "upplagd": "2026-11-29",
-   "sista": null,
-   "lat": 56.058163,
-   "lng": 12.700665,
-   "urval": "snabb",
-   "finns": [
-    "Balkong",
-    "Hiss",
-    "Säkerhetsdörr",
-    "Vatten ingår",
-    "Värme ingår"
-   ],
-   "sedd": "2026-11-30",
-   "foto": {
-    "g": "32fd2961-fffb-40f6-894a-d155a3863306"
    }
   },
   {
@@ -951,38 +1015,6 @@
    }
   },
   {
-   "id": "hbg-2061-01-0100",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/2061-01-0100",
-   "gata": "Bryggaregatan 34",
-   "postnr": "252 33",
-   "ort": "Helsingborg",
-   "omrade": "Söder",
-   "rum": 2,
-   "m2": 63,
-   "hyra": 9701,
-   "van": 2,
-   "byggar": 2008,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-11-19",
-   "sista": null,
-   "lat": 56.03668,
-   "lng": 12.70785,
-   "urval": "snabb",
-   "finns": [
-    "Balkong",
-    "Diskmaskin",
-    "Hiss",
-    "Inglasad balkong",
-    "Torktumlare",
-    "Tvättmaskin"
-   ],
-   "sedd": "2026-11-30",
-   "foto": {
-    "g": "b3c41c95-3ad4-4a67-a3e5-e43a2b3aa9f5"
-   }
-  },
-  {
    "id": "bri-21240033",
    "vard": "brinova",
    "url": "https://marknad.brinova.se/ledigt/detalj/id/21240033",
@@ -1346,37 +1378,6 @@
    "sedd": "2026-11-30",
    "foto": {
     "g": "e6b3f5c5-b5d3-4f41-a280-5c1d36d3e287"
-   }
-  },
-  {
-   "id": "hbg-1221-01-0014",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1221-01-0014",
-   "gata": "Mellersta Stenbocksgatan 23",
-   "postnr": "254 37",
-   "ort": "Helsingborg",
-   "omrade": "Olympia",
-   "rum": 4,
-   "m2": 85,
-   "hyra": 14520,
-   "van": 2,
-   "byggar": 1957,
-   "inflytt": "2027-02-01",
-   "upplagd": "2026-11-02",
-   "sista": null,
-   "lat": 56.051594,
-   "lng": 12.704241,
-   "urval": "snabb",
-   "finns": [
-    "Balkong",
-    "Diskmaskin",
-    "Tvättmaskin",
-    "Vatten ingår",
-    "Värme ingår"
-   ],
-   "sedd": "2026-11-30",
-   "foto": {
-    "g": "367b8058-1398-47e8-959f-86a2cc2560c4"
    }
   },
   {
