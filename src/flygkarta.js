@@ -87,7 +87,11 @@ void main(){
   vD = d.xy;
 }`;
 const FRAG2 = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
 precision mediump float;
+#endif
 varying vec2 vD; uniform vec2 uFog; uniform vec3 uTopp, uCol; uniform float uVit;
 void main(){
   float dis = smoothstep(uFog.x, uFog.y, length(vD));
@@ -144,7 +148,7 @@ export function createFlygkarta({ canvas, media, bas = "/flyg/", farg, riktning 
     UP[0] = Math.sin(yaw) * s; UP[1] = Math.cos(yaw) * s; UP[2] = c;
     hy = vy.hor + vy.f * Math.tan(th);
   };
-  let W = 1, H = 1, dpr = 1, dprNiva = 1, raf = 0, last = 0, drawn = 0, t = 0, seen = true, dirty = true, lugn = false, bildnr = 0, klarSagt = false, saknas = 0, landat = 0;
+  let W = 1, H = 1, dpr = 1, dprNiva = 1, raf = 0, last = 0, drawn = 0, t = 0, seen = true, dirty = true, lugn = false, bildnr = 0, klarSagt = false, forstRitad = 0, saknas = 0, landat = 0;
   const st = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, lyft: 0, lv: 0, satt: false, orbit: 0, orbitTo: 0, lx: 0, ly: 0, lxTo: 0, lyTo: 0, sc: 0, scTo: 0, vit: 1, klipp: null };
   const cam = [0, 0, 0], tmp = [0, 0, 0];
 
@@ -175,11 +179,13 @@ export function createFlygkarta({ canvas, media, bas = "/flyg/", farg, riktning 
       j.r.jobb = null;
       if (nu - j.r.senast > 2500) { j.karta.delete(j.nyckel); continue; } // ingen har frågat efter rutan på ett tag: den behövs inte längre
       hamtar++;
-      fetch(bas + j.adr).then((r) => (r.ok ? r.blob() : Promise.reject(new Error(String(r.status)))))
+      // en ruta som inte kommer inom tio sekunder ges upp, så att ett nät som hänger sig inte stoppar allt
+      const stopp = new AbortController(), tid = setTimeout(() => stopp.abort(), 10000);
+      fetch(bas + j.adr, { signal: stopp.signal }).then((r) => (r.ok ? r.blob() : Promise.reject(new Error(String(r.status)))))
         .then((b) => (self.createImageBitmap ? createImageBitmap(b) : new Promise((ok, fel) => { const im = new Image(); im.onload = () => ok(im); im.onerror = fel; im.src = URL.createObjectURL(b); })))
         .then((bild) => { if (!dead) uppladd.push([j, bild]); })
-        .catch(() => { j.r.fel = true; })
-        .finally(() => { hamtar--; if (!dead) { pump(); kick(); } });
+        .catch(() => { j.r.fel = true; setTimeout(() => { if (j.karta.get(j.nyckel) === j.r && !j.r.klar) j.karta.delete(j.nyckel); }, 5000); }) // får försöka igen om en stund
+        .finally(() => { clearTimeout(tid); hamtar--; if (!dead) { pump(); kick(); } });
     }
   };
   const begar = (lager, karta, nyckel, adr, vikt) => {
@@ -438,7 +444,12 @@ export function createFlygkarta({ canvas, media, bas = "/flyg/", farg, riktning 
     if (tonar) dirty = true;
     if (prov.stat) { prov.stat.ritade = niv.map((l) => l.filter((r) => !r[2].dold).length); prov.stat.laddade = rutor.size; prov.stat.foton = foton.size; prov.stat.dpr = dpr; }
     if (onFrame) onFrame();
-    if (!klarSagt && st.satt && !vantar && !ko.length && !hamtar && !uppladd.length && niv.some((l) => l.length)) { klarSagt = true; if (onKlar) onKlar(); }
+    if (!klarSagt && st.satt && niv.some((l) => l.length)) {
+      if (!forstRitad) forstRitad = now;
+      // klar när allt som syns har kommit. Dröjer de sista rutorna räcker det att resten har stått i bild i tre sekunder.
+      if ((!vantar && !uppladd.length) || now - forstRitad > 3000) { klarSagt = true; if (onKlar) onKlar(); }
+      else dirty = true;
+    }
   };
 
   let matt = 0, mattMs = 0;

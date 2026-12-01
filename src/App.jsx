@@ -549,8 +549,9 @@ function Stad({ tour, k, narrow, onOpen, onLive, onHold, onVisad, onUtan }) {
 }
 
 /* ---------- flygkartan: hela Helsingborg tecknad efter flygfoto, med färg där det finns ledigt ---------- */
-// riktning: åt vilket håll kameran tittar (grader från norr). intro: så länge flygbilden över centrum visas innan flygturen tar vid.
-const FLYG = { riktning: 255, intro: 6000, bas: "/flyg/" };
+// riktning: åt vilket håll kameran tittar (grader från norr). intro: så länge flygbilden över centrum minst visas innan flygturen
+// tar vid. dröj: tar kartan längre tid än så att laddas börjar flygbilden bläddra själv så länge, som den gör utan flygkartan.
+const FLYG = { riktning: 255, intro: 2200, dröj: 12000, bas: "/flyg/" };
 // Prov med en annan stads karta (sätts av bygget, se build.mjs): lägenheterna flyttas från fran till till och trycks ihop
 // med skala, så att flygturen går att visa innan Helsingborgs egna rutor finns. Provskripten kan också sätta det i webbläsaren.
 const FLYGPROV = (typeof window !== "undefined" && window.__flygprov) || __FLYGPROV__;
@@ -759,7 +760,10 @@ function Hero({ homes, filters, prof, onSearch, still, setStill, onOpen }) {
   const [utan, setUtan] = useState(false);     // den ritade staden går inte att visa här
   const onUtan = useCallback(() => setUtan(true), []);
   // Den ritade staden bläddrar först när den syns, och räknar tiden från att nålen har kommit i bild.
-  const [k, setK] = useFeed(on && seen && !hover && !hold && !busy && (!__RITAD__ || colour || utan), feed.length,
+  // Medan kartan laddas står flygbilden stilla med en lägenhet. Den bläddrar inte mellan sina få ställen: det gör flygturen sedan.
+  const [trott, setTrott] = useState(false);        // kartan dröjer
+  const stilla = __FLYG__ && fas === "intro" && !flygDod && !trott;
+  const [k, setK] = useFeed(on && seen && !hover && !hold && !busy && !stilla && (!__RITAD__ || colour || utan), feed.length,
     (__RITAD__ && !utan) || flyger ? (i) => (feed[i] || {}).pin === visad : null, flyger ? (i) => !redo.current || redo.current(i) : null);
   const onKarta = useCallback((fn) => setTacker(() => fn), []);
   const flygUtan = useCallback(() => { setFlygklar(false); setFas("intro"); setFlygPa(false); setFlygDod(true); }, []);
@@ -767,10 +771,15 @@ function Hero({ homes, filters, prof, onSearch, still, setStill, onOpen }) {
   useEffect(() => {
     if (!__FLYG__ || flygPa || flygDod || !on || !seen) return undefined;
     const c = navigator.connection;
-    if (c && (c.saveData || /2g/.test(c.effectiveType || ""))) return undefined;
-    const t = setTimeout(() => setFlygPa(true), 1400);
+    if (c && (c.saveData || /2g/.test(c.effectiveType || ""))) { setFlygDod(true); return undefined; } // datasparläge eller mycket långsamt nät: ingen karta
+    const t = setTimeout(() => setFlygPa(true), 500);
     return () => clearTimeout(t);
   }, [flygPa, flygDod, on, seen]);
+  useEffect(() => {
+    if (!__FLYG__ || fas !== "intro" || flygDod || trott || !on || !seen) return undefined;
+    const t = setTimeout(() => setTrott(true), FLYG.dröj);
+    return () => clearTimeout(t);
+  }, [fas, flygDod, trott, on, seen]);
   // När kartan är ritad och flygbilden har visats en stund tonar flygbilden bort, och flygturen börjar.
   const sedd = useRef(0);
   useEffect(() => { if (seen && !sedd.current) sedd.current = performance.now(); }, [seen]);
