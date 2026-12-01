@@ -471,6 +471,7 @@ function Om() {
 
       <h2 id="bilderna">Bilderna</h2>
       <p>Fotona kommer från värdarnas annonser och visas med deras tillstånd. Varje annons har också en tecknad bild av kvarteret, med huset utmärkt. Teckningen ritas av öppna kartdata från <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> (© OpenStreetMap-bidragsgivare, licens ODbL). Husets läge kommer från värdens annons och husens höjd är uppskattad, så se teckningen som en skiss över läget och inte som en ritning.</p>
+      {__FLYGKARTA__ ? <p>Kartan som startsidan flyger över är tecknad efter Lantmäteriets flygfoton: Ortofoto Nedladdning, ©Lantmäteriet. Fotona är bearbetade. De är omritade i tusch, och fotots egna färger visas bara där det finns en ledig lägenhet. De sprids under licensen <a href="https://creativecommons.org/licenses/by/4.0/deed.sv" rel="noopener">CC BY 4.0</a>.</p> : null}
 
       <h2 id="for-hyresvardar">För hyresvärdar</h2>
       <p>Vi visar dina lediga lägenheter med dina krav och skickar den som söker vidare till din egen annons. Det kostar ingenting, och du behåller ditt system och dina regler.</p>

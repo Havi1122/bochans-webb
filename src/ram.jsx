@@ -55,7 +55,7 @@ export function Footer({ hem = "" }) {
       </div>
       <div className="wrap foot-bottom">
         <span>© 2026 Lediq, Helsingborg</span>
-        <span>Annonserna kommer från värdarnas egna sidor, och det är värdens annons som gäller. Kartdata © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>.</span>
+        <span>Annonserna kommer från värdarnas egna sidor, och det är värdens annons som gäller. Kartdata © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>.{__FLYGKARTA__ ? <> Flygfoto © <a href="/om/#bilderna">Lantmäteriet</a>.</> : null}</span>
       </div>
     </footer>
   );

@@ -7,6 +7,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, copyFileSync, e
 import { execFileSync } from "node:child_process";
 import { kartbild } from "./scripts/karta.mjs";
 import { stadsmodell } from "./scripts/stadsmodell.mjs";
+import { flygland } from "./scripts/flygland.mjs";
 
 import { KONTAKT, NAMN, DOMAN, SAJT, ACC, ACC2 } from "./src/sajt.mjs";
 
@@ -22,11 +23,19 @@ const byggd = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Stockholm" })
 // av hela staden, där varje ledig lägenhet står på sin riktiga plats. HERO är den som ligger på startsidan,
 // den andra byggs till /prov/ så att den går att titta på innan den byts in.
 const HERO = "foto";
-// Provsidan är avstängd: den ritade staden valdes bort (1 dec 2026). Sätt PROV = "ritad" för att bygga den till /prov/ igen.
-const PROV = null;
+// Flygkartan: hela staden tecknad efter Lantmäteriets flygfoton, som rutor under public/flyg/ (görs med verktyget
+// i public/verktyg/flygkarta/). Med HERO = "flyg" börjar startsidan med flygbilden över centrum och fortsätter med en flygtur
+// över kartan. Så länge HERO är "foto" byggs flygturen till /prov/, om kartans rutor finns.
+// (Den ritade staden valdes bort 1 dec 2026. PROV = "ritad" bygger den till /prov/ igen.)
+const FLYGKARTA = existsSync("public/flyg/index.json");
+// Tills Helsingborgs rutor finns kan provsidan visa flygturen på ett stycke av Göteborg (public/flyg-prov/, av Göteborgs Stads
+// öppna flygfoto). Annonserna flyttas dit och trycks ihop, så lägena stämmer inte: det är bara till för att se hur det känns.
+const FLYGPROV = !FLYGKARTA && existsSync("public/flyg-prov/index.json")
+  ? { bas: "/flyg-prov/", riktning: 0, fran: [56.0462, 12.6945], till: [57.6957, 11.9606], skala: 0.42, kalla: "Prov: kartan visar Göteborg så länge. Flygfoto: Göteborgs Stad." } : null;
+const PROV = (FLYGKARTA || FLYGPROV) && HERO !== "flyg" ? "flyg" : null;
 const bygg = async (hero, namn) => {
   const common = { bundle: true, jsx: "automatic", minify: true, legalComments: "none", logLevel: "warning",
-    define: { "process.env.NODE_ENV": '"production"', __KOLLAD__: JSON.stringify(kollad), __BYGGD__: JSON.stringify(byggd), __RITAD__: String(hero === "ritad") } };
+    define: { "process.env.NODE_ENV": '"production"', __KOLLAD__: JSON.stringify(kollad), __BYGGD__: JSON.stringify(byggd), __RITAD__: String(hero === "ritad"), __FLYG__: String(hero === "flyg"), __FLYGKARTA__: String(FLYGKARTA), __FLYGPROV__: JSON.stringify(hero === "flyg" ? FLYGPROV : null) } };
   await build({ ...common, entryPoints: ["src/client.jsx"], format: "iife", target: "es2020", outfile: `dist/client${namn}.js` });
   await build({ ...common, entryPoints: ["src/server.jsx"], platform: "node", format: "cjs", target: "node20", outfile: `dist/server${namn}.cjs` });
   return { ut: JSON.parse(execFileSync(process.execPath, [`dist/server${namn}.cjs`], { encoding: "utf8", maxBuffer: 64e6 })), js: readFileSync(`dist/client${namn}.js`, "utf8") };
@@ -90,6 +99,13 @@ ${script.body || ""}</body>
 rmSync("site", { recursive: true, force: true });
 mkdirSync("site/fonts", { recursive: true });
 cpSync("public", "site", { recursive: true });
+// Flygkartan får veta var det är land, så att havet lämnas som rent papper.
+let flygkB = 0;
+if (FLYGKARTA) {
+  flygkB = flygland("site/flyg");
+  const ix = JSON.parse(readFileSync("site/flyg/index.json", "utf8"));
+  writeFileSync("site/flyg/index.json", JSON.stringify({ ...ix, land: "land.json" }));
+}
 // Skriptet ligger i själva sidan, sist i <body>, och inte i en egen fil.
 // GitHub Pages mellanlagrar sidan i tio minuter eller mer efter en publicering, och varje publicering ersätter alla filer.
 // När skriptet låg i en fil med innehållets kontrollsumma i namnet pekade den mellanlagrade sidan därför på en fil
@@ -140,4 +156,4 @@ const inlineFonts = FONTS.map(([fam, pkg, w]) =>
   face(fam, w, `data:font/woff2;base64,${readFileSync(fontPath(pkg, w)).toString("base64")}`)).join("\n");
 writeFileSync("dist/index.html", page({ meta: START, body: `<div id="root">${ut.start}</div>`, fonts: inlineFonts, script: { body: `<script>${safeJs}</script>\n` } }));
 
-console.log(JSON.stringify({ startsida: Math.round(siteHtml.length / 1024) + " kB", stad, js: js.length, css: css.length, start: ut.start.length, sidor: ut.sidor.length, annonser: data.hem.length, kartor: Math.round(kartor / 1024) + " kB", kollad }));
+console.log(JSON.stringify({ startsida: Math.round(siteHtml.length / 1024) + " kB", hero: HERO, prov: PROV, flygland: flygkB ? flygkB + " kB" : undefined, stad, js: js.length, css: css.length, start: ut.start.length, sidor: ut.sidor.length, annonser: data.hem.length, kartor: Math.round(kartor / 1024) + " kB", kollad }));

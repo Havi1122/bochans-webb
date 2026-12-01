@@ -38,6 +38,42 @@ function glesa(p, tol) {
 }
 const mitt = (p) => { let x = 0, y = 0; for (let i = 0; i < p.length; i += 2) { x += p[i]; y += p[i + 1]; } return [x / (p.length / 2), y / (p.length / 2)]; };
 
+// Land och kust ur kartdatan: den långa kustlinjen från norr till söder, sluten runt östsidan, och öarna. Havet är allt annat.
+// Ger { land: [ring, ...], kust: [linje, ...] } i kartans egna enheter (x österut, y söderut).
+export function landmassa(d) {
+  const bitar = d.kust.map((a) => ring(a, 0));
+  const nyckel = (x, y) => x + "," + y;
+  const andar = new Map();
+  bitar.forEach((p, i) => { for (const e of [0, 1]) { const k = e ? nyckel(p[p.length - 2], p[p.length - 1]) : nyckel(p[0], p[1]); (andar.get(k) || andar.set(k, []).get(k)).push([i, e]); } });
+  const tagen = new Set(), kedjor = [];
+  const vand = (p) => { const u = []; for (let i = p.length - 2; i >= 0; i -= 2) u.push(p[i], p[i + 1]); return u; };
+  bitar.forEach((p, i) => {
+    if (tagen.has(i)) return;
+    tagen.add(i);
+    let k = p.slice();
+    for (const fram of [true, false]) {
+      for (;;) {
+        const key = fram ? nyckel(k[k.length - 2], k[k.length - 1]) : nyckel(k[0], k[1]);
+        const nasta = (andar.get(key) || []).find(([j]) => !tagen.has(j));
+        if (!nasta) break;
+        const [j, e] = nasta; tagen.add(j);
+        const q = (e === 0) === fram ? bitar[j] : vand(bitar[j]);
+        k = fram ? k.concat(q.slice(2)) : q.slice(0, -2).concat(k);
+      }
+    }
+    kedjor.push(k);
+  });
+  kedjor.sort((a, b) => b.length - a.length);
+  const kust = glesa(kedjor[0], 2);
+  // Kusten går från nordväst till sydost. Slut ringen österut, långt utanför det som ritas.
+  const norr = kust[1] < kust[kust.length - 1] ? 0 : 1; // vilken ände som ligger i norr (minst y)
+  const k = norr === 0 ? kust : vand(kust);
+  const OST = 40000;
+  const land = k.concat([OST, k[k.length - 1], OST, k[1]]);
+  const oar = kedjor.slice(1).filter((p) => p[0] === p[p.length - 2] && p[1] === p[p.length - 1] && Math.abs(p[0]) < 6000).map((p) => glesa(p.slice(0, -2), 1.5));
+  return { land: [land, ...oar], kust: [k, ...oar.map((p) => p.concat(p.slice(0, 2)))] };
+}
+
 export function stadsmodell(ut) {
   const d = JSON.parse(readFileSync(new URL("../data/karta.json", import.meta.url), "utf8"));
   rmSync(ut, { recursive: true, force: true });
@@ -76,42 +112,12 @@ export function stadsmodell(ut) {
   ytor(d.gront, "g", 600);
   ytor(d.vatten, "s", 150);
 
-  // Land: den långa kustlinjen från norr till söder, sluten runt östsidan. Havet är allt annat.
-  const bitar = d.kust.map((a) => ring(a, 0));
-  const nyckel = (x, y) => x + "," + y;
-  const andar = new Map();
-  bitar.forEach((p, i) => { for (const e of [0, 1]) { const k = e ? nyckel(p[p.length - 2], p[p.length - 1]) : nyckel(p[0], p[1]); (andar.get(k) || andar.set(k, []).get(k)).push([i, e]); } });
-  const tagen = new Set(), kedjor = [];
-  const vand = (p) => { const u = []; for (let i = p.length - 2; i >= 0; i -= 2) u.push(p[i], p[i + 1]); return u; };
-  bitar.forEach((p, i) => {
-    if (tagen.has(i)) return;
-    tagen.add(i);
-    let k = p.slice();
-    for (const fram of [true, false]) {
-      for (;;) {
-        const key = fram ? nyckel(k[k.length - 2], k[k.length - 1]) : nyckel(k[0], k[1]);
-        const nasta = (andar.get(key) || []).find(([j]) => !tagen.has(j));
-        if (!nasta) break;
-        const [j, e] = nasta; tagen.add(j);
-        const q = (e === 0) === fram ? bitar[j] : vand(bitar[j]);
-        k = fram ? k.concat(q.slice(2)) : q.slice(0, -2).concat(k);
-      }
-    }
-    kedjor.push(k);
-  });
-  kedjor.sort((a, b) => b.length - a.length);
-  const kust = glesa(kedjor[0], 2);
-  // Kusten går från nordväst till sydost. Slut ringen österut, långt utanför det som ritas.
-  const norr = kust[1] < kust[kust.length - 1] ? 0 : 1; // vilken ände som ligger i norr (minst y)
-  const k = norr === 0 ? kust : vand(kust);
-  const OST = 40000;
-  const land = k.concat([OST, k[k.length - 1], OST, k[1]]);
-  const oar = kedjor.slice(1).filter((p) => p[0] === p[p.length - 2] && p[1] === p[p.length - 1] && Math.abs(p[0]) < 6000).map((p) => glesa(p.slice(0, -2), 1.5));
+  const { land, kust } = landmassa(d);
   const grund = {
     s: d.s, ruta: RUTA, o: d.o, kalla: d.kalla, hamtad: d.hamtad,
     rutor: [...rutor.keys()],
-    land: [{ p: land, t: trianglar(land) }, ...oar.map((p) => ({ p, t: trianglar(p) }))],
-    kust: [k, ...oar.map((p) => p.concat(p.slice(0, 2)))],
+    land: land.map((p) => ({ p, t: trianglar(p) })),
+    kust,
   };
   writeFileSync(ut + "/grund.json", JSON.stringify(grund));
   let byte = JSON.stringify(grund).length;
