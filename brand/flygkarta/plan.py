@@ -55,6 +55,10 @@ for h in hem:
     E, N = sweref(h["lat"], h["lng"]); a, b = int((E - E0) // S0), int((N0 - N) // S0)
     if 0 <= a < W and 0 <= b < H: kring[b, a] = 1
 z0 |= cv2.dilate(kring, k3) & (landandel > 0).astype(np.uint8)
+# det som redan står i planen ligger kvar, så att kartan inte krymper när en annons försvinner
+if os.path.exists(UT):
+    for x, y in json.load(open(UT))["t"]["0"]:
+        if 0 <= y // 2 < H and 0 <= x // 2 < W: z0[y // 2, x // 2] = 1
 def upp(m): return m.reshape(m.shape[0] // 2, 2, m.shape[1] // 2, 2).max((1, 3))
 l1 = upp((landandel > 0).astype(np.uint8)); l2 = upp(l1); l3 = upp(l2)
 z1 = cv2.dilate(upp(z0), k3) & l1
