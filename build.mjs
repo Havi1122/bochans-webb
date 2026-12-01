@@ -6,6 +6,7 @@ import { build } from "esbuild";
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, copyFileSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { kartbild } from "./scripts/karta.mjs";
+import { stadsmodell } from "./scripts/stadsmodell.mjs";
 
 import { KONTAKT, NAMN, DOMAN, SAJT, ACC, ACC2 } from "./src/sajt.mjs";
 
@@ -17,17 +18,24 @@ const data = JSON.parse(readFileSync("data/annonser.json", "utf8"));
 const kollad = existsSync("data/status.json") ? JSON.parse(readFileSync("data/status.json", "utf8")).kollad : data.uppdaterad;
 const byggd = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Stockholm" }).format(new Date()); // 2026-11-30
 
-const common = { bundle: true, jsx: "automatic", minify: true, legalComments: "none", logLevel: "warning",
-  define: { "process.env.NODE_ENV": '"production"', __KOLLAD__: JSON.stringify(kollad), __BYGGD__: JSON.stringify(byggd) } };
+// Sajten byggs med en av två städer i hjälten (__RITAD__ i koden): "foto" är flygbilden över centrum, "ritad" är pappersmodellen
+// av hela staden, där varje ledig lägenhet står på sin riktiga plats. HERO är den som ligger på startsidan,
+// den andra byggs till /prov/ så att den går att titta på innan den byts in.
+const HERO = "foto";
+const PROV = HERO === "foto" ? "ritad" : null;
+const bygg = async (hero, namn) => {
+  const common = { bundle: true, jsx: "automatic", minify: true, legalComments: "none", logLevel: "warning",
+    define: { "process.env.NODE_ENV": '"production"', __KOLLAD__: JSON.stringify(kollad), __BYGGD__: JSON.stringify(byggd), __RITAD__: String(hero === "ritad") } };
+  await build({ ...common, entryPoints: ["src/client.jsx"], format: "iife", target: "es2020", outfile: `dist/client${namn}.js` });
+  await build({ ...common, entryPoints: ["src/server.jsx"], platform: "node", format: "cjs", target: "node20", outfile: `dist/server${namn}.cjs` });
+  return { ut: JSON.parse(execFileSync(process.execPath, [`dist/server${namn}.cjs`], { encoding: "utf8", maxBuffer: 64e6 })), js: readFileSync(`dist/client${namn}.js`, "utf8") };
+};
 mkdirSync("dist", { recursive: true });
-await build({ ...common, entryPoints: ["src/client.jsx"], format: "iife", target: "es2020", outfile: "dist/client.js" });
-await build({ ...common, entryPoints: ["src/server.jsx"], platform: "node", format: "cjs", target: "node20", outfile: "dist/server.cjs" });
-const ut = JSON.parse(execFileSync(process.execPath, ["dist/server.cjs"], { encoding: "utf8", maxBuffer: 64e6 }));
+const { ut, js } = await bygg(HERO, "");
 
 // Accentfärgen står i src/sajt.mjs. Värdena i styles.css är bara platshållare som byts här.
 const css = readFileSync("src/styles.css", "utf8").replace(/--acc:#[0-9A-Fa-f]{6}/, "--acc:" + ACC).replace(/--acc2:#[0-9A-Fa-f]{6}/, "--acc2:" + ACC2);
 if (!css.includes("--acc:" + ACC + ";") || !css.includes("--acc2:" + ACC2 + ";")) throw new Error("Accentfärgen gick inte att sätta i styles.css");
-const js = readFileSync("dist/client.js", "utf8");
 
 // Typsnitt: [familj, paket, vikt, förladda]
 const FONTS = [
@@ -40,11 +48,11 @@ const face = (fam, w, src) =>
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 const START = { path: "", title: `${NAMN} – Lediga hyresrätter i Helsingborg`, desc: "Lediga hyresrätter i Helsingborg, direkt från värdarna, och vilka du kan få." };
-const head = ({ path, title, desc }) => `<meta charset="utf-8">
+const head = ({ path, title, desc, robots }) => `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${SITE}/${path}">
+${robots ? `<meta name="robots" content="${robots}">\n` : ""}<link rel="canonical" href="${SITE}/${path}">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -104,6 +112,15 @@ for (const s of ut.sidor) {
   writeFileSync(`site/${s.path}index.html`, page({ meta: s, body: s.html, preload, fonts: siteFonts, cls: "doc-page" }));
 }
 
+// Den ritade staden: kartan i rutor, som hjälten laddar efter hand. Och provsidan med den hjälte som inte ligger på startsidan.
+const stad = HERO === "ritad" || PROV === "ritad" ? stadsmodell("site/stad") : null;
+if (PROV) {
+  const p = await bygg(PROV, "-prov");
+  mkdirSync("site/prov", { recursive: true });
+  writeFileSync("site/prov/index.html", page({ meta: { ...START, path: "prov/", title: "Prov: " + START.title, robots: "noindex" }, body: `<div id="root">${p.ut.start}</div>`, preload, fonts: siteFonts,
+    script: { body: `<script>${p.js.replace(/<\/script/gi, "<\\/script").replace(/<!--/g, "<\\!--")}</script>\n` } }));
+}
+
 // En tecknad kvartersbild per annons.
 mkdirSync("site/karta", { recursive: true });
 let kartor = 0;
@@ -122,4 +139,4 @@ const inlineFonts = FONTS.map(([fam, pkg, w]) =>
   face(fam, w, `data:font/woff2;base64,${readFileSync(fontPath(pkg, w)).toString("base64")}`)).join("\n");
 writeFileSync("dist/index.html", page({ meta: START, body: `<div id="root">${ut.start}</div>`, fonts: inlineFonts, script: { body: `<script>${safeJs}</script>\n` } }));
 
-console.log(JSON.stringify({ startsida: Math.round(siteHtml.length / 1024) + " kB", js: js.length, css: css.length, start: ut.start.length, sidor: ut.sidor.length, annonser: data.hem.length, kartor: Math.round(kartor / 1024) + " kB", kollad }));
+console.log(JSON.stringify({ startsida: Math.round(siteHtml.length / 1024) + " kB", stad, js: js.length, css: css.length, start: ut.start.length, sidor: ut.sidor.length, annonser: data.hem.length, kartor: Math.round(kartor / 1024) + " kB", kollad }));

@@ -28,7 +28,7 @@ export const HOMES = DATA.hem.map((h) => {
   const v = VARD[h.vard];
   return {
     id: h.id, vard: h.vard, host: v.namn, url: h.url,
-    title: h.gata, area: h.omrade || h.ort, ort: h.ort,
+    title: h.gata, area: h.omrade || h.ort, ort: h.ort, lat: h.lat, lng: h.lng,
     rooms: h.rum, m2: h.m2, rent: h.hyra, van: h.van, byggar: h.byggar,
     inflytt: h.inflytt, upplagd: h.upplagd || h.sedd, sista: h.sista,
     kind: URVAL_KIND[h.urval] || "urval", student: !!h.student, senior: !!h.senior, max25: !!h.max25,
