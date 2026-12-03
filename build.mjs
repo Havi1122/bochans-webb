@@ -24,8 +24,8 @@ const byggtid = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Stockholm",
 // av hela staden, där varje ledig lägenhet står på sin riktiga plats. HERO är den som ligger på startsidan,
 // den andra byggs till /prov/ så att den går att titta på innan den byts in.
 const HERO = "foto";
-// Flygkartan: hela staden tecknad efter Lantmäteriets flygfoton, som rutor under public/flyg/ (görs med verktyget
-// i public/verktyg/flygkarta/). Med HERO = "flyg" börjar startsidan med flygbilden över centrum och fortsätter med en flygtur
+// Flygkartan: staden kring annonserna tecknad efter Helsingborgs stads öppna flygfoto från 2020 (CC BY 4.0), som rutor under
+// public/flyg/. (Verktyget i public/verktyg/flygkarta/ gör samma rutor av Lantmäteriets nyare foton, om de ska bytas.) Med HERO = "flyg" börjar startsidan med flygbilden över centrum och fortsätter med en flygtur
 // över kartan. Så länge HERO är "foto" byggs flygturen till /prov/, om kartans rutor finns.
 // (Den ritade staden valdes bort 1 dec 2026. PROV = "ritad" bygger den till /prov/ igen.)
 const FLYGKARTA = existsSync("public/flyg/index.json");

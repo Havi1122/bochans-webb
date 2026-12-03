@@ -866,7 +866,7 @@ function Hero({ homes, filters, prof, onSearch, still, setStill, onOpen }) {
             <span className="sr">{still ? "Starta rörelserna" : "Pausa rörelserna"}</span>
           </button>
           <p className={"hero-note" + (feed.length ? " acc-dot" : "")}>{colour && feed.length ? (__RITAD__ ? "Gröna hus har en ledig lägenhet. " : "Färgen visar var det finns ledigt. ") : ""}{homes.length} lediga i dag.</p>
-          {flyger && (FLYGPROV ? <span className="hero-kalla">{FLYGPROV.kalla}</span> : <a className="hero-kalla" href="/om/#bilderna">Flygfoto ©Lantmäteriet</a>)}
+          {flyger && (FLYGPROV ? <span className="hero-kalla">{FLYGPROV.kalla}</span> : <a className="hero-kalla" href="/om/#bilderna">Flygfoto: Helsingborgs stad</a>)}
         </div>
       </div>
       {__FLYG__ && diag && <Diag lage={lage} hero={diagrad} />}
