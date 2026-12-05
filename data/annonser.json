@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-04T05:40:34.279Z",
+ "uppdaterad": "2026-12-05T05:30:31.710Z",
  "hem": [
   {
    "id": "hbg-2251-01-0011",
@@ -1127,70 +1127,6 @@
    "sedd": "2026-12-02",
    "foto": {
     "g": "e93b8402-4f25-4de0-b881-cd759f203f72"
-   }
-  },
-  {
-   "id": "hbg-1151-01-0178",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1151-01-0178",
-   "gata": "Brunnbäcksgatan 2A",
-   "postnr": "252 31",
-   "ort": "Helsingborg",
-   "omrade": "Lussebäcken",
-   "rum": 1,
-   "m2": 42,
-   "hyra": 6597,
-   "van": null,
-   "byggar": 1951,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-12-01",
-   "sista": "2026-12-04",
-   "lat": 56.020206,
-   "lng": 12.725081,
-   "urval": "ko",
-   "finns": [
-    "Balkong",
-    "Inglasad balkong",
-    "Säkerhetsdörr",
-    "Uteplats",
-    "Vatten ingår",
-    "Värme ingår"
-   ],
-   "sedd": "2026-12-01",
-   "foto": {
-    "g": "a24844bb-da5f-4388-8fdb-8ceb1ee556d9"
-   }
-  },
-  {
-   "id": "hbg-2131-01-0060",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/2131-01-0060",
-   "gata": "Ringstorpsvägen 28",
-   "postnr": "254 45",
-   "ort": "Helsingborg",
-   "omrade": "Ringstorp",
-   "rum": 2,
-   "m2": 65,
-   "hyra": 12139,
-   "van": null,
-   "byggar": 2015,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-12-01",
-   "sista": "2026-12-04",
-   "lat": 56.062237,
-   "lng": 12.701607,
-   "urval": "ko",
-   "finns": [
-    "Diskmaskin",
-    "Hiss",
-    "Säkerhetsdörr",
-    "Torktumlare",
-    "Tvättmaskin",
-    "Uteplats"
-   ],
-   "sedd": "2026-12-01",
-   "foto": {
-    "g": "942f6878-f615-4346-a2c6-b8167d97ad47"
    }
   },
   {
