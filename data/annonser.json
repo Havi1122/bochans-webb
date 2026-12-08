@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-08T05:33:24.088Z",
+ "uppdaterad": "2026-12-08T12:41:32.332Z",
  "hem": [
   {
    "id": "hbg-1051-01-1230",
@@ -29,6 +29,68 @@
    "sedd": "2026-12-08",
    "foto": {
     "g": "4925f035-c355-479e-a62d-0041d9065de1"
+   }
+  },
+  {
+   "id": "hbg-1171-01-0187",
+   "vard": "helsingborgshem",
+   "url": "https://helsingborgshem.se/ledigt/detalj/id/1171-01-0187",
+   "gata": "Jönköpingsgatan 52D",
+   "postnr": "252 50",
+   "ort": "Helsingborg",
+   "omrade": "Wilson Park",
+   "rum": 3,
+   "m2": 64,
+   "hyra": 7880,
+   "van": 2,
+   "byggar": 1952,
+   "inflytt": "2027-03-01",
+   "upplagd": "2026-12-08",
+   "sista": "2026-12-11",
+   "lat": 56.04303,
+   "lng": 12.721943,
+   "urval": "ko",
+   "finns": [
+    "Balkong",
+    "Säkerhetsdörr",
+    "Vatten ingår",
+    "Värme ingår"
+   ],
+   "sedd": "2026-12-08",
+   "foto": {
+    "g": "dc11a8e5-c279-4c70-aeea-66097ca371b7"
+   }
+  },
+  {
+   "id": "hbg-2211-01-0004",
+   "vard": "helsingborgshem",
+   "url": "https://helsingborgshem.se/ledigt/detalj/id/2211-01-0004",
+   "gata": "Diakongatan 2",
+   "postnr": "254 51",
+   "ort": "Helsingborg",
+   "omrade": "Pålsjö",
+   "rum": 1,
+   "m2": 41,
+   "hyra": 8953,
+   "van": null,
+   "byggar": 2022,
+   "inflytt": "2027-03-01",
+   "upplagd": "2026-12-08",
+   "sista": "2026-12-13",
+   "lat": 56.075363,
+   "lng": 12.692913,
+   "urval": "ko",
+   "finns": [
+    "Diskmaskin",
+    "Hiss",
+    "Säkerhetsdörr",
+    "Torktumlare",
+    "Tvättmaskin",
+    "Uteplats"
+   ],
+   "sedd": "2026-12-08",
+   "foto": {
+    "g": "d75419b1-cf8e-4daf-96b5-4aecb64ccc7e"
    }
   },
   {
@@ -86,6 +148,65 @@
    "sedd": "2026-12-08",
    "foto": {
     "g": "95c90ed1-6a14-4ac7-a204-9b9cd2deba7c"
+   }
+  },
+  {
+   "id": "bri-21720045",
+   "vard": "brinova",
+   "url": "https://marknad.brinova.se/ledigt/detalj/id/21720045",
+   "gata": "Gulsångaregatan 11 A",
+   "postnr": "254 50",
+   "ort": "Helsingborg",
+   "omrade": "Maria Park",
+   "rum": 2,
+   "m2": 60,
+   "hyra": 10215,
+   "van": null,
+   "byggar": 2016,
+   "inflytt": "2027-04-01",
+   "upplagd": "2026-12-08",
+   "sista": "2026-12-21",
+   "lat": 56.081577,
+   "lng": 12.697853,
+   "urval": "urval",
+   "finns": [
+    "Uteplats"
+   ],
+   "sedd": "2026-12-08",
+   "foto": {
+    "g": "c4ea2a98-9be6-41c7-ac7d-b54b8c49a748"
+   }
+  },
+  {
+   "id": "hbg-1171-01-0072",
+   "vard": "helsingborgshem",
+   "url": "https://helsingborgshem.se/ledigt/detalj/id/1171-01-0072",
+   "gata": "Edwin Berlings gata 2A",
+   "postnr": "252 50",
+   "ort": "Helsingborg",
+   "omrade": "Wilson Park",
+   "rum": 3,
+   "m2": 82,
+   "hyra": 10556,
+   "van": 2,
+   "byggar": 1952,
+   "inflytt": "2027-03-01",
+   "upplagd": "2026-12-08",
+   "sista": "2026-12-11",
+   "lat": 56.043648,
+   "lng": 12.724175,
+   "urval": "ko",
+   "finns": [
+    "Balkong",
+    "Diskmaskin",
+    "Hiss",
+    "Inglasad balkong",
+    "Säkerhetsdörr",
+    "Torktumlare"
+   ],
+   "sedd": "2026-12-08",
+   "foto": {
+    "g": "89c5aabb-7823-40f3-903c-1807cf7f7b26"
    }
   },
   {
@@ -338,38 +459,6 @@
    }
   },
   {
-   "id": "hbg-2061-01-0081",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/2061-01-0081",
-   "gata": "Håkan Lundbergs gata 17",
-   "postnr": "252 33",
-   "ort": "Helsingborg",
-   "omrade": "Söder",
-   "rum": 2,
-   "m2": 65,
-   "hyra": 9935,
-   "van": 6,
-   "byggar": 2008,
-   "inflytt": "2027-02-01",
-   "upplagd": "2026-12-03",
-   "sista": null,
-   "lat": 56.03644,
-   "lng": 12.707358,
-   "urval": "snabb",
-   "finns": [
-    "Balkong",
-    "Hiss",
-    "Inglasad balkong",
-    "Torktumlare",
-    "Tvättmaskin",
-    "Vatten ingår"
-   ],
-   "sedd": "2026-12-03",
-   "foto": {
-    "g": "b3c41c95-3ad4-4a67-a3e5-e43a2b3aa9f5"
-   }
-  },
-  {
    "id": "hbg-1351-01-0174",
    "vard": "helsingborgshem",
    "url": "https://helsingborgshem.se/ledigt/detalj/id/1351-01-0174",
@@ -397,38 +486,6 @@
    "sedd": "2026-12-03",
    "foto": {
     "g": "32fd2961-fffb-40f6-894a-d155a3863306"
-   }
-  },
-  {
-   "id": "hbg-1221-01-0095",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1221-01-0095",
-   "gata": "Mellersta Stenbocksgatan 19D",
-   "postnr": "254 37",
-   "ort": "Helsingborg",
-   "omrade": "Olympia",
-   "rum": 2,
-   "m2": 54,
-   "hyra": 10495,
-   "van": 1,
-   "byggar": 1957,
-   "inflytt": "2027-04-01",
-   "upplagd": "2026-12-03",
-   "sista": null,
-   "lat": 56.05115,
-   "lng": 12.703454,
-   "urval": "snabb",
-   "finns": [
-    "Balkong",
-    "Diskmaskin",
-    "Hiss",
-    "Säkerhetsdörr",
-    "Vatten ingår",
-    "Värme ingår"
-   ],
-   "sedd": "2026-12-03",
-   "foto": {
-    "g": "56cbdffc-ce8c-49c1-bf45-9561c909af0e"
    }
   },
   {
