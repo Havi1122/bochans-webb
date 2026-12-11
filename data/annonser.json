@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-11T06:13:31.171Z",
+ "uppdaterad": "2026-12-11T12:59:23.771Z",
  "hem": [
   {
    "id": "hbg-1191-01-0030",
@@ -155,6 +155,38 @@
    }
   },
   {
+   "id": "hbg-1191-01-0473",
+   "vard": "helsingborgshem",
+   "url": "https://helsingborgshem.se/ledigt/detalj/id/1191-01-0473",
+   "gata": "Harlyckegatan 1",
+   "postnr": "256 58",
+   "ort": "Helsingborg",
+   "omrade": "Elineberg",
+   "rum": 2,
+   "m2": 55,
+   "hyra": 10769,
+   "van": 4,
+   "byggar": 2016,
+   "inflytt": "2027-03-01",
+   "upplagd": "2026-12-11",
+   "sista": "2026-12-15",
+   "lat": 56.031006,
+   "lng": 12.724152,
+   "urval": "ko",
+   "finns": [
+    "Balkong",
+    "Diskmaskin",
+    "Hiss",
+    "Säkerhetsdörr",
+    "Torktumlare",
+    "Tvättmaskin"
+   ],
+   "sedd": "2026-12-11",
+   "foto": {
+    "g": "1c2329ab-b27c-4eda-99df-095e2ccd2cbe"
+   }
+  },
+  {
    "id": "hbg-1781-01-0013",
    "vard": "helsingborgshem",
    "url": "https://helsingborgshem.se/ledigt/detalj/id/1781-01-0013",
@@ -183,6 +215,38 @@
    "sedd": "2026-12-11",
    "foto": {
     "g": "c8e178b8-e61d-4cca-9af5-872110d31c19"
+   }
+  },
+  {
+   "id": "hbg-2211-01-0048",
+   "vard": "helsingborgshem",
+   "url": "https://helsingborgshem.se/ledigt/detalj/id/2211-01-0048",
+   "gata": "Kantorsgatan 26",
+   "postnr": "254 51",
+   "ort": "Helsingborg",
+   "omrade": "Pålsjö",
+   "rum": 2,
+   "m2": 71,
+   "hyra": 11991,
+   "van": null,
+   "byggar": 2022,
+   "inflytt": "2027-02-01",
+   "upplagd": "2026-12-11",
+   "sista": null,
+   "lat": 56.07453,
+   "lng": 12.693203,
+   "urval": "snabb",
+   "finns": [
+    "Diskmaskin",
+    "Hiss",
+    "Säkerhetsdörr",
+    "Torktumlare",
+    "Tvättmaskin",
+    "Uteplats"
+   ],
+   "sedd": "2026-12-11",
+   "foto": {
+    "g": "bfb2f91b-9592-408c-8028-3fe5628e28e3"
    }
   },
   {
@@ -1359,37 +1423,6 @@
    "sedd": "2026-11-30",
    "foto": {
     "g": "1f8a231c-4ae3-4fab-a7f3-032e82270b4d"
-   }
-  },
-  {
-   "id": "hbg-1351-01-0371",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1351-01-0371",
-   "gata": "Grubbagatan 12A",
-   "postnr": "254 44",
-   "ort": "Helsingborg",
-   "omrade": "Stattena",
-   "rum": 2,
-   "m2": 54,
-   "hyra": 8237,
-   "van": null,
-   "byggar": 1976,
-   "inflytt": "2027-02-01",
-   "upplagd": "2026-12-04",
-   "sista": null,
-   "lat": 56.058163,
-   "lng": 12.700665,
-   "urval": "snabb",
-   "finns": [
-    "Balkong",
-    "Hiss",
-    "Säkerhetsdörr",
-    "Vatten ingår",
-    "Värme ingår"
-   ],
-   "sedd": "2026-12-07",
-   "foto": {
-    "g": "32fd2961-fffb-40f6-894a-d155a3863306"
    }
   },
   {
