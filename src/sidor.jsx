@@ -3,9 +3,9 @@
 import React from "react";
 import { Header, Footer } from "./ram.jsx";
 import { VARDAR, VARD } from "./vardar.mjs";
-import { aktuella, BYGGD, KOLLAD, tid, kr, datum } from "./hem.js";
+import { aktuella, BYGGD, KOLLAD, tid, kr, datum, rank, judge, canGet, fotoUrl, avst, median, medianer, jamfor, liknande, slug, norm, OMRADEN_KANDA, RUMNAMN, rumKlass } from "./hem.js";
 import { netto } from "./skatt.mjs";
-import { KONTAKT, ROBOT, ROBOT_TIDIGARE } from "./sajt.mjs";
+import { KONTAKT, BOLAG, ROBOT, ROBOT_TIDIGARE, SAJT, NAMN } from "./sajt.mjs";
 
 const NU = aktuella(BYGGD);
 const hos = (id) => NU.filter((h) => h.vard === id);
@@ -48,7 +48,7 @@ function Lediga({ list, visaVard = false }) {
       <ul className="lediga">
         {list.map((h) => (
           <li key={h.id}>
-            <a className="led-t" href={"/#annons-" + h.id}>{h.title}</a>
+            <a className="led-t" href={`/lagenhet/${h.id}/`}>{h.title}</a>
             <span className="led-m">{h.area} · {h.rooms} rum · {h.m2} m²{visaVard ? " · " + h.host : ""}</span>
             <span className="led-p"><b>{kr(h.rent)}</b> · Inflytt {h.move}{h.sista ? " · Sista dag " + datum(h.sista) : ""}</span>
             {h.kind === "snabb" && <span className="tagg">Snabbspår</span>}
@@ -56,7 +56,7 @@ function Lediga({ list, visaVard = false }) {
           </li>
         ))}
       </ul>
-      <p className="kalla">Lästes från värdens sida {LAST}. Klicka på en adress för att se din chans och komma vidare till värdens annons.</p>
+      <p className="kalla">Lästes från värdens sida {LAST}. Klicka på en adress för att se vad som krävs och komma vidare till värdens annons.</p>
     </>
   );
 }
@@ -491,6 +491,288 @@ function Om() {
   );
 }
 
+/* ---------- en sida per lägenhet ---------- */
+// Varje ledig lägenhet får en egen sida med värdens bild som delningsbild, så att en länk i Messenger eller på Facebook
+// visar lägenheten. Sidan finns så länge annonsen finns. Därefter svarar 404-sidan att lägenheten inte är ledig längre.
+const RANKAD = rank(NU, 24000, 0);
+const MED = medianer(NU);
+const fotoSet = (h, w, hgt) => `${fotoUrl(h, w, hgt)} ${w}w, ${fotoUrl(h, Math.round(w * 1.75), Math.round(hgt * 1.75))} ${Math.round(w * 1.75)}w`;
+const urval = (h) => (h.kind === "snabb" ? "Snabbspår: hyrs ut utan köpoäng, till den som anmäler intresse och klarar kraven" : VARD[h.vard].urvalText);
+
+function LagenhetSida({ h }) {
+  const v = VARD[h.vard];
+  const need = Math.round(v.krav(h.rent));
+  const j = jamfor(h, MED);
+  const lik = liknande(h, RANKAD).map((a) => NU.find((x) => x.id === a.id)).filter(Boolean);
+  const l = h.lage;
+  return (
+    <Sida stig={[["Lediga lägenheter", "/#lediga"], [h.area, `/omraden/${slug(h.area)}/`], [h.title]]} h1={h.title}
+      ingress={`${h.rooms} rum och ${h.m2} m² i ${h.area}, Helsingborg. Hyresvärd är ${h.host}.`}>
+      <figure className="lgh-bild">
+        {h.foto
+          ? <img src={fotoUrl(h, 960, 640)} srcSet={fotoSet(h, 960, 640)} sizes="(max-width: 800px) 100vw, 760px" width="960" height="640" alt={`Bild från ${h.host}s annons för ${h.title}`} />
+          : <img src={`/karta/${h.id}.svg`} width="640" height="427" alt={h.alt} />}
+        <figcaption>{h.foto ? `Bild från ${h.host}. Fler bilder och planlösning finns i värdens annons.` : "Teckningen visar kvarteret, med huset i grönt."}</figcaption>
+      </figure>
+      <dl className="fakta">
+        <div><dt>Hyra</dt><dd>{kr(h.rent)} i månaden</dd></div>
+        <div><dt>Inflytt</dt><dd>{h.move === "omgående" ? "Omgående" : h.move}</dd></div>
+        <div><dt>Sista dag att söka</dt><dd className={h.kvar !== null && h.kvar <= 2 ? "acc-dot" : undefined}>{h.sista ? `${datum(h.sista)}${h.kvar !== null && h.kvar <= 6 ? ` (${h.kvar === 0 ? "i dag" : h.kvar === 1 ? "i morgon" : "om " + h.kvar + " dagar"})` : ""}` : "Anges inte"}</dd></div>
+      </dl>
+      <p className="knappar">
+        <a className="btn btn-ink" href={"/#annons-" + h.id}>Se om du kvalar in</a>
+        <a className="btn btn-line" href={h.url} rel="noopener">Sök hos {h.host}</a>
+      </p>
+
+      <h2 id="krav">Vad krävs?</h2>
+      <ul>
+        <li><b>Inkomst:</b> {v.bas === "netto" ? `minst ${kr(need)} i månaden efter skatt. Bidrag räknas med.` : `${v.cirka ? "ungefär " : "minst "}${kr(need)} i månaden före skatt.`}{v.forbehall ? ` ${v.forbehall}.` : ""}</li>
+        <li><b>Urval:</b> {urval(h)}.</li>
+        <li><b>Övrigt:</b> {v.ovrigt}.</li>
+      </ul>
+      <p>Fyll i din inkomst och kötid på startsidan, så ser du direkt om du kvalar in på den här och på alla andra lediga. <a href={"/#annons-" + h.id}>Räkna på din chans</a></p>
+
+      {h.feat.length > 0 && <><h2 id="finns">Det här finns</h2><ul>{h.feat.map((f) => <li key={f}>{f}</li>)}</ul></>}
+
+      <h2 id="fakta">Fakta</h2>
+      <div className="tabell">
+        <table>
+          <tbody>
+            <tr><th scope="row">Adress</th><td>{h.title}{h.postnr ? `, ${h.postnr}` : ""} {h.ort}</td></tr>
+            <tr><th scope="row">Storlek</th><td>{h.rooms} rum, {h.m2} m²</td></tr>
+            <tr><th scope="row">Hyra</th><td>{kr(h.rent)} i månaden{h.m2pris ? `, ${kr(h.m2pris)} per m²` : ""}</td></tr>
+            {h.van ? <tr><th scope="row">Våning</th><td>{h.van}</td></tr> : null}
+            {h.byggar ? <tr><th scope="row">Byggår</th><td>{h.byggar}</td></tr> : null}
+            <tr><th scope="row">Hyresvärd</th><td><a href={`/hyresvardar/${v.id}/`}>{v.namn}</a></td></tr>
+            <tr><th scope="row">Upplagd</th><td>{datum(h.upplagd)}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      {j && <p>Hyran per kvadratmeter är {Math.abs(j.pct) < 3 ? "i nivå med" : `${Math.abs(j.pct)} procent ${j.pct < 0 ? "lägre än" : "högre än"}`} medianen för {j.grupp} som är lediga i Helsingborg just nu ({kr(j.m)} per m²). <a href="/hyresmarknaden/">Hyresmarknaden i siffror</a></p>}
+
+      {l && (
+        <>
+          <h2 id="laget">Läget</h2>
+          <ul>
+            <li>{avst(l.knut)} till Knutpunkten</li>
+            {l.station[0] !== "Knutpunkten" && <li>{avst(l.station[1])} till {l.station[0]} station</li>}
+            {l.hav !== null && <li>{avst(l.hav)} till havet</li>}
+            {l.park !== null && <li>{l.park <= 60 ? "Grönområde runt hörnet" : `${avst(l.park)} till närmaste grönområde`}</li>}
+          </ul>
+          <p className="kalla">Fågelvägen från husets läge i värdens annons. Kartdata © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>-bidragsgivare.</p>
+          {h.foto && <figure className="lgh-bild lgh-karta"><img src={`/karta/${h.id}.svg`} width="640" height="427" alt={h.alt} loading="lazy" /></figure>}
+          <p><a href={`/omraden/${slug(h.area)}/`}>Fler lediga i {h.area}</a></p>
+        </>
+      )}
+
+      {lik.length > 0 && <><h2 id="liknande">Liknande lediga</h2><Lediga list={lik} visaVard /></>}
+
+      <p className="kalla">Fakta{h.foto ? " och bild" : ""} från {h.host}s annons, läst {LAST}. Hela beskrivningen finns hos värden, och det är värdens annons som gäller.</p>
+    </Sida>
+  );
+}
+const ldLagenhet = (h) => JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Apartment", "@id": `${SAJT}/lagenhet/${h.id}/#bostad`, name: `${h.title}, ${h.area}`, numberOfRooms: h.rooms,
+      floorSize: h.m2 ? { "@type": "QuantitativeValue", value: h.m2, unitCode: "MTK" } : undefined,
+      address: { "@type": "PostalAddress", streetAddress: h.title, postalCode: h.postnr || undefined, addressLocality: h.ort, addressCountry: "SE" },
+      geo: h.lat ? { "@type": "GeoCoordinates", latitude: h.lat, longitude: h.lng } : undefined,
+      image: h.foto ? fotoUrl(h, 1200, 800) : undefined, url: `${SAJT}/lagenhet/${h.id}/` },
+    { "@type": "Offer", itemOffered: { "@id": `${SAJT}/lagenhet/${h.id}/#bostad` }, url: h.url, businessFunction: "http://purl.org/goodrelations/v1#LeaseOut",
+      priceSpecification: { "@type": "UnitPriceSpecification", price: h.rent, priceCurrency: "SEK", unitText: "månad" },
+      availabilityStarts: h.inflytt || undefined, validThrough: h.sista || undefined, seller: { "@type": "Organization", name: h.host } },
+  ],
+});
+
+/* ---------- områdena ---------- */
+const OMR = (() => {
+  const namn = new Set([...NU.map((h) => h.area), ...Object.keys(OMRADEN_KANDA)]);
+  return [...namn].filter((n) => n && norm(n) !== "helsingborg").map((n) => ({ namn: n, slug: slug(n), led: NU.filter((h) => h.area === n), lage: OMRADEN_KANDA[n] || null }))
+    .sort((a, b) => b.led.length - a.led.length || a.namn.localeCompare(b.namn, "sv"));
+})();
+const knutAvst = (o) => {
+  const l = o.led.filter((h) => h.lage).map((h) => h.lage.knut);
+  if (l.length) return median(l);
+  if (!o.lage) return null;
+  const m = Math.hypot((o.lage[1] - 12.69468) * 62250, (o.lage[0] - 56.04385) * 110574);
+  return m < 1000 ? Math.round(m / 10) * 10 : Math.round(m / 100) * 100;
+};
+
+function OmradenIndex() {
+  const med = OMR.filter((o) => o.led.length);
+  return (
+    <Sida stig={[["Områden"]]} h1="Lediga hyresrätter i Helsingborg, område för område"
+      ingress={`Just nu finns lediga lägenheter i ${antal(med.length, "område", "områden")}. Här ser du hur många, vad de kostar och hur långt det är till centrum.`}>
+      <div className="tabell">
+        <table>
+          <thead><tr><th scope="col">Område</th><th scope="col">Lediga</th><th scope="col">Från</th><th scope="col">Medianhyra</th><th scope="col">Till Knutpunkten</th></tr></thead>
+          <tbody>
+            {OMR.map((o) => {
+              const k = knutAvst(o);
+              return (
+                <tr key={o.slug}>
+                  <th scope="row"><a href={`/omraden/${o.slug}/`}>{o.namn}</a></th>
+                  <td className={o.led.length ? "acc-dot" : undefined}>{o.led.length}</td>
+                  <td>{o.led.length ? kr(Math.min(...o.led.map((h) => h.rent))) : "–"}</td>
+                  <td>{o.led.length ? kr(Math.round(median(o.led.map((h) => h.rent)))) : "–"}</td>
+                  <td>{k ? avst(k) : "–"}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p className="kalla">Lästes från värdarnas sidor {LAST}. Avståndet är fågelvägen från husen med lediga lägenheter, eller från områdets mitt när inget är ledigt.</p>
+      <p className="mer">Vill du se dem med din chans? <a href="/#lediga">Till listan</a> · <a href="/hyresmarknaden/">Hyresmarknaden i siffror</a></p>
+    </Sida>
+  );
+}
+
+function OmradeSida({ o }) {
+  const led = o.led, n = led.length;
+  const vardar = VARDAR.map((v) => [v, led.filter((h) => h.vard === v.id).length]).filter(([, c]) => c);
+  const k = knutAvst(o);
+  const hav = led.filter((h) => h.lage && h.lage.hav !== null).map((h) => h.lage.hav);
+  const nara = OMR.filter((x) => x !== o && x.lage && o.lage).map((x) => [x, Math.hypot((x.lage[1] - o.lage[1]) * 62250, (x.lage[0] - o.lage[0]) * 110574)])
+    .sort((a, b) => a[1] - b[1]).slice(0, 4).map(([x]) => x);
+  const ingress = n
+    ? `${antal(n, "ledig lägenhet", "lediga lägenheter")} i ${o.namn} just nu, från ${kr(Math.min(...led.map((h) => h.rent)))} i månaden.${k ? ` Det är ungefär ${avst(k)} fågelvägen till Knutpunkten` : ""}${hav.length ? ` och ${avst(median(hav))} till havet.` : k ? "." : ""}`
+    : `Inget är ledigt i ${o.namn} just nu. Vi läser värdarnas sidor två gånger om dagen, så kom gärna tillbaka.`;
+  return (
+    <Sida stig={[["Områden", "/omraden/"], [o.namn]]} h1={`Lediga hyresrätter i ${o.namn}`} ingress={ingress}>
+      {n > 0 && (
+        <dl className="fakta">
+          <div><dt>Lediga just nu</dt><dd className="acc-dot">{n}</dd></div>
+          <div><dt>Medianhyra</dt><dd>{kr(Math.round(median(led.map((h) => h.rent))))}</dd></div>
+          <div><dt>Hyresvärdar</dt><dd>{vardar.map(([v, c]) => `${v.namn} (${c})`).join(", ")}</dd></div>
+        </dl>
+      )}
+      <p className="knappar">
+        <a className="btn btn-ink" href={`/?omrade=${encodeURIComponent(o.namn)}#lediga`}>Se din chans i {o.namn}</a>
+        <a className="btn btn-line" href={`/?omrade=${encodeURIComponent(o.namn)}&vy=karta#lediga`}>Visa på kartan</a>
+      </p>
+      <h2 id="lediga">Lediga lägenheter i {o.namn}</h2>
+      <Lediga list={led} visaVard />
+      {nara.length > 0 && <p className="mer">Områden i närheten: {nara.map((x, i) => <React.Fragment key={x.slug}>{i ? " · " : ""}<a href={`/omraden/${x.slug}/`}>{x.namn}</a></React.Fragment>)}</p>}
+    </Sida>
+  );
+}
+
+/* ---------- hyresmarknaden i siffror ---------- */
+const LONER = [20000, 25000, 30000, 35000, 40000, 50000];
+function Hyresmarknaden() {
+  const n = NU.length;
+  const per = [1, 2, 3, 4].map((r) => [r, NU.filter((h) => rumKlass(h.rooms) === r)]).filter(([, l]) => l.length);
+  const omr = OMR.filter((o) => o.led.length >= 3);
+  const snabb = NU.filter((h) => h.kind === "snabb").length;
+  const kan = (inc, q) => rank(NU, inc, q).filter((h) => canGet(h.s)).length;
+  const inkomst = (inc) => rank(NU, inc, 5).filter((h) => h.s !== "nej").length;
+  return (
+    <Sida stig={[["Hyresmarknaden"]]} h1="Hyresmarknaden i Helsingborg just nu"
+      ingress={`${n} lediga hyresrätter hos ${lista(VARDAR.map((v) => v.namn))}. Medianhyran är ${kr(Math.round(median(NU.map((h) => h.rent))))} i månaden, och ${snabb} av lägenheterna går att få utan kötid. Siffrorna räknas om varje gång vi läser värdarnas sidor.`}>
+      <h2 id="storlek">Efter storlek</h2>
+      <div className="tabell">
+        <table>
+          <thead><tr><th scope="col">Storlek</th><th scope="col">Lediga</th><th scope="col">Medianhyra</th><th scope="col">Median­yta</th><th scope="col">Per m²</th><th scope="col">Lägst</th></tr></thead>
+          <tbody>
+            {per.map(([r, l]) => (
+              <tr key={r}><th scope="row">{r === 4 ? "4 rum eller fler" : r + " rum"}</th><td>{l.length}</td><td>{kr(Math.round(median(l.map((h) => h.rent))))}</td>
+                <td>{Math.round(median(l.filter((h) => h.m2).map((h) => h.m2)))} m²</td><td>{kr(Math.round(median(l.filter((h) => h.m2pris).map((h) => h.m2pris))))}</td><td>{kr(Math.min(...l.map((h) => h.rent)))}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="lonen">Vad räcker lönen till?</h2>
+      <p>Det här är frågan Lediq är byggd för. Tabellen visar hur många av de {n} lediga du klarar inkomstkravet på, och hur många av dem du kan få utan att ha stått i kö. Lön betyder här månadslön före skatt, för en person som söker själv.</p>
+      <div className="tabell">
+        <table>
+          <thead><tr><th scope="col">Lön före skatt</th><th scope="col">Klarar inkomstkravet</th><th scope="col">Varav utan kötid</th></tr></thead>
+          <tbody>
+            {LONER.map((inc) => <tr key={inc}><th scope="row">{kr(inc)}</th><td>{inkomst(inc)}</td><td>{kan(inc, 0)}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p className="kalla">Utan kötid räknar vi Snabbspåret och de privata värdarna, där du kan registrera dig och söka direkt. Helsingborgshems övriga lägenheter går till den som har flest köpoäng. Bedömningen bygger på värdarnas publicerade krav och är en vägledning. <a href="/guider/inkomstkrav/">Så räknar värdarna inkomst</a></p>
+
+      <h2 id="omraden">Efter område</h2>
+      <div className="tabell">
+        <table>
+          <thead><tr><th scope="col">Område</th><th scope="col">Lediga</th><th scope="col">Medianhyra</th><th scope="col">Per m²</th></tr></thead>
+          <tbody>
+            {omr.map((o) => <tr key={o.slug}><th scope="row"><a href={`/omraden/${o.slug}/`}>{o.namn}</a></th><td>{o.led.length}</td><td>{kr(Math.round(median(o.led.map((h) => h.rent))))}</td><td>{kr(Math.round(median(o.led.filter((h) => h.m2pris).map((h) => h.m2pris))))}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p className="kalla">Områden med minst tre lediga. <a href="/omraden/">Alla områden</a></p>
+
+      <h2 id="vardar">Efter hyresvärd</h2>
+      <div className="tabell">
+        <table>
+          <thead><tr><th scope="col">Hyresvärd</th><th scope="col">Lediga</th><th scope="col">Utan kötid</th><th scope="col">Medianhyra</th></tr></thead>
+          <tbody>
+            {VARDAR.map((v) => { const l = hos(v.id); return <tr key={v.id}><th scope="row"><a href={`/hyresvardar/${v.id}/`}>{v.namn}</a></th><td>{l.length}</td><td>{l.filter((h) => h.kind === "snabb").length}</td><td>{l.length ? kr(Math.round(median(l.map((h) => h.rent)))) : "–"}</td></tr>; })}
+          </tbody>
+        </table>
+      </div>
+      <p className="kalla">Lästes från värdarnas egna sidor {LAST}. Siffrorna gäller lägenheterna som är lediga just då, inte hela beståndet.</p>
+    </Sida>
+  );
+}
+
+/* ---------- integritet ---------- */
+function Integritet() {
+  return (
+    <Sida stig={[["Integritet"]]} h1="Så hanterar vi dina uppgifter"
+      ingress="Kort version: det du fyller i när du letar stannar i din egen webbläsare. Startar du en bevakning sparar vi din mejladress och vad du söker, bara för att kunna mejla dig, och raderar det när du avslutar.">
+      <h2 id="ansvarig">Vem som ansvarar</h2>
+      <p>{BOLAG ? <>Personuppgiftsansvarig är {BOLAG}.</> : "Uppgifter om företaget som driver Lediq läggs upp här inom kort."} {KONTAKT ? <>Frågor om dina uppgifter skickar du till <a href={"mailto:" + KONTAKT}>{KONTAKT}</a>.</> : null}</p>
+
+      <h2 id="webblasaren">Det som stannar i din webbläsare</h2>
+      <ul>
+        <li><b>Inkomst och kötid</b> som du fyller i för att se din chans.</li>
+        <li><b>Sparade lägenheter</b>, alltså de du har tryckt på hjärtat för.</li>
+        <li><b>Vilka annonser som fanns vid ditt förra besök</b>, så att vi kan märka de nya.</li>
+      </ul>
+      <p>Uppgifterna sparas i webbläsarens lokala lagring på din enhet och skickas aldrig till oss. Du tar bort dem genom att rensa webbplatsdata för lediq.se i webbläsaren. Vi använder inga kakor och ingen besöksstatistik som följer dig.</p>
+
+      <h2 id="bevakning">Bevakningen</h2>
+      <p>Startar du en bevakning sparar vi din mejladress och det du söker: område, storlek, hyra, de filter du har valt och, om du vill se bara det du kvalar in på, den inkomst och kötid du har angett.</p>
+      <ul>
+        <li><b>Varför:</b> för att mejla dig när en ny lägenhet matchar. Vi använder inte uppgifterna till något annat, och vi säljer eller lämnar inte ut dem.</li>
+        <li><b>Rättslig grund:</b> ditt samtycke. Du bekräftar bevakningen via en länk i mejlet, och du kan avsluta den när du vill via länken längst ner i varje mejl.</li>
+        <li><b>Hur länge:</b> tills du avslutar bevakningen. En bevakning som aldrig bekräftas raderas efter 30 dagar.</li>
+        <li><b>Var:</b> uppgifterna lagras hos Supabase i en databas inom EU, och mejlen skickas via Resend. Båda är våra personuppgiftsbiträden och hanterar uppgifterna bara för vår räkning.</li>
+      </ul>
+
+      <h2 id="bilder">Bilder och karta</h2>
+      <p>Bilderna i annonserna hämtar din webbläsare direkt från hyresvärdens server, precis som när du besöker värdens egen sida. Värden ser då din IP-adress, som vid alla besök på webben. Typsnitt, kartor och teckningar ligger hos oss och hämtas inte från någon annan.</p>
+
+      <h2 id="rattigheter">Dina rättigheter</h2>
+      <p>Du har rätt att få veta vilka uppgifter vi har om dig, få dem rättade eller raderade och att återkalla ditt samtycke. Är du missnöjd med hur vi hanterar dina uppgifter kan du klaga hos Integritetsskyddsmyndigheten, <a href="https://www.imy.se" rel="noopener">imy.se</a>.</p>
+      <p className="kalla">Senast ändrad {helDag(BYGGD)}.</p>
+    </Sida>
+  );
+}
+
+/* ---------- bevakningens bekräftelse och avslut ---------- */
+// Sidorna själva är tomma skal. Skriptet som pratar med bevakningen läggs till av build.mjs, eftersom adressen dit
+// sätts först vid bygget. Länken i mejlet går hit, och inte direkt till bevakningen, så att e-posttjänster som
+// förhandsläser länkar inte råkar bekräfta eller avsluta något.
+function BevSida({ typ }) {
+  const bek = typ === "bekrafta";
+  return (
+    <Sida stig={[["Bevakning", "/#bevakning"], [bek ? "Bekräfta" : "Avsluta"]]} h1={bek ? "Bekräfta din bevakning" : "Avsluta bevakningen"}>
+      <div className="bev-sida" id="bev" data-typ={typ}>
+        <p className="doc-lead" id="bev-text">{bek ? "Ett ögonblick, vi startar din bevakning." : "Vill du sluta få mejl om nya lägenheter?"}</p>
+        {!bek && <p className="knappar"><button type="button" className="btn btn-ink" id="bev-knapp" disabled>Avsluta bevakningen</button></p>}
+        <p className="knappar" id="bev-vidare" hidden><a className="btn btn-line" href="/#lediga">Till lediga lägenheter</a></p>
+      </div>
+    </Sida>
+  );
+}
+
 export const SIDOR = [
   { path: "hyresvardar/", title: "Hyresvärdar i Helsingborg: kö, inkomstkrav och lediga lägenheter – Lediq", desc: "Så hyr Helsingborgshem, Heimstaden, Brinova och Jefast ut, vad de kräver i inkomst och hur många lägenheter de har lediga just nu.", el: <VardIndex /> },
   ...VARDAR.map((v) => ({ path: `hyresvardar/${v.id}/`, title: `Hyra lägenhet hos ${v.namn} i Helsingborg: kö, krav och lediga just nu – Lediq`, desc: `Så väljer ${v.namn} hyresgäst, vad de kräver i inkomst och vilka lägenheter de har lediga i Helsingborg just nu.`, el: <VardSida v={v} /> })),
@@ -499,4 +781,13 @@ export const SIDOR = [
   { path: "guider/inkomstkrav/", title: "Inkomstkrav hos hyresvärdarna i Helsingborg – Lediq", desc: "Vad du behöver tjäna för att få hyra hos Helsingborgshem, Heimstaden, Brinova och Jefast, räknat vid olika hyror.", el: <Inkomstkrav /> },
   { path: "guider/byta-lagenhet/", title: "Byta hyresrätt: regler, steg och byten i flera led – Lediq", desc: "Vad hyreslagen kräver för ett lägenhetsbyte, varför du aldrig ska betala för ett kontrakt och hur ett byte i flera led går till.", el: <Byta /> },
   { path: "om/", title: "Om Lediq: så hämtar vi annonserna – Lediq", desc: "Var annonserna kommer ifrån, hur bedömningen görs och vad som gäller för hyresvärdar som vill vara med, ändra något eller tas bort.", el: <Om /> },
+  { path: "omraden/", title: "Lediga hyresrätter i Helsingborg, område för område – Lediq", desc: "Hur många lediga hyresrätter det finns i varje område i Helsingborg, vad de kostar och hur långt det är till centrum.", el: <OmradenIndex /> },
+  ...OMR.map((o) => ({ path: `omraden/${o.slug}/`, title: `Lediga hyresrätter i ${o.namn}, Helsingborg – Lediq`, desc: `${o.led.length ? `${o.led.length} lediga lägenheter i ${o.namn} just nu, från ${kr(Math.min(...o.led.map((h) => h.rent)))} i månaden` : `Lediga hyresrätter i ${o.namn}`}. Se vilka du kvalar in på, direkt från hyresvärdarna.`, el: <OmradeSida o={o} /> })),
+  { path: "hyresmarknaden/", title: "Hyresmarknaden i Helsingborg just nu: hyror, storlekar och vad lönen räcker till – Lediq", desc: "Lediga hyresrätter i Helsingborg i siffror: medianhyror per storlek och område, hur många som går att få utan kö och vad olika löner räcker till.", el: <Hyresmarknaden /> },
+  { path: "integritet/", title: "Integritet: så hanterar vi dina uppgifter – Lediq", desc: "Vad som sparas i din webbläsare, vad vi sparar när du startar en bevakning och hur du avslutar den.", el: <Integritet /> },
+  { path: "bevakning/bekrafta/", title: "Bekräfta din bevakning – Lediq", desc: "Bekräfta bevakningen av lediga hyresrätter i Helsingborg.", robots: "noindex", el: <BevSida typ="bekrafta" />, bev: "bekrafta" },
+  { path: "bevakning/avsluta/", title: "Avsluta bevakningen – Lediq", desc: "Avsluta bevakningen av lediga hyresrätter i Helsingborg.", robots: "noindex", el: <BevSida typ="avsluta" />, bev: "avsluta" },
+  ...NU.map((h) => ({ path: `lagenhet/${h.id}/`, title: `${h.title}, ${h.area}: ${h.rooms} rum, ${kr(h.rent)} i månaden – Lediq`,
+    desc: `Ledig hyresrätt hos ${h.host}: ${h.rooms} rum och ${h.m2} m² i ${h.area}, Helsingborg. ${kr(h.rent)} i månaden, inflytt ${h.move}${h.sista ? `, sök senast ${datum(h.sista)}` : ""}. Se vad som krävs och om du kvalar in.`,
+    bild: h.foto ? fotoUrl(h, 1200, 630) : null, ld: ldLagenhet(h), lagenhet: true, el: <LagenhetSida h={h} /> })),
 ];

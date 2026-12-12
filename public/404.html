@@ -21,9 +21,18 @@ a:focus-visible{outline:3px solid #948D82;outline-offset:3px}
 <body>
 <main>
 <img src="/favicon.svg" alt="">
-<h1>Den här sidan finns inte</h1>
-<p>Lägenheterna hittar du på startsidan.</p>
-<a href="/">Till Lediq</a>
+<h1 id="t">Den här sidan finns inte</h1>
+<p id="p">Lägenheterna hittar du på startsidan.</p>
+<a id="a" href="/">Till Lediq</a>
 </main>
+<script>
+// En lägenhet som inte är ledig längre har ingen egen sida. Säg det, i stället för att bara säga att sidan saknas.
+if (/^\/lagenhet\//.test(location.pathname)) {
+  document.title = "Lägenheten är inte ledig längre – Lediq";
+  document.getElementById("t").textContent = "Den här lägenheten är inte ledig längre";
+  document.getElementById("p").textContent = "Annonsen har tagits bort hos hyresvärden. Det kommer nya lediga varje dag.";
+  var a = document.getElementById("a"); a.textContent = "Se lediga lägenheter"; a.href = "/#lediga";
+}
+</script>
 </body>
 </html>

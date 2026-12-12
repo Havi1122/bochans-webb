@@ -41,8 +41,10 @@ export function Footer({ hem = "" }) {
         <nav aria-label="För dig som söker">
           <b>För dig som söker</b>
           <a href={hem + "#lediga"}>Lediga lägenheter</a>
+          <a href="/omraden/">Områden</a>
           <a href="/hyresvardar/">Hyresvärdar och deras krav</a>
           <a href="/guider/">Guider</a>
+          <a href="/hyresmarknaden/">Hyresmarknaden i siffror</a>
           <a href={hem + "#bevakning"}>Bevakning</a>
           <a href={hem + "#fragor"}>Frågor och svar</a>
         </nav>
@@ -51,6 +53,7 @@ export function Footer({ hem = "" }) {
           <a href={hem + "#sa-funkar-det"}>Så funkar det</a>
           <a href="/om/">Så hämtar vi annonserna</a>
           <a href="/om/#for-hyresvardar">För hyresvärdar</a>
+          <a href="/integritet/">Integritet</a>
         </nav>
       </div>
       <div className="wrap foot-bottom">

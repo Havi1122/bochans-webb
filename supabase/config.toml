@@ -1,0 +1,7 @@
+# Bara det som behövs för att lägga upp funktionen bevakning (se .github/workflows/bevakning.yml).
+project_id = "lediq"
+
+[functions.bevakning]
+# Funktionen tar emot anrop från lediq.se och från e-postprogram (avsluta med ett klick) utan inloggning.
+# Den kontrollerar själv allt den tar emot: koden i länkarna, mejladressen och antalet försök.
+verify_jwt = false

@@ -1,0 +1,47 @@
+name: Sätt upp bevakningen
+
+# Körs för hand en gång när kontona hos Supabase och Resend finns, och igen om funktionen ändras.
+# Skapar tabellerna, lägger upp funktionen bevakning och ger den nyckeln till Resend. Se README, avsnittet Bevakningen.
+on:
+  workflow_dispatch:
+    inputs:
+      projekt:
+        description: "Projektets Reference ID hos Supabase (Project Settings > General)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+      REF: ${{ inputs.projekt }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Kontrollera inställningarna
+        run: |
+          echo "$REF" | grep -Eq '^[a-z0-9]{10,40}$' || { echo "::error::Det ser inte ut som ett Reference ID från Supabase: $REF"; exit 1; }
+          test -n "$SUPABASE_ACCESS_TOKEN" || { echo "::error::Hemligheten SUPABASE_ACCESS_TOKEN saknas i repots inställningar"; exit 1; }
+          test -n "$RESEND_API_KEY" || { echo "::error::Hemligheten RESEND_API_KEY saknas i repots inställningar"; exit 1; }
+          test -n "${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}" || { echo "::error::Hemligheten SUPABASE_SERVICE_ROLE_KEY saknas i repots inställningar"; exit 1; }
+      - name: Skapa tabellerna
+        run: |
+          jq -Rs '{query: .}' supabase/schema.sql > /tmp/fraga.json
+          curl -sS --fail-with-body -X POST "https://api.supabase.com/v1/projects/$REF/database/query" \
+            -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" --data @/tmp/fraga.json
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Lägg upp funktionen
+        run: supabase functions deploy bevakning --project-ref "$REF" --no-verify-jwt
+      - name: Ge funktionen nycklarna
+        run: supabase secrets set --project-ref "$REF" RESEND_API_KEY="$RESEND_API_KEY" IP_SALT="$(openssl rand -hex 16)" SAJT="https://lediq.se" AVSANDARE="Lediq <bevakning@lediq.se>"
+      - name: Prova funktionen
+        run: |
+          kod=$(curl -s -o /tmp/svar.txt -w "%{http_code}" -X POST "https://$REF.supabase.co/functions/v1/bevakning" -H "Content-Type: application/json" -d '{"avsluta":"provprovprovprovprovprov"}')
+          cat /tmp/svar.txt; echo
+          test "$kod" = "200" || { echo "::error::Funktionen svarade $kod"; exit 1; }
+          echo "Klart. Lägg nu till variabeln SUPABASE_PROJECT_REF = $REF i repots inställningar, så slås bevakningen på vid nästa publicering."

@@ -60,6 +60,68 @@ function avstand(pts, x, y) { // kortaste avståndet från punkten till husets k
   return m;
 }
 
+// Läget i siffror: hur långt det är fågelvägen till Knutpunkten, närmaste tågstation, havet och närmaste grönområde.
+// Räknas vid bygget ur samma kartdata. Stationernas lägen är från OpenStreetMap (Nominatim), lästa 12 december 2026.
+export const STATIONER = [
+  ["Knutpunkten", 56.04385, 12.69468], ["Ramlösa", 56.0233, 12.7279], ["Maria", 56.0753, 12.7108],
+  ["Ödåkra", 56.10618, 12.74541], ["Rydebäck", 55.96571, 12.78285], ["Kattarp", 56.14451, 12.77814],
+];
+let HAV = null;
+function havet() { // kustlinjen mot Öresund: den längsta sammanhängande kedjan av kustbitar (bäckar och åar räknas inte)
+  if (HAV) return HAV;
+  const k = landmassaKust(load().d);
+  HAV = [];
+  for (let i = 0; i + 3 < k.length; i += 2) HAV.push([k[i], k[i + 1], k[i + 2], k[i + 3]]);
+  return HAV;
+}
+function landmassaKust(d) {
+  const bitar = d.kust.map((a) => { const p = [a[0], a[1]]; for (let i = 2; i < a.length; i += 2) p.push(p[p.length - 2] + a[i], p[p.length - 1] + a[i + 1]); return p; });
+  const nyckel = (x, y) => x + "," + y, andar = new Map();
+  bitar.forEach((p, i) => { for (const e of [0, 1]) { const k = e ? nyckel(p[p.length - 2], p[p.length - 1]) : nyckel(p[0], p[1]); (andar.get(k) || andar.set(k, []).get(k)).push([i, e]); } });
+  const tagen = new Set(); let basta = [];
+  const vand = (p) => { const u = []; for (let i = p.length - 2; i >= 0; i -= 2) u.push(p[i], p[i + 1]); return u; };
+  bitar.forEach((p, i) => {
+    if (tagen.has(i)) return;
+    tagen.add(i); let k = p.slice();
+    for (const fram of [true, false]) for (;;) {
+      const key = fram ? nyckel(k[k.length - 2], k[k.length - 1]) : nyckel(k[0], k[1]);
+      const nasta = (andar.get(key) || []).find(([j]) => !tagen.has(j));
+      if (!nasta) break;
+      const [j, e] = nasta; tagen.add(j);
+      const q = (e === 0) === fram ? bitar[j] : vand(bitar[j]);
+      k = fram ? k.concat(q.slice(2)) : q.slice(0, -2).concat(k);
+    }
+    if (k.length > basta.length) basta = k;
+  });
+  return basta;
+}
+const segAvst = (x, y, ax, ay, bx, by) => {
+  const dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1)));
+  return Math.hypot(x - ax - t * dx, y - ay - t * dy);
+};
+const meter = (lat1, lng1, lat2, lng2) => Math.hypot((lng2 - lng1) * 111320 * Math.cos(((lat1 + lat2) / 2) * Math.PI / 180), (lat2 - lat1) * 110574);
+export function lage(lat, lng) {
+  const { d, xy } = load();
+  const [x, y] = xy(lat, lng);
+  let hav = Infinity;
+  for (const [ax, ay, bx, by] of havet()) hav = Math.min(hav, segAvst(x, y, ax, ay, bx, by));
+  // Grönområden större än en halv hektar inom en kilometer. Mindre ytor är oftast gräsmattor mellan husen.
+  let park = Infinity;
+  const r = 1000 / d.s;
+  for (const f of inom("gront", x - r, y - r, x + r, y + r)) {
+    if (Math.abs(area(f.pts)) * d.s * d.s < 5000) continue;
+    park = Math.min(park, inne(f.pts, x, y) ? 0 : avstand(f.pts, x, y));
+  }
+  const st = STATIONER.map(([namn, la, ln]) => [namn, meter(lat, lng, la, ln)]).sort((a, b) => a[1] - b[1])[0];
+  const rund = (m) => (m < 1000 ? Math.round(m / 10) * 10 : Math.round(m / 100) * 100);
+  return {
+    knut: rund(meter(lat, lng, STATIONER[0][1], STATIONER[0][2])),
+    station: [st[0], rund(st[1])],
+    hav: Number.isFinite(hav) ? rund(hav * d.s) : null,
+    park: Number.isFinite(park) ? rund(park * d.s) : null,
+  };
+}
+
 // Färgerna är sajtens egna: papper, tusch och den grå-beige skalan.
 const INK = "#121212", WALL = "#E2DED7", ROOF = "#FFFFFF", STREET = "#F1EFEA", GREEN = "#E9E6DF", WATER = "#DAD6CE";
 const HOME_ROOF = ACC, HOME_WALL = ACC2;   // accentfärgen: huset som annonsen gäller

@@ -486,3 +486,99 @@ legend{padding:0;font-weight:600;font-size:14px}
 .lv-plats{position:relative;margin:10px 0 0;border-radius:16px;overflow:hidden}
 .lv-plats::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--line);pointer-events:none}
 .lv-plats img{display:block;width:100%;height:auto}
+
+/* ---------- inför lanseringen: sparade, filter, bildspel, läget, liknande och kartan ---------- */
+.pick-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:15px;font-weight:500;white-space:nowrap;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
+.pick-btn:hover{border-color:var(--ink)}
+.pick-btn b{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--c2);font-size:12px;font-weight:700;color:var(--ink)}
+.pick-btn.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.pick-btn.on b{background:var(--acc)}
+.pick-btn.on svg{color:#fff}
+.picks .vy{flex:none;width:auto;min-width:176px;margin:0;padding:3px}
+.picks .vy .seg-opt{min-height:38px;padding:0 14px}
+@media (max-width:760px){.picks .pick-btn,.picks .vy{flex:none}}
+.fler-in{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fler-in .presets button{display:inline-flex;align-items:center;gap:6px}
+.fler-not{margin-top:8px}
+.fler-fot{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+@media (max-width:860px){.fler-in{grid-template-columns:minmax(0,1fr)}}
+.l-count .l-nya{min-height:0;padding:0 2px;font-size:16px;font-weight:600;color:var(--ink)}
+.l-filterrad{margin-top:16px;font-size:15px;color:var(--ink2)}
+.l-filterrad .linkbtn{min-height:0;padding:0 4px;font-size:15px}
+.lc-bradska{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:var(--ink)}
+.lc-bradska svg{flex:none}
+
+/* bildspelet i annonsen */
+.gal-cap{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 100px);padding:6px 12px;border-radius:14px;background:rgba(255,255,255,.94);font-size:13px;line-height:1.3;color:var(--ink2);pointer-events:none}
+.gal-mer{display:grid;place-content:center;justify-items:center;gap:10px;height:100%;padding:28px;background:var(--c1);color:var(--ink);text-align:center;text-decoration:none}
+.gal-mer-t{font:600 clamp(22px,3vw,28px)/1.15 var(--fd);letter-spacing:-.02em}
+.gal-mer .small{max-width:34ch}
+.gal-mer .btn{margin-top:8px}
+.gal-mer:hover .btn{background:#2e2c29}
+.gal-mer:focus-visible{outline:3px solid var(--ink);outline-offset:-6px}
+.gal-slide{position:relative}
+.gal-nav svg{display:block}
+
+/* sista dagen, hyran jämförd och läget */
+.lv-sista{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink);font-size:13px;font-weight:600;line-height:1;white-space:nowrap}
+.lv-jmf{display:flex;align-items:flex-start;gap:12px;margin-top:6px;font-size:14px;line-height:1.45;color:var(--ink2)}
+.jmf-pil{flex:none;display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;background:var(--c2);font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.jmf-pil.bra{background:var(--acc)}
+.lv-lage{display:flex;flex-wrap:wrap;gap:8px}
+.lv-lage li{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 13px;border-radius:999px;background:var(--c1);font-size:14px}
+.lv-lage li b{font-weight:600}
+.lv-lage svg{flex:none;color:var(--ink2)}
+.lv-lage-not{margin-top:2px}
+.lv-lage-not .linkbtn{min-height:0;padding:0 2px;font-size:14px}
+.lv-more{display:flex;flex-wrap:wrap;gap:10px}
+.lv-more .btn{gap:8px}
+
+/* liknande lediga och bläddringen */
+.lv-lik{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.lv-lik{grid-template-columns:minmax(0,1fr)}}
+.lik{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;height:100%;padding:10px;border:1px solid var(--line);border-radius:16px;color:var(--ink);text-decoration:none;transition:border-color .2s}
+.lik:hover{border-color:var(--ink)}
+.lik:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.lik-ph{width:72px;height:72px;border-radius:12px}
+.lik-b{display:grid;gap:3px;justify-items:start}
+.lik .chip{height:24px;padding:0 9px;font-size:12px}
+.lik .chip svg{width:13px;height:13px}
+.lik-t{font:600 15px/1.25 var(--fd);letter-spacing:-.01em}
+.lik-m,.lik-p{font-size:13px;color:var(--ink2)}
+.lik-p b{font-size:15px;color:var(--ink)}
+.lv-steg{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.lv-steg .linkbtn{display:inline-flex;align-items:center;gap:4px;text-decoration:none}
+.lv-steg .linkbtn:not(:disabled):hover{text-decoration:underline}
+.lv-steg .linkbtn:disabled{opacity:.3;cursor:default}
+.lv-steg-n{font-size:13px;color:var(--ink2)}
+
+/* kartan */
+.karta-wrap{margin-top:28px}
+.karta{position:relative;height:clamp(420px,68vh,720px);overflow:hidden;border-radius:20px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);isolation:isolate}
+.karta-not{margin-top:10px}
+.karta-not a{color:inherit}
+.karta-fel{position:absolute;inset:auto 16px 16px;padding:14px 16px;border-radius:14px;background:var(--c1);color:var(--ink2);font-size:14px}
+@media (max-width:760px){.karta{height:72vh;border-radius:16px}}
+figure.gal{margin:0}
+.lv .gal-track{aspect-ratio:auto;max-height:none;height:min(547px,58vh)}
+@media (max-width:760px){.lv .gal-track{height:min(68vw,52vh)}}
+
+/* lägenhetens egen sida och bevakningens sidor */
+.lgh-bild{position:relative;margin:28px 0 0;border-radius:18px;overflow:hidden;background:var(--c1)}
+.lgh-bild img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.lgh-bild figcaption{padding:10px 14px;font-size:13px;line-height:1.35;color:var(--ink2);background:var(--c1)}
+.lgh-bild::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--line);pointer-events:none}
+.lgh-karta{margin-top:16px}
+.doc .tabell td.acc-dot::before{margin-right:6px}
+.bev-sida{margin-top:8px}
+.bev-sida .knappar button{font:inherit;font-weight:600}
+
+/* bevakningens formulär */
+.bev-form{gap:12px}
+.bev-krit{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 0}
+.bev-krit li{display:inline-flex;align-items:center;min-height:30px;padding:0 11px;border-radius:999px;background:#fff;font-size:13px;font-weight:500;box-shadow:inset 0 0 0 1px var(--line)}
+.bev-form .small a{font-weight:600;text-underline-offset:3px}
+.bev-ok{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;font-size:14px;line-height:1.45;color:var(--ink2);cursor:pointer}
+.bev-ok input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--ink)}
+.bev-ok a{color:var(--ink);font-weight:600;text-underline-offset:3px}
+.watch-card .done{background:#fff}

@@ -188,8 +188,11 @@ hem = hem.filter((h) => !h.sista || h.sista >= idag);
 hem.sort((a, b) => (b.upplagd || b.sedd).localeCompare(a.upplagd || a.sedd) || a.hyra - b.hyra || a.id.localeCompare(b.id));
 
 const rena = (x) => JSON.stringify(x);
-const andrad = rena(hem) !== rena(forr.hem || []);
-const ut = { uppdaterad: andrad || !forr.uppdaterad ? NU.toISOString() : forr.uppdaterad, hem, platser };
+const andrad = rena(hem) !== rena(forr.hem || []) || Object.keys(forr.omraden || {}).length === 0;
+// Områden vi har sett lediga lägenheter i, med ett ungefärligt läge. Områdessidorna finns kvar även när inget är ledigt där.
+const omraden = { ...(forr.omraden || {}) };
+for (const h of hem) if (h.omrade && h.lat) omraden[h.omrade] = [+h.lat.toFixed(4), +h.lng.toFixed(4)];
+const ut = { uppdaterad: andrad || !forr.uppdaterad ? NU.toISOString() : forr.uppdaterad, hem, platser, omraden };
 const allaFel = Object.values(status.kallor).every((s) => !s.ok);
 
 if (TORR) {

@@ -19,3 +19,8 @@ export const ACC2 = "#7FA88A";
 // KONTAKT är adressen som hyresvärdar och besökare når oss på. Den står på sidan Om Lediq, dit hämtarens User-Agent pekar.
 // Är den tom skriver sidan att adressen läggs upp inom kort, och bygget påminner om det. Fyll i den så snart den finns.
 export const KONTAKT = "";
+
+// BOLAG är företaget som driver Lediq, med organisationsnummer, till exempel "Lediq AB (559000-0000)". Det står i
+// integritetspolicyn som personuppgiftsansvarig för bevakningen. Är den tom står det att uppgiften läggs upp inom kort.
+export const BOLAG = "";
+

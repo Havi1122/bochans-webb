@@ -42,9 +42,55 @@ Tjänsten hette Bochans när den startade i november 2026, och repot har kvar de
   - Kartdatan ligger i `data/karta.json` och kommer från OpenStreetMap (© OpenStreetMap-bidragsgivare, ODbL).
     Den packas av `scripts/kartdata.py` ur rådata hämtad med Overpass, och behöver bara göras om när staden har byggts om.
 
+**Funktionerna i listan och annonsen**
+
+- Sparade lägenheter, profilen (inkomst och kötid) och vilka annonser som fanns vid förra besöket ligger i besökarens webbläsare
+  (`lediq-sparade`, `lediq-profil`, `lediq-sett`). Inget av det skickas till oss.
+- Filtren står i adressen (`/?omrade=Söder&rum=2&har=hiss&vy=karta`), så att en sökning går att dela och länka till.
+- Annonsvyn har bildspel (värdens foto, kvartersteckningen och en väg vidare till värdens alla bilder), bläddring med pilarna,
+  nedräkning och kalenderpåminnelse för sista dagen, hyran per m² jämförd med medianen, avstånd och liknande lediga.
+- Avstånden (Knutpunkten, närmaste station, havet och grönområde, fågelvägen) räknas vid bygget av `lage()` i `scripts/karta.mjs`
+  och skrivs till `dist/lage.json`, som sajten läser in.
+- Kartvyn är `src/karta.js` (Leaflet), byggd till `site/karta.js` och laddad först när någon väljer kartan.
+  Kartan ritas i tusch ur samma OpenStreetMap-data som kvartersbilderna, uppdelad i rutor av `scripts/kartrutor.mjs`.
+
+**Sidorna**
+
+- `/lagenhet/<id>/` – en sida per ledig lägenhet, med värdens bild som delningsbild och strukturerad data för sökmotorer.
+  När annonsen försvinner svarar 404-sidan att lägenheten inte är ledig längre.
+- `/omraden/` och `/omraden/<område>/` – lediga per område. Områden vi har sett sparas i `data/annonser.json` (`omraden`),
+  så att sidorna finns kvar även när inget är ledigt där.
+- `/hyresmarknaden/` – hyror, storlekar och vad olika löner räcker till, räknat på det som är ledigt just nu.
+- `/integritet/` – vad som sparas och var. Fyll i `BOLAG` och `KONTAKT` i `src/sajt.mjs` före lanseringen.
+
+**Bevakningen**
+
+Mejl när en ny lägenhet matchar det någon söker. Delarna:
+
+- Formuläret på startsidan skickar till funktionen `supabase/functions/bevakning`, som sparar bevakningen obekräftad och
+  mejlar en bekräftelselänk. Länken går till `/bevakning/bekrafta/`, och varje mejl har en länk till `/bevakning/avsluta/`.
+- Tabellerna står i `supabase/schema.sql`. Bara funktionen och utskicket kommer åt dem.
+- Utskicket är `scripts/bevaka.mjs`. Det körs efter varje hämtning och publicering (jobbet `bevaka` i `hamta.yml`),
+  med samma matchning och bedömning som listan, och mejlar bara om lägenheter som bevakningen inte redan har fått.
+- Mejlen skickas via Resend från `bevakning@lediq.se`.
+
+Så slås den på (en gång):
+
+1. Skapa ett projekt hos [Supabase](https://supabase.com) i regionen Stockholm (eu-north-1). Notera projektets Reference ID
+   (Project Settings, General) och service role-nyckeln (Project Settings, API Keys). Skapa en Access Token under Account, Access Tokens.
+2. Skapa ett konto hos [Resend](https://resend.com), lägg till domänen lediq.se och lägg in DNS-posterna Resend visar hos One.
+   Skapa en API-nyckel.
+3. I repot på GitHub, Settings, Secrets and variables, Actions: lägg till hemligheterna `SUPABASE_ACCESS_TOKEN`,
+   `SUPABASE_SERVICE_ROLE_KEY` och `RESEND_API_KEY`.
+4. Kör arbetsflödet "Sätt upp bevakningen" (Actions) med projektets Reference ID. Det skapar tabellerna och lägger upp funktionen.
+5. Lägg till variabeln `SUPABASE_PROJECT_REF` med samma Reference ID. Vid nästa publicering byts "öppnar snart" mot formuläret.
+
+Utan `SUPABASE_PROJECT_REF` visar sajten att bevakningen öppnar snart, och utskicket hoppas över.
+
 **Övrigt**
 
 - Varje annons har en egen länk, till exempel `lediq.se/#annons-hbg-1261-01-0084`, som öppnar annonsvyn direkt.
+  Delningsknappen ger i stället adressen till lägenhetens egen sida, `lediq.se/lagenhet/hbg-1261-01-0084/`.
 - `build.mjs` bygger `site/` (det som publiceras) och `dist/index.html` (startsidan som en enda fil).
 
 Startsidan renderas färdigt vid bygget, så innehållet syns direkt. Typsnitten laddas efteråt.

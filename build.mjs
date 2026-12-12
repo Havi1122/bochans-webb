@@ -5,13 +5,18 @@
 import { build } from "esbuild";
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, copyFileSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
-import { kartbild } from "./scripts/karta.mjs";
+import { kartbild, lage } from "./scripts/karta.mjs";
 import { stadsmodell } from "./scripts/stadsmodell.mjs";
 import { flygland } from "./scripts/flygland.mjs";
+import { kartrutor } from "./scripts/kartrutor.mjs";
 
 import { KONTAKT, NAMN, DOMAN, SAJT, ACC, ACC2 } from "./src/sajt.mjs";
 
 const SITE = SAJT;
+// Bevakningen: adressen till funktionen hos Supabase som tar emot anmälningar. Sätts av GitHub (repots variabel
+// SUPABASE_PROJECT_REF, se README). Utan den visar sajten att bevakningen öppnar snart, som förut.
+const REF = (process.env.SUPABASE_PROJECT_REF || "").trim();
+const BEVAKNING = /^[a-z0-9]{10,40}$/.test(REF) ? `https://${REF}.supabase.co/functions/v1/bevakning` : "";
 // Kontaktadressen ska stå på sidan Om Lediq, dit hämtarens User-Agent pekar. Saknas den påminner bygget om det.
 if (!KONTAKT) console.warn(`OBS: kontaktadress saknas i src/sajt.mjs. Sidan Om ${NAMN} säger att den läggs upp inom kort.`);
 const data = JSON.parse(readFileSync("data/annonser.json", "utf8"));
@@ -36,12 +41,14 @@ const FLYGPROV = !FLYGKARTA && existsSync("public/flyg-prov/index.json")
 const PROV = (FLYGKARTA || FLYGPROV) && HERO !== "flyg" ? "flyg" : null;
 const bygg = async (hero, namn) => {
   const common = { bundle: true, jsx: "automatic", minify: true, legalComments: "none", logLevel: "warning",
-    define: { "process.env.NODE_ENV": '"production"', __KOLLAD__: JSON.stringify(kollad), __BYGGD__: JSON.stringify(byggd), __BYGGTID__: JSON.stringify(byggtid), __RITAD__: String(hero === "ritad"), __FLYG__: String(hero === "flyg"), __FLYGKARTA__: String(FLYGKARTA), __FLYGPROV__: JSON.stringify(hero === "flyg" ? FLYGPROV : null) } };
+    define: { "process.env.NODE_ENV": '"production"', __KOLLAD__: JSON.stringify(kollad), __BYGGD__: JSON.stringify(byggd), __BYGGTID__: JSON.stringify(byggtid), __RITAD__: String(hero === "ritad"), __FLYG__: String(hero === "flyg"), __FLYGKARTA__: String(FLYGKARTA), __FLYGPROV__: JSON.stringify(hero === "flyg" ? FLYGPROV : null), __BEVAKNING__: JSON.stringify(BEVAKNING) } };
   await build({ ...common, entryPoints: ["src/client.jsx"], format: "iife", target: "es2020", outfile: `dist/client${namn}.js` });
   await build({ ...common, entryPoints: ["src/server.jsx"], platform: "node", format: "cjs", target: "node20", outfile: `dist/server${namn}.cjs` });
   return { ut: JSON.parse(execFileSync(process.execPath, [`dist/server${namn}.cjs`], { encoding: "utf8", maxBuffer: 64e6 })), js: readFileSync(`dist/client${namn}.js`, "utf8") };
 };
 mkdirSync("dist", { recursive: true });
+// Läget i siffror för varje annons (avstånd till Knutpunkten, station, havet, grönområde). Sajten läser filen när den paketeras.
+writeFileSync("dist/lage.json", JSON.stringify(Object.fromEntries(data.hem.filter((h) => h.lat && h.lng).map((h) => [h.id, lage(h.lat, h.lng)]))));
 const { ut, js } = await bygg(HERO, "");
 
 // Accentfärgen står i src/sajt.mjs. Värdena i styles.css är bara platshållare som byts här.
@@ -58,8 +65,11 @@ const face = (fam, w, src) =>
   `@font-face{font-family:"${fam}";font-style:normal;font-weight:${w};font-display:swap;src:url(${src}) format("woff2")}`;
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
-const START = { path: "", title: `${NAMN} – Lediga hyresrätter i Helsingborg`, desc: "Lediga hyresrätter i Helsingborg, direkt från värdarna, och vilka du kan få." };
-const head = ({ path, title, desc, robots }) => `<meta charset="utf-8">
+const START = { path: "", title: `${NAMN} – Lediga hyresrätter i Helsingborg`, desc: "Lediga hyresrätter i Helsingborg, direkt från värdarna, och vilka du kan få.",
+  ld: JSON.stringify({ "@context": "https://schema.org", "@graph": [
+    { "@type": "WebSite", "@id": SITE + "/#webb", name: NAMN, url: SITE + "/", inLanguage: "sv-SE", description: "Lediga hyresrätter i Helsingborg, direkt från värdarna, och vilka du kan få." },
+    { "@type": "Organization", "@id": SITE + "/#lediq", name: NAMN, url: SITE + "/", logo: SITE + "/icon-512.png", areaServed: "Helsingborg" }] }) };
+const head = ({ path, title, desc, robots, bild, ld }) => `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
@@ -76,10 +86,10 @@ ${robots ? `<meta name="robots" content="${robots}">\n` : ""}<link rel="canonica
 <meta property="og:url" content="${SITE}/${path}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="${SITE}/og.png">
+<meta property="og:image" content="${bild ? esc(bild) : SITE + "/og.png"}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">`;
+<meta name="twitter:card" content="summary_large_image">${ld ? `\n<script type="application/ld+json">${ld.replace(/</g, "\\u003c")}</script>` : ""}`;
 
 const page = ({ meta, body, preload = "", fonts, script = {}, cls = "" }) => `<!DOCTYPE html>
 <html lang="sv">
@@ -120,14 +130,23 @@ const siteFonts = FONTS.map(([fam, pkg, w]) => {
 const preload = FONTS.filter((f) => f[3])
   .map(([, pkg, w]) => `<link rel="preload" href="/fonts/${pkg}-${w}.woff2" as="font" type="font/woff2" crossorigin>\n`).join("");
 const siteHtml = page({ meta: START, body: `<div id="root">${ut.start}</div>`, preload, fonts: siteFonts, script: { body: `<script>${safeJs}</script>\n` } });
-// Före det inbäddade skriptet får det inte finnas någon annan skripttagg.
-if (/<script/i.test(siteHtml.slice(0, siteHtml.indexOf("<script>")))) throw new Error("Startsidan får inte peka på en egen skriptfil, se kommentaren ovan.");
+// Startsidan får inte peka på någon egen skriptfil (strukturerad data i <script type="application/ld+json"> är inget skript).
+if (/<script\b[^>]*\bsrc=/i.test(siteHtml)) throw new Error("Startsidan får inte peka på en egen skriptfil, se kommentaren ovan.");
 writeFileSync("site/index.html", siteHtml);
 
-// Undersidorna: färdig HTML utan skript.
+// Undersidorna: färdig HTML utan skript. Bevakningens två sidor får ett litet skript som pratar med bevakningen.
+const bevSkript = (typ) => `<script>(function(){var U=${JSON.stringify(BEVAKNING)},typ=${JSON.stringify(typ)},txt=document.getElementById("bev-text"),vid=document.getElementById("bev-vidare");
+function klar(m){txt.textContent=m;vid.hidden=false}
+var t=new URLSearchParams(location.search).get("t")||"";
+if(!U){klar("Bevakningen är inte igång än. Den öppnar snart.");return}
+if(!/^[A-Za-z0-9_-]{20,80}$/.test(t)){klar("Länken är inte hel. Kopiera hela länken från mejlet och försök igen.");return}
+function skicka(){return fetch(U,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(typ==="bekrafta"?{bekrafta:t}:{avsluta:t})}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){return{ok:r.ok,j:j}})})}
+var natfel="Det gick inte att nå bevakningen just nu. Försök igen om en stund.";
+if(typ==="bekrafta"){skicka().then(function(x){klar(x.ok?"Klart! Din bevakning är igång. Vi mejlar dig när en ny lägenhet matchar det du söker.":(x.j.fel||"Det gick inte att bekräfta. Länken kan vara för gammal, så starta bevakningen igen på startsidan."))}).catch(function(){klar(natfel)})}
+else{var b=document.getElementById("bev-knapp");b.disabled=false;b.addEventListener("click",function(){b.disabled=true;skicka().then(function(x){if(x.ok){b.hidden=true;klar("Klart. Bevakningen är avslutad, och vi har raderat din mejladress.")}else{b.disabled=false;klar(x.j.fel||"Det gick inte att avsluta. Försök igen.")}}).catch(function(){b.disabled=false;klar(natfel)})})}})();</script>\n`;
 for (const s of ut.sidor) {
   mkdirSync("site/" + s.path, { recursive: true });
-  writeFileSync(`site/${s.path}index.html`, page({ meta: s, body: s.html, preload, fonts: siteFonts, cls: "doc-page" }));
+  writeFileSync(`site/${s.path}index.html`, page({ meta: s, body: s.html, preload, fonts: siteFonts, cls: "doc-page", script: s.bev ? { body: bevSkript(s.bev) } : {} }));
 }
 
 // Den ritade staden: kartan i rutor, som hjälten laddar efter hand. Och provsidan med den hjälte som inte ligger på startsidan.
@@ -138,6 +157,14 @@ if (PROV) {
   writeFileSync("site/prov/index.html", page({ meta: { ...START, path: "prov/", title: "Prov: " + START.title, robots: "noindex" }, body: `<div id="root">${p.ut.start}</div>`, preload, fonts: siteFonts,
     script: { body: `<script>${p.js.replace(/<\/script/gi, "<\\/script").replace(/<!--/g, "<\\!--")}</script>\n` } }));
 }
+
+// Kartvyn: skriptet laddas först när någon väljer kartan, och underlaget hämtas ruta för ruta.
+// Filnamnet är fast (karta.js), så att en mellanlagrad startsida alltid hittar det. Se kommentaren om GitHub Pages ovan.
+await build({ entryPoints: ["src/karta.js"], bundle: true, minify: true, format: "iife", target: "es2019", legalComments: "none", logLevel: "warning",
+  loader: { ".css": "text" }, outfile: "site/karta.js" });
+const kartdata = kartrutor("site/kartdata");
+// Bevakningens utskick (scripts/bevaka.mjs), med dagens annonser inbakade. Körs efter publiceringen, se hamta.yml.
+await build({ entryPoints: ["scripts/bevaka.mjs"], bundle: true, platform: "node", format: "esm", target: "node20", logLevel: "warning", outfile: "dist/bevaka.mjs" });
 
 // En tecknad kvartersbild per annons.
 mkdirSync("site/karta", { recursive: true });
@@ -150,11 +177,11 @@ writeFileSync("site/CNAME", DOMAN + "\n");
 writeFileSync("site/.nojekyll", "");
 writeFileSync("site/robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 writeFileSync("site/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${
-  [START, ...ut.sidor].map((s) => `<url><loc>${SITE}/${s.path}</loc><lastmod>${byggd}</lastmod></url>`).join("")}</urlset>\n`);
+  [START, ...ut.sidor].filter((s) => !s.robots).map((s) => `<url><loc>${SITE}/${s.path}</loc><lastmod>${byggd}</lastmod></url>`).join("")}</urlset>\n`);
 
 // 2) En enda fil för förhandsvisningen i Claude
 const inlineFonts = FONTS.map(([fam, pkg, w]) =>
   face(fam, w, `data:font/woff2;base64,${readFileSync(fontPath(pkg, w)).toString("base64")}`)).join("\n");
 writeFileSync("dist/index.html", page({ meta: START, body: `<div id="root">${ut.start}</div>`, fonts: inlineFonts, script: { body: `<script>${safeJs}</script>\n` } }));
 
-console.log(JSON.stringify({ startsida: Math.round(siteHtml.length / 1024) + " kB", hero: HERO, prov: PROV, flygland: flygkB ? flygkB + " kB" : undefined, stad, js: js.length, css: css.length, start: ut.start.length, sidor: ut.sidor.length, annonser: data.hem.length, kartor: Math.round(kartor / 1024) + " kB", kollad }));
+console.log(JSON.stringify({ startsida: Math.round(siteHtml.length / 1024) + " kB", hero: HERO, prov: PROV, flygland: flygkB ? flygkB + " kB" : undefined, stad, js: js.length, css: css.length, start: ut.start.length, sidor: ut.sidor.length, bevakning: BEVAKNING ? "på" : "av", annonser: data.hem.length, kartvy: kartdata, kartor: Math.round(kartor / 1024) + " kB", kollad }));
