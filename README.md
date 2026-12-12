@@ -87,6 +87,18 @@ Så slås den på (en gång):
 
 Utan `SUPABASE_PROJECT_REF` visar sajten att bevakningen öppnar snart, och utskicket hoppas över.
 
+**Återställa till versionen före lanseringen**
+
+Sajten som den såg ut innan kartvyn, bevakningen och de nya sidorna lades ut (13 december 2026) finns sparad i grenen
+`kopia-fore-lansering`. Grenen `lansering` slutar där lanseringen slutar och ska inte ändras. Säkraste sättet tillbaka
+är att ångra lanseringens ändringar med en ny version, så att annonserna som har hämtats sedan dess blir kvar:
+
+    git fetch origin
+    git revert --no-edit origin/kopia-fore-lansering..origin/lansering
+    git push origin main
+
+Publiceringen startar av sig själv när main ändras.
+
 **Övrigt**
 
 - Varje annons har en egen länk, till exempel `lediq.se/#annons-hbg-1261-01-0084`, som öppnar annonsvyn direkt.
