@@ -40,7 +40,7 @@ function stil() {
   const s = document.createElement("style");
   s.id = "lediq-karta-stil";
   s.textContent = leafletCss + `
-.karta .leaflet-container{background:#fff;font:inherit;outline:0}
+.karta.leaflet-container{background:#fff;font:inherit;outline:0}
 .karta .leaflet-tile{image-rendering:auto}
 .karta .leaflet-control-zoom{border:0;box-shadow:none;margin:14px}
 .karta .leaflet-control-zoom a{width:44px;height:44px;line-height:42px;margin-bottom:8px;border:0;border-radius:50%!important;background:#fff;color:#121212;font:500 22px/42px system-ui,sans-serif;box-shadow:0 0 0 1px #E6E3DE,0 8px 20px -10px rgba(0,0,0,.35)}
@@ -70,7 +70,7 @@ function stil() {
 
 function mount(el, { acc = "#B5D6BC", onOpen = () => {}, kr = (n) => n + " kr" } = {}) {
   stil();
-  const map = L.map(el, { zoomControl: true, attributionControl: false, minZoom: 11, maxZoom: 18, zoomSnap: 0.5, zoomDelta: 1,
+  const map = L.map(el, { zoomControl: true, attributionControl: false, minZoom: 11, maxZoom: 18, zoomSnap: 1, zoomDelta: 1,
     scrollWheelZoom: false, worldCopyJump: false, preferCanvas: false, tapTolerance: 12 });
   map.zoomControl.setPosition("topright");
   // Hjulet zoomar först när man har klickat i kartan, så att sidan går att skrolla förbi den.
@@ -207,7 +207,7 @@ function mount(el, { acc = "#B5D6BC", onOpen = () => {}, kr = (n) => n + " kr" }
         const n = k.alla.reduce((s, g) => s + g.alla.length, 0), lagst = Math.min(...k.alla.map((g) => g.lagst));
         const lat = k.alla.reduce((s, g) => s + g.lat, 0) / k.alla.length, lng = k.alla.reduce((s, g) => s + g.lng, 0) / k.alla.length;
         const m = L.marker([lat, lng], { icon: ikon(`<span class="pin-l">${n} lediga${z >= 14 ? `<span class="pin-fr"> från ${esc(kr(lagst))}</span>` : ""}</span><span class="pin-d"></span>`, "kl"), keyboard: true, title: `${n} lediga här, zooma in` });
-        m.on("click", () => map.flyToBounds(L.latLngBounds(k.alla.map((g) => [g.lat, g.lng])).pad(0.35), { maxZoom: 16.5, duration: 0.6 }));
+        m.on("click", () => map.flyToBounds(L.latLngBounds(k.alla.map((g) => [g.lat, g.lng])).pad(0.35), { maxZoom: 16, duration: 0.6 }));
         m.on("keypress", (e) => { if (e.originalEvent.key === "Enter") m.fire("click"); });
         nalar.addLayer(m);
       }
@@ -220,7 +220,7 @@ function mount(el, { acc = "#B5D6BC", onOpen = () => {}, kr = (n) => n + " kr" }
     hus = grupp(lediga);
     valt = fokus && fokus.id ? fokus.id : null;
     const f = valt ? lediga.find((h) => h.id === valt) : null;
-    if (f && f.lat) map.setView([f.lat, f.lng], 16.5, { animate: !forsta });
+    if (f && f.lat) map.setView([f.lat, f.lng], 16, { animate: !forsta });
     else if (forsta && hus.length) map.fitBounds(L.latLngBounds(hus.map((g) => [g.lat, g.lng])).pad(0.12), { maxZoom: 15 });
     if (hus.length) forsta = false;
     rita();
