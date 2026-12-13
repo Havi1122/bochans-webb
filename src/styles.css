@@ -582,3 +582,11 @@ figure.gal{margin:0}
 .bev-ok input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--ink)}
 .bev-ok a{color:var(--ink);font-weight:600;text-underline-offset:3px}
 .watch-card .done{background:#fff}
+/* Nålarna i teckningen: bara nålen som visas har etikett, de andra är prickar tills man pekar på dem.
+   --lx flyttar etiketten in från kanten när nålen står nära den, medan strecket ner till pricken står kvar. */
+.foto .pin-l{transform:translateX(calc(-50% + var(--lx,0px)));transition:background-color .25s,color .25s,opacity .3s}
+.foto .pin-l::after{left:calc(50% - var(--lx,0px))}
+.foto .pin:not(.on) .pin-l{opacity:0;pointer-events:none}
+.foto .pin:not(.on) .pin-a:hover .pin-l,.foto .pin:not(.on) .pin-a:focus-visible .pin-l{opacity:1;pointer-events:auto}
+.foto .pin{transition:opacity .35s}
+.foto .pin.ute{opacity:0;pointer-events:none}

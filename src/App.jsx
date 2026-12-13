@@ -1,7 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence, MotionConfig, LayoutGroup, useInView, useReducedMotion } from "framer-motion";
 import { Wordmark, AppIcon } from "./brand.jsx";
-import { createCity, loadImage, FOCUS } from "./stad.js";
+import { createCity, loadImage, FOCUS, LENSES } from "./stad.js";
 import { createCity3D, plats, hoppkostnad } from "./stad3d.js";
 import { createFlygkarta, plats as flygplats, hoppkostnad as flygkostnad } from "./flygkarta.js";
 import { Header, Footer } from "./ram.jsx";
@@ -108,26 +108,70 @@ const Words = ({ text, from = 0 }) => text.split(" ").map((w, i) => (
 ));
 
 /* ---------- staden: en tuschteckning där lediga lägenheter får riktig färg ---------- */
-// Nålarna, i den ordning de visas. Lägena är andelar av stadsbilden (public/img/stad-*):
-// d = dator, m = mobil. Saknas m visas nålen inte i mobilen, där bara en del av staden får plats.
-const PINS = [
-  { id: "centrum", area: "Centrum", d: [0.712, 0.505], m: [0.632, 0.5] },
-  { id: "norr", area: "Norr", d: [0.845, 0.6], m: [0.58, 0.78] },
-  { id: "soder", area: "Söder", d: [0.5, 0.775], m: [0.445, 0.44] },
-  { id: "tagaborg", area: "Tågaborg", d: [0.855, 0.45] },
-  { id: "eneborg", area: "Eneborg", m: [0.26, 0.9] },
-];
-// En nål visas bara om det finns något ledigt i stadsdelen. Utan att visas visar den den senast upplagda lägenheten där.
-const spots = (homes, narrow) => {
-  const nyast = [...homes].sort((a, b) => a.fresh - b.fresh || a.rent - b.rent);
-  return PINS.filter((p) => (narrow ? p.m : p.d))
-    .map((p) => { const alla = nyast.filter((h) => norm(h.area) === norm(p.area)); return { id: p.id, at: narrow ? p.m : p.d, h: alla[0], alla }; })
-    .filter((p) => p.h);
+// Teckningen är gjord efter ett drönarfoto taget norr om Kärnan, med blicken mot söder: Söder och södra hamnen längst bort
+// till vänster, Centrum och Rådhuset till höger, och Slottshöjden närmast kameran, längst ner. Allt mäts i andelar av bilden
+// (public/img/stad-*), u åt höger och v nedåt.
+// SYN går från kartan till bilden: meter öster och norr om Stortorget in, andelar av bilden ut. Den är anpassad efter Kärnan,
+// Rådhuset, Västhamnsverket, Gustav Adolfs kyrka och färjeläget och slår fel med upp till ett par procent av bildens bredd.
+const SYN = [[-0.00112102, -0.000234129, 0.500783], [0.000374838, -0.000195073, 0.523673], [0.000860588, -0.00114107, 1]];
+const syn = (lat, lng) => {
+  const x = (lng - 12.6945) * 62174.9, y = (lat - 56.0462) * 110574, w = SYN[2][0] * x + SYN[2][1] * y + SYN[2][2];
+  return w > 0 ? [(SYN[0][0] * x + SYN[0][1] * y + SYN[0][2]) / w, (SYN[1][0] * x + SYN[1][1] * y + SYN[1][2]) / w] : null;
 };
-// Flödet: alla lediga lägenheter i stadsdelarna som syns, nyast först, och varannan stadsdel så att kameran flyger runt.
+const SYNS = { u: [0.045, 0.955], v: [0.335, 0.975] }; // här är husen i bilden och lägena att lita på
+// Stadsdelarna som syns i bilden, och hus i dem att sätta nålen på när lägenhetens eget hus inte syns.
+// Bara de här stadsdelarna får nålar: en nål ska stå i rätt stadsdel.
+const DELAR = {
+  "Söder": [[0.148, 0.368], [0.158, 0.432], [0.205, 0.444]],
+  "Centrum": [[0.61, 0.572], [0.785, 0.59], [0.695, 0.665], [0.885, 0.652]],
+  "Slottshöjden": [[0.64, 0.752]],
+};
+const NARA = 0.03; // hus närmare varandra än så här i bilden blir ett stopp
+const narAt = (a, b) => Math.hypot((a[0] - b[0]) * 2, a[1] - b[1]) < NARA * 2; // bilden är dubbelt så bred som hög
+// Stoppen: varje lägenhet i en stadsdel som syns står på sitt eget hus om det syns i bilden, annars på ett av stadsdelens hus
+// i tur och ordning. Lägenheter i samma hus, eller i hus alldeles intill, delar stopp. stilla = mobilen utan rörlig kamera,
+// där bara mitten av teckningen syns.
+const platser = (homes, stilla) => {
+  const nyast = [...homes].sort((a, b) => a.fresh - b.fresh || a.rent - b.rent);
+  const stopp = [];
+  const lagg = (at, h) => {
+    const s = stopp.find((x) => narAt(x.at, at));
+    if (s) s.alla.push(h); else stopp.push({ id: "p" + Math.round(at[0] * 1000) + "-" + Math.round(at[1] * 1000), at, alla: [h] });
+  };
+  const nasta = {};
+  const hus = new Map(); // lägenheter på samma adress följs åt
+  for (const h of nyast) {
+    const del = Object.keys(DELAR).find((d) => norm(d) === norm(h.area));
+    if (!del) continue;
+    const nyckel = h.lat && h.lng ? h.lat.toFixed(4) + "," + h.lng.toFixed(4) : h.id;
+    if (!hus.has(nyckel)) {
+      const p = h.lat && h.lng ? syn(h.lat, h.lng) : null;
+      const syns = p && p[0] >= SYNS.u[0] && p[0] <= SYNS.u[1] && p[1] >= SYNS.v[0] && p[1] <= SYNS.v[1];
+      const i = nasta[del] || 0;
+      if (!syns) nasta[del] = i + 1;
+      hus.set(nyckel, syns ? p : DELAR[del][i % DELAR[del].length]);
+    }
+    lagg(hus.get(nyckel), h);
+  }
+  return stopp.filter((s) => !stilla || (s.at[0] > 0.24 && s.at[0] < 0.66)).map((s) => ({ ...s, h: s.alla[0] }));
+};
+// Flödet: kameran tar stoppen i en runda där nästa stopp alltid är det närmaste, med början mitt i bilden.
+// Varje varv visar nästa lägenhet i varje stopp. Högst två varv, så att kameran inte fastnar mellan några få stopp,
+// utom när det finns få lägenheter.
 const feedOf = (pins) => {
+  const kvar = [...pins], ordning = [];
+  let at = [0.5, 0.5];
+  while (kvar.length) {
+    let b = 0;
+    kvar.forEach((p, i) => { if (Math.hypot((p.at[0] - at[0]) * 2, p.at[1] - at[1]) < Math.hypot((kvar[b].at[0] - at[0]) * 2, kvar[b].at[1] - at[1])) b = i; });
+    const [p] = kvar.splice(b, 1);
+    ordning.push(p);
+    at = p.at;
+  }
   const ut = [];
-  for (let i = 0; pins.some((p) => p.alla[i]); i++) for (const p of pins) if (p.alla[i]) ut.push({ pin: p.id, h: p.alla[i] });
+  for (let r = 0; ordning.some((p) => p.alla[r]) && (r < 2 || ut.length < 8); r++) {
+    for (const p of ordning) if (p.alla[r] && (!ut.length || ut[ut.length - 1].pin !== p.id)) ut.push({ pin: p.id, h: p.alla[r] });
+  }
   return ut;
 };
 // Vilken stad hjälten visar bestäms vid bygget (__RITAD__): pappersmodellen av hela staden, eller flygbilden över centrum.
@@ -139,7 +183,8 @@ const NARROW = "(max-width: 760px)";
 const IMG = __FLYG__ ? "/img/" : "img/"; // provsidan ligger i en egen mapp och behöver hela sökvägen
 // Hur stor färgfläcken är, i andelar av stadsbildens höjd: på nålen som visas, på övriga nålar (0 = ingen) och under muspekaren.
 const LENS = { on: 0.17, idle: 0, mouse: 0.115 };
-const MOUSE = PINS.length; // linsen som följer muspekaren
+// Linserna: två som turas om på nålen som visas (den gamla tonar bort medan den nya växer fram), och en för muspekaren.
+const MOUSE = LENSES - 1;
 
 function useNarrow() {
   const [narrow, setNarrow] = useState(false);
@@ -156,9 +201,10 @@ function useNarrow() {
 // Så länge varje lägenhet visas. I den ritade staden räknas tiden från att nålen har kommit i bild.
 const FEED_MS = __RITAD__ || __FLYG__ ? 2400 : 2600;
 const FEED_VANTA = 2400; // längre än så här väntar flödet aldrig på att något ska komma i bild
-// Kamerans flygning: hur långt mot stadsdelen den glider (0 = stilla, 1 = ända fram) och hur mycket den zoomar.
-// Längre i höjdled, så att nålarna längst ner i staden (Söder) kommer upp i bild.
-const FLY = { dragX: 0.55, dragY: 0.75, zoom: 1.16, zoomNarrow: 1.1 };
+// Kamerans flygning: hur långt mot nålen den glider (0 = stilla, 1 = ända fram) och hur mycket den zoomar.
+// Längre i höjdled, så att nålarna längst ner i staden kommer upp i bild. I mobilen syns bara en del av teckningen åt gången,
+// och där flyger kameran hela vägen till nålen, i sidled över hela teckningen.
+const FLY = { dragX: 0.55, dragY: 0.75, zoom: 1.16, zoomNarrow: 1.14, dragYNarrow: 0.85 };
 // Bläddrar mellan nålarna så länge hjälten syns och ingen håller på med något i den.
 // arKlar(k): det som visas har kommit i bild. Utan den räknas tiden direkt (flygbilden, där allt redan står i bild).
 // kanGa(i): kameran kan ta sig till nästa utan att bilden står tom. Tills dess står den nuvarande kvar (men aldrig länge).
@@ -223,7 +269,7 @@ function SearchBar({ filters, prof, onSearch, areas = [] }) {
   );
 }
 
-function City({ pins, shown, current, narrow, ute, onHover, onOpen, onLive }) {
+function City({ pins, shown, current, narrow, ute, onHover, onOpen, onLive, onVisad }) {
   const on = useContext(MotionOn);
   const media = useRef(null);
   const scene = useRef(null);
@@ -233,21 +279,56 @@ function City({ pins, shown, current, narrow, ute, onHover, onOpen, onLive }) {
   const els = useRef({});
   const placed = useRef([]);
   const moving = useRef(on);
+  const aktiv = useRef(shown);     // nålen som visas
+  const sagd = useRef(null);       // nålen som flödet senast fick höra står i bild
+  const visad = useRef(onVisad);
+  const bredd = useRef(0);         // etikettens bredd på nålen som visas
+  const flytt = useRef({});        // hur långt varje etikett är flyttad in från kanten
+  const synlig = useRef({});       // nålar som står där teckningen syns (inte under texten eller längst ner)
+  const senast = useRef(null);     // kamerans senaste läge, så att nålarna kan ställas om direkt
+  const lins = useRef({ i: 0, id: null, u: 0.5, v: 0.5 });
   const [ready, setReady] = useState(false);
   const [live, setLive] = useState(false);
   moving.current = on;
+  aktiv.current = shown;
+  visad.current = onVisad;
   useEffect(() => { setReady(true); }, []);
 
-  // Nålarna följer med husen de står på när kameran rör sig och flyger.
+  // Nålarna följer med husen de står på när kameran rör sig och flyger. Etiketten på nålen som visas flyttas in från
+  // kanten så att den alltid går att läsa, och flödet får veta när nålen står i bild, så att tiden räknas därifrån.
   const place = useCallback((px, py, box, v) => {
+    senast.current = [px, py, box, v];
     for (const p of placed.current) {
       const el = els.current[p.id];
       if (!el) continue;
       const x = ((p.u + p.k * px - v.cu) * v.z + 0.5 - p.u) * box.w;
       const y = ((p.v + p.k * py - v.cv) * v.z + 0.5 - p.v) * box.h;
       el.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)`;
+      if (!box.mw) continue;
+      // Var nålen står i hjälten. Nålar under texten eller nere vid raden längst ner döljs tills kameran har fört fram dem.
+      // Den som visas har en etikett ovanför pricken och behöver mer plats uppåt.
+      const sx = box.x + p.u * box.w + x, sy = box.y + p.v * box.h + y, visas = p.id === aktiv.current, f = box.foot;
+      const nere = f && sx > f.x0 - 16 && sx < f.x1 + 16 ? f.y0 - 10 : box.mh - 16;
+      const iBild = sx > 12 && sx < box.mw - 12 && sy > box.top + (visas ? 56 : 24) && sy < nere;
+      if (synlig.current[p.id] !== iBild) { synlig.current[p.id] = iBild; el.classList.toggle("ute", !iBild); }
+      let lx = 0;
+      if (visas) {
+        // etiketten flyttas in från kanten, men aldrig så långt att den släpper pricken
+        const half = bredd.current / 2;
+        if (half) lx = Math.max(14 - half, Math.min(half - 14, Math.min(Math.max(sx, half + 10), box.mw - half - 10) - sx));
+        if (iBild && sagd.current !== p.id) { sagd.current = p.id; if (visad.current) visad.current(p.id); }
+      }
+      if (Math.abs(lx - (flytt.current[p.id] || 0)) > 0.5) { flytt.current[p.id] = lx; el.style.setProperty("--lx", lx.toFixed(1) + "px"); }
     }
   }, []);
+
+  // Etikettens bredd mäts när nålen eller lägenheten byts, och nålarna ställs om direkt med kamerans senaste läge.
+  useLayoutEffect(() => {
+    const el = els.current[shown];
+    const l = el && el.querySelector(".pin-l");
+    bredd.current = l ? l.offsetWidth : 0;
+    if (senast.current) place(...senast.current);
+  }, [shown, current, place, ready, pins]);
 
   // Starta när teckningen är laddad och webbläsaren har en lugn stund. Går något fel ligger teckningen kvar som den är.
   useEffect(() => {
@@ -260,10 +341,14 @@ function City({ pins, shown, current, narrow, ute, onHover, onOpen, onLive }) {
         if (!img.complete || !img.naturalWidth) {
           await new Promise((res, rej) => { img.addEventListener("load", res, { once: true }); img.addEventListener("error", rej, { once: true }); });
         }
+        // Bilderna hämtas i den storlek som scenen behöver. Teckningen i sidan kan vara mindre än så (i mobilen är den
+        // det, för att sidan ska bli klar snabbt), och kameran zoomar, så den levande staden får en skarpare teckning.
         const need = scene.current.getBoundingClientRect().width * Math.min(window.devicePixelRatio || 1, 2);
-        const [photo, depth] = await Promise.all([loadImage(`${IMG}stad-foto-${need > 1900 ? 2000 : need > 1250 ? 1600 : 1000}.webp`), loadImage(IMG + "stad-djup.webp")]);
+        const sz = need > 1900 ? 2000 : need > 1250 ? 1600 : 1000;
+        const [photo, depth, skarp] = await Promise.all([loadImage(`${IMG}stad-foto-${sz}.webp`), loadImage(IMG + "stad-djup.webp"),
+          (img.currentSrc || "").includes(`-${sz}.webp`) ? img : loadImage(`${IMG}stad-linje-${sz}.webp`).catch(() => img)]);
         if (dead) return;
-        made = createCity({ canvas: cv.current, media: media.current, scene: scene.current, ink: img, photo, depth, onFrame: place });
+        made = createCity({ canvas: cv.current, media: media.current, scene: scene.current, ink: skarp, photo, depth, onFrame: place });
         if (!made) return;
         city.current = made;
         setLive(true);
@@ -285,14 +370,17 @@ function City({ pins, shown, current, narrow, ute, onHover, onOpen, onLive }) {
     if (!c) return;
     placed.current = pins.map((p) => ({ id: p.id, u: p.at[0], v: p.at[1], k: -(c.depthAt(p.at[0], p.at[1]) - FOCUS) }));
     const big = LENS.on * (narrow ? 1.25 : 1);
-    for (let i = 0; i < PINS.length; i++) {
-      const p = pins[i];
-      if (p) c.lens(i, p.at[0], p.at[1], p.id === shown ? big : LENS.idle, 1);
-      else c.lens(i, 0.5, 0.5, 0, 0);
-    }
-    // Kameran flyger sakta mot stadsdelen som visas, en bit på vägen, och zoomar in lite.
     const cur = pins.find((p) => p.id === shown);
-    if (on && cur) c.fly(0.5 + (cur.at[0] - 0.5) * FLY.dragX, 0.5 + (cur.at[1] - 0.5) * FLY.dragY, narrow ? FLY.zoomNarrow : FLY.zoom);
+    const L = lins.current;
+    if ((cur ? cur.id : null) !== L.id) {
+      if (L.id) c.lens(L.i, L.u, L.v, LENS.idle, 1); // den gamla tonar bort där den står
+      if (cur) { L.i = 1 - L.i; L.u = cur.at[0]; L.v = cur.at[1]; }
+      L.id = cur ? cur.id : null;
+    }
+    if (cur) c.lens(L.i, L.u, L.v, big, 1);
+    // Kameran flyger sakta mot nålen som visas och zoomar in lite. På datorn en bit på vägen, i mobilen hela vägen.
+    if (on && cur && narrow) c.fly(cur.at[0], 0.5 + (cur.at[1] - 0.5) * FLY.dragYNarrow, FLY.zoomNarrow);
+    else if (on && cur) c.fly(0.5 + (cur.at[0] - 0.5) * FLY.dragX, 0.5 + (cur.at[1] - 0.5) * FLY.dragY, FLY.zoom);
     else c.fly(0.5, 0.5, 1);
     if (!on) c.snap();
   }, [live, pins, shown, narrow, on]);
@@ -778,7 +866,10 @@ function Hero({ homes, filters, prof, onSearch, still, setStill, onOpen }) {
   const seen = useInView(cardRef, { amount: 0.3 });
   const narrow = useNarrow();
   const tour = useMemo(() => (__RITAD__ ? tur(homes, plats, hoppkostnad) : []), [homes]);
-  const pins = useMemo(() => (__RITAD__ ? [] : spots(homes, narrow)), [homes, narrow]);
+  const [colour, setColour] = useState(false); // staden ritas med färg (kräver WebGL)
+  // Nålarna i teckningen. I mobilen syns bara mitten av teckningen när kameran står still (utan WebGL eller med pausade
+  // rörelser), och då visas bara nålarna där.
+  const pins = useMemo(() => (__RITAD__ ? [] : platser(homes, narrow && !(colour && on))), [homes, narrow, colour, on]);
   // Flygkartan (bara när sajten är byggd med den): hjälten börjar med flygbilden över centrum, och när kartan har laddat
   // i bakgrunden tar flygturen över hela staden vid. Går kartan inte att visa ligger flygbilden kvar som förut.
   const [flygPa, setFlygPa] = useState(false);      // kartan laddas
@@ -794,7 +885,6 @@ function Hero({ homes, filters, prof, onSearch, still, setStill, onOpen }) {
   const [hover, setHover] = useState(null);   // nålen man pekar på eller har fokus på
   const [hold, setHold] = useState(false);    // pekar på kortet
   const [busy, setBusy] = useState(false);    // är i sökfältet
-  const [colour, setColour] = useState(false); // staden ritas med färg (kräver WebGL)
   const [visad, setVisad] = useState(null);    // lägenheten vars nål står i bild i den ritade staden
   const [utan, setUtan] = useState(false);     // den ritade staden går inte att visa här
   const onUtan = useCallback(() => setUtan(true), []);
@@ -803,7 +893,7 @@ function Hero({ homes, filters, prof, onSearch, still, setStill, onOpen }) {
   const [trott, setTrott] = useState(false);        // kartan dröjer
   const stilla = __FLYG__ && fas === "intro" && !flygDod && !trott;
   const [k, setK] = useFeed(on && seen && !hover && !hold && !busy && !stilla && (!__RITAD__ || colour || utan), feed.length,
-    (__RITAD__ && !utan) || flyger ? (i) => (feed[i] || {}).pin === visad : null, flyger ? (i) => !redo.current || redo.current(i) : null);
+    (__RITAD__ && !utan) || flyger || (!__RITAD__ && colour) ? (i) => (feed[i] || {}).pin === visad : null, flyger ? (i) => !redo.current || redo.current(i) : null);
   const onKarta = useCallback((fn) => setTacker(() => fn), []);
   const lage = useRef(null);                        // frågar kartan om läget, för felsökningsraden
   const [flygFel, setFlygFel] = useState("");       // varför kartan inte visas
@@ -865,7 +955,7 @@ function Hero({ homes, filters, prof, onSearch, still, setStill, onOpen }) {
           onVisad={setVisad} onKarta={onKarta} onUtan={flygUtan} redo={redo} lage={lage} />}
         {__RITAD__
           ? <Stad tour={tour} k={k} narrow={narrow} onOpen={onOpen} onLive={setColour} onHold={setHold} onVisad={setVisad} onUtan={onUtan} />
-          : fas !== "flyg" && <City pins={flyger ? [] : pins} shown={flyger ? null : shown} current={flyger ? null : curH} narrow={narrow} ute={flyger} onHover={onHover} onOpen={onOpen} onLive={setColour} />}
+          : fas !== "flyg" && <City pins={flyger ? [] : pins} shown={flyger ? null : shown} current={flyger ? null : curH} narrow={narrow} ute={flyger} onHover={onHover} onOpen={onOpen} onLive={setColour} onVisad={setVisad} />}
         <div className="hero-foot">
           <button type="button" className="still-btn" onClick={() => setStill(!still)}>
             {still ? <Play size={18} /> : <Pause size={18} />}

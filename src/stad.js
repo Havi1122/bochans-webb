@@ -154,10 +154,22 @@ export function createCity({ canvas, media, scene, ink, photo, depth, onFrame })
   const L = Array.from({ length: LENSES }, () => ({ u: 0.5, v: 0.5, r: 0, a: 0, tu: 0.5, tv: 0.5, tr: 0, ta: 0, follow: false }));
   const flat = new Float32Array(LENSES * 4);
   const st = { orbit: 0, orbitTo: 0, tx: 0, ty: 0, txTo: 0, tyTo: 0, sc: 0, scTo: 0, cu: 0.5, cv: 0.5, z: 1, cuTo: 0.5, cvTo: 0.5, zTo: 1 };
-  let box = { x: 0, y: 0, w: 1, h: 1 };
+  let box = { x: 0, y: 0, w: 1, h: 1, mw: 0, mh: 0, top: 0 };
+  let mal = null; // dit kameran ska, som det begärdes (före gränserna nedan)
+  const foot = media.parentElement && media.parentElement.querySelector(".hero-foot"); // raden längst ner i hjälten
   let topPx = 0; // var texten ovanför staden slutar, räknat från ritytans överkant
   let dpr = 1, raf = 0, last = 0, drawn = 0, t = 0, seen = true, dead = false;
   let slow = false, probe = 0, probeMs = 0, dirty = true;
+
+  // Kameran får gå så långt att bilden fortfarande täcker allt av scenen som syns i hjälten. I mobilen är scenen bredare
+  // än skärmen, och då kan kameran glida i sidled över hela teckningen. I höjdled håller den sig inom scenen som förut,
+  // utom upptill: överkanten är himmel, så där får den gå en bit utanför, och det som syns där är bara vitt.
+  const aim = () => {
+    const [u, v, z] = mal;
+    const x0 = box.mw ? Math.max(0, -box.x / box.w) : 0, x1 = box.mw ? Math.min(1, (box.mw - box.x) / box.w) : 1;
+    const lag = (a, b, t, luft = 0) => { const lo = (0.5 - a) / z - luft, hi = 1 - (b - 0.5) / z; return lo > hi ? (lo + hi) / 2 : Math.max(lo, Math.min(hi, t)); };
+    st.zTo = z; st.cuTo = lag(x0, x1, u); st.cvTo = lag(0, 1, v, 0.06);
+  };
 
   const measure = () => {
     const m = media.getBoundingClientRect();
@@ -172,10 +184,14 @@ export function createCity({ canvas, media, scene, ink, photo, depth, onFrame })
       canvas.width = w;
       canvas.height = h;
     }
-    box = { x: s.left - m.left, y: s.top - m.top, w: s.width, h: s.height };
     const copy = media.parentElement && media.parentElement.querySelector(".hero-copy");
     topPx = copy ? Math.max(0, copy.getBoundingClientRect().bottom - m.top) : 0;
+    // scenens ruta i hjälten, hjältens storlek, var texten ovanför slutar och var raden längst ner står (för nålarna)
+    const f = foot && foot.getBoundingClientRect();
+    box = { x: s.left - m.left, y: s.top - m.top, w: s.width, h: s.height, mw: m.width, mh: m.height, top: topPx,
+      foot: f && f.width ? { x0: f.left - m.left, x1: f.right - m.left, y0: f.top - m.top } : null };
     dirty = true; // ny storlek tömmer ritytan, så nästa bild måste ritas
+    if (mal) aim(); // det som syns av scenen kan ha ändrats, och med det hur långt kameran får gå
   };
 
   const draw = () => {
@@ -250,6 +266,7 @@ export function createCity({ canvas, media, scene, ink, photo, depth, onFrame })
   const ro = new ResizeObserver(() => { measure(); kick(); });
   ro.observe(media);
   ro.observe(scene);
+  if (foot) ro.observe(foot);
   const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; kick(); }, { rootMargin: "80px" });
   io.observe(media);
   const onVis = () => kick();
@@ -276,11 +293,8 @@ export function createCity({ canvas, media, scene, ink, photo, depth, onFrame })
     orbit(on) { st.orbitTo = on ? 1 : 0; kick(); },
     tilt(x, y) { st.txTo = x; st.tyTo = y; kick(); },
     scroll(y) { st.scTo = y; kick(); },
-    // flyg mot ett ställe i staden (andelar av stadsbilden) med en viss zoom. Mittpunkten hålls så att bilden täcker hela ytan.
-    fly(u, v, z = 1) {
-      const h = 0.5 / z;
-      st.zTo = z; st.cuTo = Math.max(h, Math.min(1 - h, u)); st.cvTo = Math.max(h, Math.min(1 - h, v)); kick();
-    },
+    // flyg mot ett ställe i staden (andelar av stadsbilden) med en viss zoom
+    fly(u, v, z = 1) { mal = [u, v, z]; aim(); kick(); },
     // ett ställe på skärmen (andelar av stadsbildens ruta) till ett ställe i stadsbilden, med kamerans läge just nu
     toImage(su, sv) { return [st.cu + (su - 0.5) / st.z, st.cv + (sv - 0.5) / st.z]; },
     // hoppa direkt till målet, utan mjuk övergång (för den som bett om mindre rörelse)
