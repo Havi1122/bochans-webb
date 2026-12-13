@@ -129,7 +129,23 @@ const siteFonts = FONTS.map(([fam, pkg, w]) => {
 }).join("\n");
 const preload = FONTS.filter((f) => f[3])
   .map(([, pkg, w]) => `<link rel="preload" href="/fonts/${pkg}-${w}.woff2" as="font" type="font/woff2" crossorigin>\n`).join("");
-const siteHtml = page({ meta: START, body: `<div id="root">${ut.start}</div>`, preload, fonts: siteFonts, script: { body: `<script>${safeJs}</script>\n` } });
+// Startsidan börjar alltid högst upp när man går in på den eller laddar om den. Annars hoppar webbläsaren tillbaka dit man
+// var, eller till ett ställe som står kvar i adressen (#lediga, #meny), och stannar dessutom ofta en bit ifrån eftersom
+// sidan scrollar mjukt och sidan hinner ändra sig under tiden. Därför:
+// - webbläsaren får inte själv hoppa tillbaka dit man var (scrollRestoration),
+// - en länk hit från en annan sida till ett ställe på sidan (/#lediga) går dit direkt, utan mjuk scroll, och sedan tas
+//   #lediga bort ur adressen, så att sidan börjar högst upp om man laddar om,
+// - laddar man om en adress som ändå har kvar ett sådant ställe börjar sidan högst upp.
+// #annons-… står kvar, för den öppnar annonsen. Skriptet ligger först i sidan, så att det hinner före webbläsaren, och
+// gör om det en gång när sidan har laddat klart, eftersom den kan ha ändrat sig. Har man själv börjat scrolla rörs den inte.
+const TOPP = `<script>(function(){try{var H=history,D=document.documentElement,
+n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0],h=location.hash,mal=null,egen=false;
+if("scrollRestoration" in H)H.scrollRestoration="manual";
+if(h&&!/^#annons-/.test(h)){if(!n||n.type!=="reload")mal=decodeURIComponent(h.slice(1));H.replaceState(H.state,"",location.pathname+location.search)}
+["wheel","touchstart","keydown","pointerdown"].forEach(function(t){addEventListener(t,function(){egen=true},{passive:true,capture:true})});
+var dit=function(){if(egen)return;var el=mal&&document.getElementById(mal);D.style.scrollBehavior="auto";if(el)el.scrollIntoView({block:"start"});else if(window.scrollY)window.scrollTo(0,0);D.style.scrollBehavior=""};
+document.addEventListener("DOMContentLoaded",dit);addEventListener("load",function(){dit();setTimeout(dit,80)})}catch(e){}})()</script>\n`;
+const siteHtml = page({ meta: START, body: `<div id="root">${ut.start}</div>`, preload, fonts: siteFonts, script: { head: TOPP, body: `<script>${safeJs}</script>\n` } });
 // Startsidan får inte peka på någon egen skriptfil (strukturerad data i <script type="application/ld+json"> är inget skript).
 if (/<script\b[^>]*\bsrc=/i.test(siteHtml)) throw new Error("Startsidan får inte peka på en egen skriptfil, se kommentaren ovan.");
 writeFileSync("site/index.html", siteHtml);
@@ -155,7 +171,7 @@ if (PROV) {
   const p = await bygg(PROV, "-prov");
   mkdirSync("site/prov", { recursive: true });
   writeFileSync("site/prov/index.html", page({ meta: { ...START, path: "prov/", title: "Prov: " + START.title, robots: "noindex" }, body: `<div id="root">${p.ut.start}</div>`, preload, fonts: siteFonts,
-    script: { body: `<script>${p.js.replace(/<\/script/gi, "<\\/script").replace(/<!--/g, "<\\!--")}</script>\n` } }));
+    script: { head: TOPP, body: `<script>${p.js.replace(/<\/script/gi, "<\\/script").replace(/<!--/g, "<\\!--")}</script>\n` } }));
 }
 
 // Kartvyn: skriptet laddas först när någon väljer kartan, och underlaget hämtas ruta för ruta.

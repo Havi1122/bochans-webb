@@ -1828,6 +1828,23 @@ export default function App() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+  // Länkar till ett ställe på sidan (#lediga, #meny och de andra) scrollar dit utan att ställa det i adressen. Då börjar
+  // sidan högst upp igen om man laddar om, och Tillbaka tar en till förra sidan i stället för att stega runt på den här.
+  // Med tangentbordet följer fokus med dit, som med en vanlig länk.
+  useEffect(() => {
+    const klick = (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = e.target.closest && e.target.closest('a[href^="#"]');
+      const id = a ? decodeURIComponent(a.getAttribute("href").slice(1)) : "";
+      const el = id && !id.startsWith("annons-") && document.getElementById(id);
+      if (!el) return;
+      e.preventDefault();
+      el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      if (e.detail === 0) { if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1"); el.focus({ preventScroll: true }); }
+    };
+    document.addEventListener("click", klick);
+    return () => document.removeEventListener("click", klick);
+  }, [reduce]);
   const onSearch = (f, p) => {
     setFilters({ ...filters, ...f });
     setBara(false); setNya(false);

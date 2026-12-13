@@ -90,14 +90,18 @@ Utan `SUPABASE_PROJECT_REF` visar sajten att bevakningen öppnar snart, och utsk
 **Återställa till versionen före lanseringen**
 
 Sajten som den såg ut innan kartvyn, bevakningen och de nya sidorna lades ut (13 december 2026) finns sparad i grenen
-`kopia-fore-lansering`. Grenen `lansering` slutar där lanseringen slutar och ska inte ändras. Säkraste sättet tillbaka
-är att ångra lanseringens ändringar med en ny version, så att annonserna som har hämtats sedan dess blir kvar:
+`kopia-fore-lansering`. Säkraste sättet tillbaka är att lägga tillbaka allt utom mappen `data` som en ny version. Då blir
+annonserna som har hämtats sedan dess kvar, och det spelar ingen roll att nya annonser har hämtats mellan ändringarna:
 
     git fetch origin
-    git revert --no-edit origin/kopia-fore-lansering..origin/lansering
+    git checkout main
+    git pull
+    git restore --source=origin/kopia-fore-lansering --staged --worktree -- . ':(exclude)data'
+    git commit -m "Tillbaka till versionen före lanseringen"
     git push origin main
 
-Publiceringen startar av sig själv när main ändras.
+Filer som har tillkommit sedan dess tas bort, och resten blir som i kopian. Publiceringen startar av sig själv när main
+ändras.
 
 **Övrigt**
 

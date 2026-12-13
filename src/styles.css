@@ -173,7 +173,7 @@ legend{padding:0;font-weight:600;font-size:14px}
 .switch input:focus-visible+.sw-track{outline:3px solid var(--ink);outline-offset:2px}
 .picks{display:flex;flex-wrap:wrap;gap:8px}
 @media (max-width:760px){.picks{flex-wrap:nowrap;width:100%;overflow-x:auto;scrollbar-width:none}.picks::-webkit-scrollbar{display:none}.picks .sort{flex:none}}
-.sort{display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.sort{position:relative;display:inline-flex;align-items:center;gap:8px;font-size:15px}
 .sort select{-webkit-appearance:none;appearance:none;min-height:44px;padding:0 36px 0 16px;border:1px solid var(--line);border-radius:999px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23121212' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;font-size:15px;cursor:pointer}
 .prof-panel{overflow:hidden}
 .prof-in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px;padding:22px 0 26px;border-bottom:1px solid var(--line)}
