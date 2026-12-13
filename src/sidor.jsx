@@ -21,7 +21,7 @@ function Sida({ here, stig = [], h1, ingress, children }) {
   return (
     <>
       <Header hem="/" here={here} />
-      <main className="doc">
+      <main className="doc" id="innehall">
         <div className="doc-in">
           <nav className="stig" aria-label="Du är här">
             <a href="/">Start</a>

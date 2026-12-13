@@ -8,14 +8,19 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
+/* Samma typsnitt, färger och knapp som resten av sajten (src/styles.css). Sidan är en egen fil och har därför sina egna regler. */
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/inter-tight-600.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/inter-400.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/inter-600.woff2) format("woff2")}
 html,body{height:100%;margin:0}
-body{display:grid;place-items:center;background:#FBFAF8;color:#948D82;font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body{display:grid;place-items:center;background:#fff;color:#121212;font:17px/1.55 "Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 main{display:grid;justify-items:center;gap:14px;padding:24px;text-align:center}
-img{width:72px;height:72px}
-h1{margin:6px 0 0;font-size:clamp(28px,6vw,40px);line-height:1.1;letter-spacing:-.03em}
-p{margin:0;color:#55524C}
-a{margin-top:8px;display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:#948D82;color:#fff;text-decoration:none;font-weight:600}
-a:focus-visible{outline:3px solid #948D82;outline-offset:3px}
+img{width:64px;height:64px}
+h1{margin:10px 0 0;font:600 clamp(30px,6vw,44px)/1.06 "Inter Tight","Inter",ui-sans-serif,system-ui,sans-serif;letter-spacing:-.035em;text-wrap:balance}
+p{margin:0;max-width:36ch;color:#55524C;text-wrap:pretty}
+a{margin-top:10px;display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:999px;background:#121212;color:#fff;font-size:16px;font-weight:600;text-decoration:none;transition:background-color .2s}
+a:hover{background:#2e2c29}
+a:focus-visible{outline:3px solid #121212;outline-offset:3px}
 </style>
 </head>
 <body>

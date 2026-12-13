@@ -5,7 +5,7 @@
    COLOUR a monochrome interface (white, warm greys, near-black) with one accent, a muted sage green (--acc, set from src/sajt.mjs when building): the logo dot, the pins, the listing's house and "Du kvalar in". It marks what is free and what you can get, nothing else
    TYPE Inter Tight 600 for headings, Inter for everything else (the UI/UX Pro Max Minimal Swiss pairing)
    LAYOUT laptop: title, sub and a pill search bar on white, the city beginning right under them, a listing card floating top right; then a 3-column grid; phone: stacked, 1 column */
-:root{color-scheme:light;--c0:#FAFAF9;--c1:#F3F3F0;--c2:#EBEAE6;--c3:#E2DED7;--c4:#CFCAC1;--c5:#B7B1A6;--c6:#948D82;--ink:#121212;--ink2:#55524C;--line:#E6E3DE;--bad:#A4161A;--acc:#86E3B4;--acc2:#41CA85;--fd:"Inter Tight","Inter",ui-sans-serif,system-ui,sans-serif;--ft:"Inter",ui-sans-serif,system-ui,sans-serif}
+:root{color-scheme:light;--c0:#FAFAF9;--c1:#F3F3F0;--c2:#EBEAE6;--c3:#E2DED7;--c4:#CFCAC1;--c5:#B7B1A6;--c6:#948D82;--ink:#121212;--ink2:#55524C;--ink3:#726E67;--line:#E6E3DE;--bad:#A4161A;--acc:#86E3B4;--acc2:#41CA85;--fd:"Inter Tight","Inter",ui-sans-serif,system-ui,sans-serif;--ft:"Inter",ui-sans-serif,system-ui,sans-serif}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
@@ -114,8 +114,8 @@ legend{padding:0;font-weight:600;font-size:14px}
 .s-in{display:flex;align-items:center;gap:8px;color:var(--ink2)}
 .s-field input,.s-field select{width:100%;min-height:26px;padding:0;border:0;background:transparent;font-size:16px;color:var(--ink);outline:none}
 .s-field select{-webkit-appearance:none;appearance:none;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23121212' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right center;padding-right:22px}
-.s-field input::placeholder{color:#8A857D}
-.s-field:focus-within{background:var(--c1);border-radius:999px}
+.s-field input::placeholder{color:var(--ink3)}
+.s-field:focus-within{background:var(--c1);border-radius:999px;box-shadow:inset 0 0 0 2px var(--ink)}
 .s-btn{flex:none;margin-left:8px;min-height:58px;padding:0 26px}
 .float{position:absolute;z-index:2;right:0;top:clamp(24px,4.4vw,56px);width:330px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:12px;background:#fff;border-radius:20px;box-shadow:0 0 0 1px var(--line),0 22px 44px -26px rgba(30,25,20,.45)}
 .float-ph{width:96px;height:96px;border-radius:14px}
@@ -128,23 +128,28 @@ legend{padding:0;font-weight:600;font-size:14px}
 .hero-foot{position:absolute;z-index:2;left:0;bottom:24px;display:flex;align-items:center;gap:10px}
 .still-btn{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line),0 8px 20px -10px rgba(0,0,0,.35);cursor:pointer}
 .hero-note{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.9);font-size:13px;line-height:1.35;color:var(--ink2)}
+.hero-note span{display:inline-block}
 .hero-kalla{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.9);font-size:12px;line-height:1.35;color:var(--ink2);text-decoration:none}
 .hero-kalla:hover{color:var(--ink);text-decoration:underline}
 .hero-diag{margin:10px 0 0;font:11px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink2);overflow-wrap:anywhere}
 @media (max-width:980px){.float{display:none}}
-@media (max-width:760px){
-  .hero-card{--sw:190vw;--sx:-36vw;--sdrop:-14%;min-height:0;padding-bottom:340px}
-  .hero-shade{background:linear-gradient(0deg,#fff 0,#fff 52px,rgba(255,255,255,0) 100px)}
-  .hero-copy{padding:16px 0 0}
-  .pin-l{height:30px;padding:0 10px;font-size:13px}
+/* Sökrutan staplas redan på surfplattan: i en rad får fälten inte plats med sina exempeltexter under 860 px. */
+@media (max-width:860px){
   .search{display:grid;grid-template-columns:3fr 2fr;border-radius:20px;padding:6px}
-  .hero-free{padding:0;background:none}
   .s-area,.s-btn{grid-column:1 / -1}
   .s-field{min-height:0;padding:10px 14px;border-right:0;border-bottom:1px solid var(--line)}
   .s-field:nth-child(2){border-right:1px solid var(--line)}
   .s-field:focus-within{border-radius:14px}
   .s-area{padding-left:14px}
   .s-btn{margin:6px 0 0;min-height:52px}
+}
+@media (max-width:350px){.search{grid-template-columns:1.7fr 1fr}.s-in{gap:6px}}
+@media (max-width:760px){
+  .hero-card{--sw:190vw;--sx:-36vw;--sdrop:-14%;min-height:0;padding-bottom:340px}
+  .hero-shade{background:linear-gradient(0deg,#fff 0,#fff 52px,rgba(255,255,255,0) 100px)}
+  .hero-copy{padding:16px 0 0}
+  .pin-l{height:30px;padding:0 10px;font-size:13px}
+  .hero-free{padding:0;background:none}
   .hero-foot{right:0;bottom:4px;flex-direction:row-reverse;justify-content:space-between}
   .hero-note{padding:0;background:none;font-size:13px}
   .hero-kalla{padding:0;background:none;font-size:11px}
@@ -157,7 +162,8 @@ legend{padding:0;font-weight:600;font-size:14px}
 .chips-row{display:flex;gap:8px;margin-top:20px;padding-bottom:4px;overflow-x:auto;scrollbar-width:none}
 .chips-row::-webkit-scrollbar{display:none}
 .chips-row button{flex:none;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:14px;font-weight:500;cursor:pointer;transition:background-color .2s,border-color .2s}
-.chips-row button:hover{border-color:var(--ink)}
+/* Bara där det går att peka: på pekskärm sitter :hover kvar efter ett tryck, och då ser en knapp som nyss släpptes halvt vald ut. */
+@media (hover:hover){.chips-row button:hover,.presets button:hover,.pick-btn:hover,.lik:hover{border-color:var(--ink)}}
 .chips-row button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:16px;padding-block:10px;border-block:1px solid var(--line)}
 .prof-btn{flex:1 1 380px;display:flex;align-items:center;gap:12px;min-height:48px;padding:0;border:0;background:none;font-size:15px;text-align:left;cursor:pointer}
@@ -166,9 +172,9 @@ legend{padding:0;font-weight:600;font-size:14px}
 .prof-edit{flex:none;margin-left:4px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .switch{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:15px;font-weight:500;cursor:pointer}
 .switch input{position:absolute;width:1px;height:1px;opacity:0}
-.sw-track{position:relative;flex:none;width:44px;height:26px;border-radius:999px;background:var(--c4);transition:background-color .2s}
+.sw-track{position:relative;flex:none;width:44px;height:26px;border-radius:999px;background:var(--c4);box-shadow:inset 0 0 0 1.5px var(--c6);transition:background-color .2s,box-shadow .2s}
 .sw-track span{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
-.switch input:checked+.sw-track{background:var(--acc)}
+.switch input:checked+.sw-track{background:var(--acc);box-shadow:inset 0 0 0 1.5px var(--ink)}
 .switch input:checked+.sw-track span{transform:translateX(18px);background:var(--ink)}
 .switch input:focus-visible+.sw-track{outline:3px solid var(--ink);outline-offset:2px}
 .picks{display:flex;flex-wrap:wrap;gap:8px}
@@ -180,7 +186,6 @@ legend{padding:0;font-weight:600;font-size:14px}
 @media (max-width:860px){.prof-in{grid-template-columns:minmax(0,1fr)}}
 .presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .presets button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:14px;font-weight:500;cursor:pointer;transition:border-color .2s,background-color .2s}
-.presets button:hover{border-color:var(--ink)}
 .presets button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .ctrl-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px}
 .ctrl-head label{font-size:14px;font-weight:600}
@@ -192,8 +197,8 @@ legend{padding:0;font-weight:600;font-size:14px}
 .range::-moz-range-progress{height:6px;border-radius:999px;background:var(--ink)}
 .range::-moz-range-thumb{width:20px;height:20px;border:3px solid var(--ink);border-radius:50%;background:#fff}
 .range:focus-visible{outline:none}
-.range:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 5px var(--c3)}
-.range:focus-visible::-moz-range-thumb{box-shadow:0 0 0 5px var(--c3)}
+.range:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
+.range:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
 .range-ends{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2)}
 .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:10px;padding:4px;background:var(--c1);border-radius:999px}
 .seg-2{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 6px}
@@ -209,12 +214,12 @@ legend{padding:0;font-weight:600;font-size:14px}
 .lc-link::after{content:"";position:absolute;inset:0;z-index:1;border-radius:18px}
 .lc-link:focus-visible{outline:none}
 .lc-link:focus-visible::after{outline:3px solid var(--ink);outline-offset:4px}
-.lcard:hover .lc-link{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+@media (hover:hover){.lcard:hover .lc-link{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}}
 .lc-badges,.heart{z-index:2}
 .float .lc-link::after{border-radius:20px}
 .lc-img{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:18px;background:var(--c1)}
 .lc-img>img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.22,1,.36,1)}
-.lcard:hover .lc-img>img{transform:scale(1.035)}
+@media (hover:hover){.lcard:hover .lc-img>img{transform:scale(1.035)}}
 .lcard.is-nej .lc-img>img{filter:grayscale(.55);opacity:.85}
 .lc-badges{position:absolute;left:12px;top:12px;display:flex;flex-wrap:wrap;gap:6px}
 .lc-badges>span:first-child{display:inline-flex}
@@ -229,14 +234,22 @@ legend{padding:0;font-weight:600;font-size:14px}
 .empty-state{display:grid;justify-items:start;gap:8px;margin-top:28px;padding:28px;background:var(--c1);border-radius:20px}
 .empty-state p{color:var(--ink2)}
 .more{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 20px;margin-top:36px}
-.sample{margin-top:18px;text-align:center}
+.sample{max-width:78ch;margin:18px auto 0;text-align:center}
+.sample-l{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;margin-top:2px}
+.sample-l a{display:inline-flex;align-items:center;min-height:36px}
 
 /* annonsvyn */
 .lv-wrap{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:24px}
 .lv-back{position:absolute;inset:0;background:rgba(18,18,18,.58);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .lv{position:relative;width:min(820px,100%);max-height:min(940px,calc(100dvh - 48px));overflow-y:auto;overscroll-behavior:contain;background:#fff;border-radius:24px;box-shadow:0 40px 90px -30px rgba(0,0,0,.55);outline:none}
-.lv-bar{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;gap:8px;height:72px;margin-bottom:-72px;padding:14px;pointer-events:none}
+.lv-bar{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:8px;height:72px;margin-bottom:-72px;padding:14px;pointer-events:none;transition:background-color .2s,box-shadow .2s}
 .lv-bar-r{display:flex;gap:8px}
+/* När texten har scrollat upp under knapparna får raden en botten, så att knapparna inte ligger ovanpå texten. */
+.lv-bar.is-under{pointer-events:auto;background:rgba(255,255,255,.96);box-shadow:0 1px 0 var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.lv-bar-t{flex:1;padding-left:6px;overflow:hidden;font:600 16px/1.2 var(--fd);letter-spacing:-.01em;text-overflow:ellipsis;white-space:nowrap;opacity:0;transition:opacity .2s}
+.lv-bar.is-under .lv-bar-t{opacity:1}
+.lv-bar.is-under .lv-ic{background:var(--c1);box-shadow:none}
+.lv-bar.is-under .lv-ic:hover{background:var(--c2)}
 .lv-ic{pointer-events:auto;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.96);color:var(--ink);box-shadow:0 6px 18px -8px rgba(0,0,0,.45);cursor:pointer}
 .lv-ic:hover{background:#fff}
 .lv-ic.on{color:#C2412D}
@@ -331,12 +344,13 @@ legend{padding:0;font-weight:600;font-size:14px}
 
 /* värdar */
 .listing{display:grid;gap:16px;width:100%;max-width:520px;justify-self:center;padding:clamp(14px,2vw,20px);background:#fff;border-radius:22px}
+@media (min-width:861px){.listing{max-width:none}}
 .listing h3{margin-top:10px;font-size:20px}
 .meta{margin-top:2px;font-size:14px;color:var(--ink2)}
 .reqs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
 .reqs div{padding:12px 14px;background:var(--c1);border-radius:14px}
 .reqs dt{font-size:13px;color:var(--ink2)}
-.reqs dd{margin:2px 0 0;font-weight:600;white-space:nowrap}
+.reqs dd{margin:2px 0 0;font-weight:600;text-wrap:balance}
 .listing-btn{justify-self:start;cursor:default;pointer-events:none}
 .listing-tag{position:absolute;left:12px;top:12px}
 .cta-vard{margin-top:32px}
@@ -354,7 +368,7 @@ legend{padding:0;font-weight:600;font-size:14px}
 .field:focus-within{box-shadow:0 0 0 4px var(--c3)}
 .field.is-bad{border-color:var(--bad)}
 .field input{flex:1;min-width:0;height:48px;padding:0 14px;border:0;background:transparent;font-size:16px;outline:none}
-.field input::placeholder{color:#8A857D}
+.field input::placeholder{color:var(--ink3)}
 .err{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--bad)}
 .err svg{flex:none}
 .done{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start;padding:18px;background:#fff;border-radius:18px}
@@ -377,15 +391,21 @@ legend{padding:0;font-weight:600;font-size:14px}
 .foot-brand p{margin-top:14px;max-width:34ch;color:#CFCAC1}
 .foot nav{display:grid;gap:2px}
 .foot nav b{margin-bottom:6px;font-size:14px;color:#9C968D;font-weight:500}
-.foot nav a{display:flex;align-items:center;min-height:40px;font-size:15px;text-decoration:none}
+.foot nav a{display:flex;align-items:center;min-height:44px;padding-block:9px;font-size:15px;line-height:1.35;text-decoration:none}
 .foot nav a:hover{text-decoration:underline;text-underline-offset:3px}
 .foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);font-size:13px;color:#B7B1A6}
 @media (max-width:760px){.foot-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.foot-brand{grid-column:1/-1}}
 
 /* mobilens knapp för bevakning */
-.dock{position:fixed;z-index:45;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:12px;padding:7px 7px 7px 18px;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:0 12px 30px -16px rgba(30,25,20,.55)}
-.dock span{flex:1;font-size:14px;font-weight:600}
+.dock{position:fixed;z-index:45;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;padding:7px 7px 7px 18px;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:0 12px 30px -16px rgba(30,25,20,.55)}
+.dock span{flex:1;font-size:14px;font-weight:600;white-space:nowrap}
 @media (min-width:761px){.dock{display:none}}
+/* I mobilen har startsidan knappen i raden längst ner, så sidhuvudet behöver inte samma knapp en gång till.
+   Sidfoten får luft under sig, så att raden inte täcker dess sista rader. */
+@media (max-width:760px){
+  .shell .hdr .btn{display:none}
+  .shell .foot{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+}
 
 /* rörelse */
 .w{display:inline-block;animation:rise .8s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i) * 60ms + 60ms)}
@@ -401,8 +421,23 @@ legend{padding:0;font-weight:600;font-size:14px}
 }
 
 /* ---------- tillägg för riktiga annonser ---------- */
-.hdr-meny{display:none;align-items:center;min-height:44px;padding:0 4px;font-size:15px;font-weight:500;color:var(--ink);text-underline-offset:3px}
-@media (max-width:960px){.hdr-meny{display:inline-flex}.hdr-in{gap:12px}}
+/* Menyn på smala skärmar: fälls ut under sidhuvudet. Den är en <details>, så den fungerar även på undersidorna, som saknar skript. */
+.hdr-meny{display:none}
+@media (max-width:960px){.hdr-meny{display:block}.hdr-in{gap:12px}}
+.hdr-meny summary{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-size:15px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:3px;list-style:none;cursor:pointer;-webkit-user-select:none;user-select:none}
+.hdr-meny summary::-webkit-details-marker{display:none}
+.hdr-meny .m-s,.hdr-meny[open] .m-o{display:none}
+.hdr-meny[open] .m-s{display:inline}
+.hdr:has(.hdr-meny[open]){background:#fff;border-bottom-color:var(--line)}
+.meny-panel{position:absolute;top:100%;left:0;right:0;display:grid;max-height:calc(100dvh - 68px);padding:4px max(5vw,16px) 12px;overflow-y:auto;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 26px 40px -30px rgba(30,25,20,.5);animation:meny .22s cubic-bezier(.22,1,.36,1) both}
+.meny-panel a{display:flex;align-items:center;min-height:52px;border-top:1px solid var(--line);font-size:17px;font-weight:500;color:var(--ink);text-decoration:none}
+.meny-panel a:first-child{border-top:0}
+.meny-panel a[aria-current]{font-weight:600}
+@keyframes meny{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.meny-panel{animation:none}}
+/* Genvägen förbi menyn, för den som går med tangentbordet. Syns först när den får fokus. */
+.skip{position:absolute;left:max(5vw,16px);top:12px;z-index:2;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;font-size:15px;font-weight:600;text-decoration:none;transform:translateY(-200%)}
+.skip:focus{transform:none}
 .nav a[aria-current]{background:var(--c1)}
 .lc-img::after,.float-ph::after,.ph-xl::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--line);pointer-events:none}
 .gal-map{margin:0}
@@ -416,15 +451,18 @@ legend{padding:0;font-weight:600;font-size:14px}
 .doc{padding:clamp(28px,5vw,64px) max(5vw,16px) clamp(56px,8vw,112px)}
 .doc-in{max-width:760px;margin-inline:auto}
 .stig{display:flex;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--ink2)}
-.stig a{color:inherit;text-underline-offset:3px}
+.stig a{margin-block:-9px;padding-block:9px;color:inherit;text-underline-offset:3px}
 .doc h1{margin-top:18px;font-size:clamp(34px,5.4vw,56px);line-height:1.04}
 .doc-lead{margin:20px 0 0;font-size:clamp(18px,1.7vw,21px);line-height:1.5;color:var(--ink2)}
 .doc h2{margin-top:clamp(40px,5vw,60px);font-size:clamp(24px,2.6vw,30px);line-height:1.15;letter-spacing:-.025em;scroll-margin-top:90px}
 .doc h3{margin-top:28px}
 .doc p,.doc ul,.doc ol{margin:14px 0 0;font-size:17px;line-height:1.6}
 .doc ul,.doc ol{padding-left:1.2em}
+.doc ul{list-style:disc}
+.doc ol{list-style:decimal}
 .doc li{margin-top:8px}
 .doc li::marker{color:var(--c6)}
+.doc ol>li::marker{color:var(--ink2);font-weight:600;font-variant-numeric:tabular-nums}
 .doc a{text-underline-offset:3px;text-decoration-thickness:1px}
 .doc a:hover{text-decoration-thickness:2px}
 .doc .kalla{margin-top:18px;font-size:14px;line-height:1.5;color:var(--ink2)}
@@ -444,8 +482,11 @@ legend{padding:0;font-weight:600;font-size:14px}
 .tabell tbody th{font-weight:600}
 .tabell td{font-variant-numeric:tabular-nums}
 .doc .lediga{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--line)}
-.doc .lediga li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:center;margin:0;padding:13px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.4}
+.doc .lediga li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:center;margin:0;padding:13px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.4}
 .led-t{grid-column:1;font-weight:600}
+.led-t::after{content:"";position:absolute;inset:0}
+.led-t:focus-visible{outline:none}
+.led-t:focus-visible::after{outline:3px solid var(--ink);outline-offset:2px;border-radius:6px}
 .led-m,.led-p{grid-column:1/-1;font-size:15px;color:var(--ink2)}
 .led-p b{color:var(--ink)}
 .tagg{grid-column:2;grid-row:1;justify-self:end;display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;background:var(--c2);font-size:12px;font-weight:600;white-space:nowrap}
@@ -459,7 +500,7 @@ legend{padding:0;font-weight:600;font-size:14px}
 .vardar dl div{display:grid;gap:2px}
 .vardar dt{font-size:13px;color:var(--ink2)}
 .vardar dd{margin:0;font-size:15px;line-height:1.4}
-.doc .pil{display:inline-block;margin-top:16px;font-weight:600;font-size:15px}
+.doc .pil{display:inline-block;margin-top:6px;padding-block:10px;font-weight:600;font-size:15px}
 .doc .guider{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
 .doc .guider li{margin:0;padding:22px 0;border-bottom:1px solid var(--line)}
 .doc .guider h2{margin:0;font-size:22px;line-height:1.2}
@@ -489,7 +530,6 @@ legend{padding:0;font-weight:600;font-size:14px}
 
 /* ---------- inför lanseringen: sparade, filter, bildspel, läget, liknande och kartan ---------- */
 .pick-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:15px;font-weight:500;white-space:nowrap;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
-.pick-btn:hover{border-color:var(--ink)}
 .pick-btn b{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--c2);font-size:12px;font-weight:700;color:var(--ink)}
 .pick-btn.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .pick-btn.on b{background:var(--acc)}
@@ -537,7 +577,6 @@ legend{padding:0;font-weight:600;font-size:14px}
 .lv-lik{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 @media (max-width:760px){.lv-lik{grid-template-columns:minmax(0,1fr)}}
 .lik{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;height:100%;padding:10px;border:1px solid var(--line);border-radius:16px;color:var(--ink);text-decoration:none;transition:border-color .2s}
-.lik:hover{border-color:var(--ink)}
 .lik:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .lik-ph{width:72px;height:72px;border-radius:12px}
 .lik-b{display:grid;gap:3px;justify-items:start}
@@ -590,3 +629,11 @@ figure.gal{margin:0}
 .foto .pin:not(.on) .pin-a:hover .pin-l,.foto .pin:not(.on) .pin-a:focus-visible .pin-l{opacity:1;pointer-events:auto}
 .foto .pin{transition:opacity .35s}
 .foto .pin.ute{opacity:0;pointer-events:none}
+/* ---------- skärmar som är bredare än teckningen ---------- */
+/* Från 1440 px syns teckningens sidor i hjälten. Där tonar de ut i sidans vita i stället för att sluta i en rak kant
+   när kameran har zoomat in, och nålar som har glidit utanför teckningen syns inte. Toningen växer med luften vid sidan,
+   så att ingenting ändras på skärmar där teckningen går ända ut i kanten. --kh är luften till höger (--sx den till vänster). */
+@media (min-width:1440px){
+  .hero-card{--kh:calc(var(--m) - var(--cw) * .12)}
+  .hero-media.foto::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#fff var(--sx),rgba(255,255,255,0) calc(var(--sx) + min(var(--sw) * .07,var(--sx) * 3))),linear-gradient(270deg,#fff var(--kh),rgba(255,255,255,0) calc(var(--kh) + min(var(--sw) * .07,max(0px,var(--kh)) * 3)))}
+}

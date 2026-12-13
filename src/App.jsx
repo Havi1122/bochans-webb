@@ -961,7 +961,7 @@ function Hero({ homes, filters, prof, onSearch, still, setStill, onOpen }) {
             {still ? <Play size={18} /> : <Pause size={18} />}
             <span className="sr">{still ? "Starta rörelserna" : "Pausa rörelserna"}</span>
           </button>
-          <p className={"hero-note" + (feed.length ? " acc-dot" : "")}>{colour && feed.length ? (__RITAD__ ? "Gröna hus har en ledig lägenhet. " : "Färgen visar var det finns ledigt. ") : ""}{homes.length} lediga i dag.</p>
+          <p className={"hero-note" + (feed.length ? " acc-dot" : "")}>{colour && feed.length ? (__RITAD__ ? "Gröna hus har en ledig lägenhet. " : "Färgen visar var det finns ledigt. ") : ""}<span>{homes.length} lediga i dag.</span></p>
           {flyger && (FLYGPROV ? <span className="hero-kalla">{FLYGPROV.kalla}</span> : <a className="hero-kalla" href="/om/#bilderna">Flygfoto: Helsingborgs stad</a>)}
         </div>
       </div>
@@ -1096,7 +1096,8 @@ function Listings({ homes, shown, filters, setFilters, sort, setSort, only, setO
         <div className="tools">
           <button type="button" className="prof-btn" aria-expanded={open} aria-controls="profil" onClick={() => { setOpen(!open); setFler(false); }}>
             <span className="prof-ic"><User size={18} /></span>
-            <span>Din chans räknas på <b>{kr(prof.inc)}</b> i månaden före skatt och <b>{qText(prof.q)}</b> kötid</span>
+            {/* Tills besökaren har fyllt i sin egen inkomst räknar listan på ett exempel, och då säger raden det. */}
+            <span>{prof.own ? "Din chans räknas på " : "Räknat på ett exempel: "}<b>{kr(prof.inc)}</b> i månaden före skatt och <b>{qText(prof.q)}</b> kötid</span>
             <span className="prof-edit">{open ? "Klar" : "Ändra"}</span>
           </button>
           <label className="switch">
@@ -1218,7 +1219,8 @@ function Listings({ homes, shown, filters, setFilters, sort, setSort, only, setO
           )}
           {BEV && !bara && <a className="linkbtn" href="#bevakning">Bevaka den här sökningen</a>}
         </div>
-        <p className="small sample">Annonserna kommer från {VARDAR.map((v) => v.namn).join(", ").replace(/, ([^,]*)$/, " och $1")}, och deras sidor lästes senast {tid(KOLLAD)}. Kraven är de värdarna själva har publicerat, och bedömningen är en vägledning: värden avgör. <a href="/om/">Så hämtar vi annonserna</a> · <a href="/omraden/">Alla områden</a> · <a href="/hyresmarknaden/">Hyresmarknaden i siffror</a></p>
+        <p className="small sample">Annonserna kommer från {VARDAR.map((v) => v.namn).join(", ").replace(/, ([^,]*)$/, " och $1")}, och deras sidor lästes senast {tid(KOLLAD)}. Kraven är de värdarna själva har publicerat, och bedömningen är en vägledning: värden avgör.
+          <span className="sample-l"><a href="/om/">Så hämtar vi annonserna</a><a href="/omraden/">Alla områden</a><a href="/hyresmarknaden/">Hyresmarknaden i siffror</a></span></p>
       </div>
     </section>
   );
@@ -1406,6 +1408,7 @@ function ListingView({ h, prof, saved, onSave, onClose, onEdit, order, onGo, med
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
   const [note, setNote] = useState("");
+  const [under, setUnder] = useState(false); // texten har scrollat upp under knapparna överst: då får raden en botten och adressen
   const [mobile] = useState(() => typeof window !== "undefined" && window.matchMedia("(max-width: 760px)").matches);
   const pos = order.indexOf(h.id);
   const prev = pos > 0 ? order[pos - 1] : null, next = pos >= 0 && pos < order.length - 1 ? order[pos + 1] : null;
@@ -1473,12 +1476,14 @@ function ListingView({ h, prof, saved, onSave, onClose, onEdit, order, onGo, med
       <motion.div className="lv-back" onClick={onClose} aria-hidden="true"
         initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} />
       <motion.div ref={ref} className="lv" role="dialog" aria-modal="true" aria-labelledby="lv-t" tabIndex={-1} onKeyDown={trap}
+        onScroll={(e) => { const g = e.currentTarget.querySelector(".gal"); setUnder(e.currentTarget.scrollTop > (g ? g.offsetHeight : 0) - 72); }}
         initial={mobile ? { y: "100%" } : { opacity: 0, y: 28, scale: 0.98 }}
         animate={mobile ? { y: 0 } : { opacity: 1, y: 0, scale: 1 }}
         exit={mobile ? { y: "100%", transition: { duration: 0.25, ease: EASE } } : { opacity: 0, y: 18, scale: 0.98, transition: { duration: 0.18 } }}
         transition={{ type: "spring", stiffness: 320, damping: 34 }}>
-        <div className="lv-bar">
+        <div className={"lv-bar" + (under ? " is-under" : "")}>
           <button type="button" className="lv-ic" onClick={onClose} aria-label="Stäng annonsen"><XIcon size={20} /></button>
+          <span className="lv-bar-t" aria-hidden="true">{h.title}</span>
           <div className="lv-bar-r">
             <button type="button" className="lv-ic" onClick={share} aria-label="Dela annonsen"><ShareIc size={18} /></button>
             <button type="button" className={"lv-ic" + (saved ? " on" : "")} onClick={onSave} aria-pressed={saved}
@@ -1828,7 +1833,7 @@ export default function App() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-  // Länkar till ett ställe på sidan (#lediga, #meny och de andra) scrollar dit utan att ställa det i adressen. Då börjar
+  // Länkar till ett ställe på sidan (#lediga, #bevakning och de andra) scrollar dit utan att ställa det i adressen. Då börjar
   // sidan högst upp igen om man laddar om, och Tillbaka tar en till förra sidan i stället för att stega runt på den här.
   // Med tangentbordet följer fokus med dit, som med en vanlig länk.
   useEffect(() => {
@@ -1841,6 +1846,14 @@ export default function App() {
       e.preventDefault();
       el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
       if (e.detail === 0) { if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1"); el.focus({ preventScroll: true }); }
+      // Knappen "Kolla din chans" ställer markören i inkomstfältet, så att den gör något även när man redan står högst upp.
+      // Bara där det finns mus och tangentbord: i telefonen skulle tangentbordet fara upp mitt i scrollen.
+      if (id === "top" && a.classList.contains("btn") && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        const fokus = () => { const f = document.querySelector('.search input[inputmode="numeric"]'); if (f && window.scrollY < 120) f.focus({ preventScroll: true }); };
+        if (window.scrollY < 8 || reduce) fokus();
+        else if ("onscrollend" in window) window.addEventListener("scrollend", fokus, { once: true });
+        else setTimeout(fokus, 900);
+      }
     };
     document.addEventListener("click", klick);
     return () => document.removeEventListener("click", klick);
@@ -1890,7 +1903,7 @@ export default function App() {
       <MotionOn.Provider value={on}>
         <div className="shell" inert={lh ? true : undefined}>
         <Header />
-        <main>
+        <main id="innehall">
           <Hero homes={ranked} filters={filters} prof={prof} onSearch={onSearch} still={still} setStill={setStill} onOpen={openListing} />
           <Listings homes={homes} shown={shown} filters={filters} setFilters={setFilters} sort={sort} setSort={setSort} only={only} setOnly={setOnly}
             bara={bara} setBara={setBara} nya={nya} setNya={setNya} nyaIds={nyaIds} vy={vy} setVy={setVy} fokus={fokus}
@@ -1906,7 +1919,7 @@ export default function App() {
           {past && !watchIn && (
             <motion.div className="dock" initial={{ y: 90, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 90, opacity: 0 }}
               transition={{ type: "spring", stiffness: 320, damping: 30 }}>
-              <span className="acc-dot">{homes.length} lediga i Helsingborg i dag</span>
+              <span className="acc-dot">{homes.length} lediga i dag</span>
               <a className="btn btn-ink btn-s" href="#top">Kolla din chans</a>
             </motion.div>
           )}

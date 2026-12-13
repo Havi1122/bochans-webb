@@ -1,29 +1,48 @@
 // Sidhuvud och sidfot, gemensamma för startsidan och undersidorna.
 // `hem` är "" på startsidan (länkarna blir #lediga) och "/" på undersidorna (/#lediga).
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Wordmark } from "./brand.jsx";
 
 export function Header({ hem = "", here = "" }) {
   const [up, setUp] = useState(false);
+  const meny = useRef(null);
   useEffect(() => {
     const f = () => setUp(window.scrollY > 8);
     f();
     window.addEventListener("scroll", f, { passive: true });
     return () => window.removeEventListener("scroll", f);
   }, []);
+  // Menyn på smala skärmar är en <details>, så den öppnas och stängs med sin knapp även på undersidorna, som saknar skript.
+  // Här, där skriptet finns, stängs den också när man trycker utanför den, väljer något i den eller trycker Esc.
+  useEffect(() => {
+    const d = meny.current;
+    if (!d) return undefined;
+    const utanfor = (e) => { if (d.open && !d.contains(e.target)) d.open = false; };
+    const esc = (e) => { if (e.key === "Escape" && d.open) { d.open = false; d.querySelector("summary").focus(); } };
+    document.addEventListener("pointerdown", utanfor);
+    document.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("pointerdown", utanfor); document.removeEventListener("keydown", esc); };
+  }, []);
   const cur = (k) => (here === k ? { "aria-current": "page" } : {});
+  const lankar = (
+    <>
+      <a href={hem + "#lediga"}>Lediga lägenheter</a>
+      <a href="/hyresvardar/" {...cur("vardar")}>Hyresvärdar</a>
+      <a href="/guider/" {...cur("guider")}>Guider</a>
+      <a href={hem + "#bevakning"}>Bevakning</a>
+      <a href={hem + "#sa-funkar-det"}>Så funkar det</a>
+    </>
+  );
   return (
     <header className={"hdr" + (up ? " is-up" : "")}>
+      <a className="skip" href="#innehall">Hoppa till innehållet</a>
       <div className="hdr-in">
         <a className="logo" href={hem ? "/" : "#top"} aria-label="Lediq, till startsidan"><Wordmark height={28} /></a>
-        <nav className="nav" aria-label="Huvudmeny">
-          <a href={hem + "#lediga"}>Lediga lägenheter</a>
-          <a href="/hyresvardar/" {...cur("vardar")}>Hyresvärdar</a>
-          <a href="/guider/" {...cur("guider")}>Guider</a>
-          <a href={hem + "#bevakning"}>Bevakning</a>
-          <a href={hem + "#sa-funkar-det"}>Så funkar det</a>
-        </nav>
-        <a className="hdr-meny" href="#meny">Meny</a>
+        <nav className="nav" aria-label="Huvudmeny">{lankar}</nav>
+        <details className="hdr-meny" ref={meny}>
+          <summary><span className="m-o">Meny</span><span className="m-s">Stäng</span></summary>
+          <nav className="meny-panel" aria-label="Huvudmeny" onClick={(e) => { if (meny.current && e.target.closest("a")) meny.current.open = false; }}>{lankar}</nav>
+        </details>
         <a className="btn btn-ink btn-s" href={hem + "#top"}>Kolla din chans</a>
       </div>
     </header>
