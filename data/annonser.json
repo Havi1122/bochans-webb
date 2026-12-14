@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-13T06:43:53.612Z",
+ "uppdaterad": "2026-12-14T06:37:49.445Z",
  "hem": [
   {
    "id": "hbg-1191-01-0069",
@@ -472,99 +472,6 @@
    }
   },
   {
-   "id": "hbg-1321-01-0142",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1321-01-0142",
-   "gata": "Närlundavägen 15",
-   "postnr": "252 75",
-   "ort": "Helsingborg",
-   "omrade": "Närlunda",
-   "rum": 1,
-   "m2": 42,
-   "hyra": 6843,
-   "van": 1,
-   "byggar": 1970,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-12-10",
-   "sista": "2026-12-13",
-   "lat": 56.033417,
-   "lng": 12.721813,
-   "urval": "ko",
-   "finns": [
-    "Balkong",
-    "Hiss",
-    "Inglasad balkong",
-    "Säkerhetsdörr",
-    "Vatten ingår",
-    "Värme ingår"
-   ],
-   "sedd": "2026-12-10",
-   "foto": {
-    "g": "3cccf779-f448-4b21-b95d-3bdf658e66a4"
-   }
-  },
-  {
-   "id": "hbg-1171-01-0250",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1171-01-0250",
-   "gata": "Jönköpingsgatan 56B",
-   "postnr": "252 50",
-   "ort": "Helsingborg",
-   "omrade": "Wilson Park",
-   "rum": 2,
-   "m2": 51,
-   "hyra": 7646,
-   "van": null,
-   "byggar": 1952,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-12-10",
-   "sista": "2026-12-13",
-   "lat": 56.042336,
-   "lng": 12.722485,
-   "urval": "ko",
-   "finns": [
-    "Balkong",
-    "Hiss",
-    "Inglasad balkong",
-    "Vatten ingår",
-    "Värme ingår"
-   ],
-   "sedd": "2026-12-10",
-   "foto": {
-    "g": "6494262c-2ef3-4d3a-b67d-2b922dbf2aaa"
-   }
-  },
-  {
-   "id": "hbg-1141-01-0098",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1141-01-0098",
-   "gata": "Planteringsvägen 98B",
-   "postnr": "252 31",
-   "ort": "Helsingborg",
-   "omrade": "Miatorp",
-   "rum": 3,
-   "m2": 67,
-   "hyra": 8091,
-   "van": null,
-   "byggar": 1949,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-12-10",
-   "sista": "2026-12-13",
-   "lat": 56.017803,
-   "lng": 12.72156,
-   "urval": "ko",
-   "finns": [
-    "Balkong",
-    "Säkerhetsdörr",
-    "Vatten ingår",
-    "Värme ingår"
-   ],
-   "sedd": "2026-12-10",
-   "foto": {
-    "g": "ad873710-c1fc-426a-aebb-891f7bc69827"
-   }
-  },
-  {
    "id": "hbg-1571-01-0087",
    "vard": "helsingborgshem",
    "url": "https://helsingborgshem.se/ledigt/detalj/id/1571-01-0087",
@@ -593,68 +500,6 @@
    "sedd": "2026-12-10",
    "foto": {
     "g": "920d8f0f-1e87-4b5c-9c08-a4c67327b077"
-   }
-  },
-  {
-   "id": "hbg-1351-01-0363",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1351-01-0363",
-   "gata": "Grubbagatan 12B",
-   "postnr": "254 44",
-   "ort": "Helsingborg",
-   "omrade": "Stattena",
-   "rum": 2,
-   "m2": 66,
-   "hyra": 8984,
-   "van": 2,
-   "byggar": 1976,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-12-10",
-   "sista": "2026-12-13",
-   "lat": 56.058033,
-   "lng": 12.700873,
-   "urval": "ko",
-   "finns": [
-    "Balkong",
-    "Hiss",
-    "Säkerhetsdörr",
-    "Vatten ingår",
-    "Värme ingår"
-   ],
-   "sedd": "2026-12-10",
-   "foto": {
-    "g": "9cc06a8c-691c-4bf6-a1d8-84fc90f47e32"
-   }
-  },
-  {
-   "id": "hbg-1441-01-0129",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1441-01-0129",
-   "gata": "Norra Tvärgatan 15",
-   "postnr": "252 68",
-   "ort": "Helsingborg",
-   "omrade": "Söder",
-   "rum": 2,
-   "m2": 55,
-   "hyra": 9119,
-   "van": null,
-   "byggar": 1981,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-12-10",
-   "sista": "2026-12-13",
-   "lat": 56.040188,
-   "lng": 12.704813,
-   "urval": "ko",
-   "finns": [
-    "Diskmaskin",
-    "Hiss",
-    "Säkerhetsdörr",
-    "Uteplats",
-    "Värme ingår"
-   ],
-   "sedd": "2026-12-10",
-   "foto": {
-    "g": "c9b76ada-b512-4a7e-a840-8df7e3e99653"
    }
   },
   {
@@ -715,100 +560,6 @@
    }
   },
   {
-   "id": "hbg-1451-01-0085",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1451-01-0085",
-   "gata": "Nils Kaggs gata 25",
-   "postnr": "254 54",
-   "ort": "Helsingborg",
-   "omrade": "Pålsjö",
-   "rum": 5,
-   "m2": 126,
-   "hyra": 18324,
-   "van": 2,
-   "byggar": 1982,
-   "inflytt": "2027-04-01",
-   "upplagd": "2026-12-10",
-   "sista": "2026-12-13",
-   "lat": 56.07008,
-   "lng": 12.696961,
-   "urval": "ko",
-   "finns": [
-    "Balkong",
-    "Diskmaskin",
-    "Hiss",
-    "Inglasad balkong",
-    "Säkerhetsdörr",
-    "Torktumlare"
-   ],
-   "sedd": "2026-12-10",
-   "foto": {
-    "g": "cdbd42df-a46c-4025-a559-0217d10ad9da"
-   }
-  },
-  {
-   "id": "hbg-1351-01-0341",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1351-01-0341",
-   "gata": "Grubbagatan 10A",
-   "postnr": "254 44",
-   "ort": "Helsingborg",
-   "omrade": "Stattena",
-   "rum": 2,
-   "m2": 54,
-   "hyra": 8188,
-   "van": null,
-   "byggar": 1976,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-12-09",
-   "sista": "2026-12-13",
-   "lat": 56.05849,
-   "lng": 12.700297,
-   "urval": "ko",
-   "finns": [
-    "Balkong",
-    "Hiss",
-    "Säkerhetsdörr",
-    "Vatten ingår",
-    "Värme ingår"
-   ],
-   "sedd": "2026-12-10",
-   "foto": {
-    "g": "1af9eb39-3921-4f5d-a24c-392935935856"
-   }
-  },
-  {
-   "id": "hbg-1191-01-0295",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1191-01-0295",
-   "gata": "Liebäckskroken 10A",
-   "postnr": "256 58",
-   "ort": "Helsingborg",
-   "omrade": "Elineberg",
-   "rum": 2,
-   "m2": 53,
-   "hyra": 8438,
-   "van": 1,
-   "byggar": 1955,
-   "inflytt": "2027-04-01",
-   "upplagd": "2026-12-09",
-   "sista": "2026-12-13",
-   "lat": 56.030693,
-   "lng": 12.722026,
-   "urval": "ko",
-   "finns": [
-    "Balkong",
-    "Inglasad balkong",
-    "Säkerhetsdörr",
-    "Vatten ingår",
-    "Värme ingår"
-   ],
-   "sedd": "2026-12-10",
-   "foto": {
-    "g": "0702cf55-e31b-46d1-955f-0b8ddbf7750a"
-   }
-  },
-  {
    "id": "hbg-2061-01-0081",
    "vard": "helsingborgshem",
    "url": "https://helsingborgshem.se/ledigt/detalj/id/2061-01-0081",
@@ -838,37 +589,6 @@
    "sedd": "2026-12-09",
    "foto": {
     "g": "b3c41c95-3ad4-4a67-a3e5-e43a2b3aa9f5"
-   }
-  },
-  {
-   "id": "hbg-1191-01-0212",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1191-01-0212",
-   "gata": "Harlyckegatan 9A",
-   "postnr": "256 58",
-   "ort": "Helsingborg",
-   "omrade": "Elineberg",
-   "rum": 2,
-   "m2": 52,
-   "hyra": 9341,
-   "van": 3,
-   "byggar": 1955,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-12-09",
-   "sista": "2026-12-13",
-   "lat": 56.03211,
-   "lng": 12.724791,
-   "urval": "ko",
-   "finns": [
-    "Balkong",
-    "Diskmaskin",
-    "Säkerhetsdörr",
-    "Vatten ingår",
-    "Värme ingår"
-   ],
-   "sedd": "2026-12-10",
-   "foto": {
-    "g": "9e3108cd-3c1b-477a-8482-cd435a1abfa5"
    }
   },
   {
@@ -931,38 +651,6 @@
    }
   },
   {
-   "id": "hbg-2201-01-0155",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/2201-01-0155",
-   "gata": "Regementsvägen 4A",
-   "postnr": "254 57",
-   "ort": "Helsingborg",
-   "omrade": "Drottninghög",
-   "rum": 3,
-   "m2": 75,
-   "hyra": 10278,
-   "van": 3,
-   "byggar": 2022,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-12-09",
-   "sista": "2026-12-13",
-   "lat": 56.063263,
-   "lng": 12.717484,
-   "urval": "ko",
-   "finns": [
-    "Balkong",
-    "Hiss",
-    "Säkerhetsdörr",
-    "Torktumlare",
-    "Tvättmaskin",
-    "Värme ingår"
-   ],
-   "sedd": "2026-12-10",
-   "foto": {
-    "g": "fdb9207f-92d2-47ab-bfd8-4604b66effc8"
-   }
-  },
-  {
    "id": "hei-1285100-1003",
    "vard": "heimstaden",
    "url": "https://mitt.heimstaden.com/ledigt/detalj/id/1285100-1003",
@@ -1014,38 +702,6 @@
    "sedd": "2026-11-30",
    "foto": {
     "g": "eba10ef3-76ea-4dcc-bbe1-5a6e89a8be96"
-   }
-  },
-  {
-   "id": "hbg-2211-01-0004",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/2211-01-0004",
-   "gata": "Diakongatan 2",
-   "postnr": "254 51",
-   "ort": "Helsingborg",
-   "omrade": "Pålsjö",
-   "rum": 1,
-   "m2": 41,
-   "hyra": 8953,
-   "van": null,
-   "byggar": 2022,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-12-08",
-   "sista": "2026-12-13",
-   "lat": 56.075363,
-   "lng": 12.692913,
-   "urval": "ko",
-   "finns": [
-    "Diskmaskin",
-    "Hiss",
-    "Säkerhetsdörr",
-    "Torktumlare",
-    "Tvättmaskin",
-    "Uteplats"
-   ],
-   "sedd": "2026-12-08",
-   "foto": {
-    "g": "d75419b1-cf8e-4daf-96b5-4aecb64ccc7e"
    }
   },
   {
@@ -2172,8 +1828,8 @@
    12.7255
   ],
   "Wilson Park": [
-   56.0423,
-   12.7225
+   56.0429,
+   12.7232
   ],
   "Närlunda": [
    56.0327,
@@ -2196,8 +1852,8 @@
    12.69
   ],
   "Pålsjö": [
-   56.0754,
-   12.6929
+   56.0745,
+   12.6932
   ],
   "Slottshöjden": [
    56.0514,
