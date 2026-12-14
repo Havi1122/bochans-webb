@@ -1,6 +1,122 @@
 {
- "uppdaterad": "2026-12-14T06:37:49.445Z",
+ "uppdaterad": "2026-12-14T13:18:09.366Z",
  "hem": [
+  {
+   "id": "hbg-1171-01-0186",
+   "vard": "helsingborgshem",
+   "url": "https://helsingborgshem.se/ledigt/detalj/id/1171-01-0186",
+   "gata": "Jönköpingsgatan 52D",
+   "postnr": "252 50",
+   "ort": "Helsingborg",
+   "omrade": "Wilson Park",
+   "rum": 1,
+   "m2": 40,
+   "hyra": 5038,
+   "van": 2,
+   "byggar": 1952,
+   "inflytt": "2027-02-01",
+   "upplagd": "2026-12-14",
+   "sista": "2026-12-17",
+   "lat": 56.04303,
+   "lng": 12.721943,
+   "urval": "ko",
+   "max25": true,
+   "finns": [
+    "Vatten ingår",
+    "Värme ingår"
+   ],
+   "sedd": "2026-12-14",
+   "foto": {
+    "g": "f882c831-6f7f-425d-a4ba-82559e0d7792"
+   }
+  },
+  {
+   "id": "hbg-2221-01-0014",
+   "vard": "helsingborgshem",
+   "url": "https://helsingborgshem.se/ledigt/detalj/id/2221-01-0014",
+   "gata": "Odengatan 2",
+   "postnr": "252 32",
+   "ort": "Helsingborg",
+   "omrade": "Högasten",
+   "rum": 2,
+   "m2": 51,
+   "hyra": 8479,
+   "van": 3,
+   "byggar": 2021,
+   "inflytt": "2027-03-01",
+   "upplagd": "2026-12-14",
+   "sista": null,
+   "lat": 56.009735,
+   "lng": 12.728469,
+   "urval": "snabb",
+   "finns": [
+    "Balkong",
+    "Hiss",
+    "Säkerhetsdörr",
+    "Värme ingår"
+   ],
+   "sedd": "2026-12-14",
+   "foto": {
+    "g": "6b6f02cd-71ee-45f6-9e76-c082a471289e"
+   }
+  },
+  {
+   "id": "hbg-1531-01-0005",
+   "vard": "helsingborgshem",
+   "url": "https://helsingborgshem.se/ledigt/detalj/id/1531-01-0005",
+   "gata": "Tågagatan 33",
+   "postnr": "254 30",
+   "ort": "Helsingborg",
+   "omrade": "Tågaborg",
+   "rum": 2,
+   "m2": 63,
+   "hyra": 9890,
+   "van": 1,
+   "byggar": 1934,
+   "inflytt": "2027-04-01",
+   "upplagd": "2026-12-14",
+   "sista": "2026-12-17",
+   "lat": 56.055912,
+   "lng": 12.6905,
+   "urval": "ko",
+   "finns": [
+    "Balkong",
+    "Hiss",
+    "Vatten ingår",
+    "Värme ingår"
+   ],
+   "sedd": "2026-12-14",
+   "foto": {
+    "g": "e654be21-e88a-4a8f-8f8a-a4dd9bc74f11"
+   }
+  },
+  {
+   "id": "bri-21010035",
+   "vard": "brinova",
+   "url": "https://marknad.brinova.se/ledigt/detalj/id/21010035",
+   "gata": "Wrangelsgatan 3",
+   "postnr": "254 39",
+   "ort": "Helsingborg",
+   "omrade": "Tågaborg",
+   "rum": 3,
+   "m2": 79,
+   "hyra": 18512,
+   "van": 6,
+   "byggar": 2026,
+   "inflytt": "2027-04-01",
+   "upplagd": "2026-12-14",
+   "sista": "2026-12-31",
+   "lat": 56.05691,
+   "lng": 12.689978,
+   "urval": "urval",
+   "finns": [
+    "Balkong"
+   ],
+   "sedd": "2026-12-14",
+   "foto": {
+    "g": "12acc55c-5cbe-4710-b845-0dfd1f27dada"
+   }
+  },
   {
    "id": "hbg-1191-01-0069",
    "vard": "helsingborgshem",
@@ -852,36 +968,6 @@
    }
   },
   {
-   "id": "hbg-1351-01-0174",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1351-01-0174",
-   "gata": "Rosenbergsgatan 30A",
-   "postnr": "254 44",
-   "ort": "Helsingborg",
-   "omrade": "Stattena",
-   "rum": 3,
-   "m2": 84,
-   "hyra": 10476,
-   "van": null,
-   "byggar": 1976,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-12-03",
-   "sista": null,
-   "lat": 56.05868,
-   "lng": 12.701198,
-   "urval": "snabb",
-   "finns": [
-    "Balkong",
-    "Inglasad balkong",
-    "Vatten ingår",
-    "Värme ingår"
-   ],
-   "sedd": "2026-12-03",
-   "foto": {
-    "g": "32fd2961-fffb-40f6-894a-d155a3863306"
-   }
-  },
-  {
    "id": "hbg-1271-01-0266",
    "vard": "helsingborgshem",
    "url": "https://helsingborgshem.se/ledigt/detalj/id/1271-01-0266",
@@ -1146,43 +1232,12 @@
     "Hiss",
     "Inglasad balkong",
     "Säkerhetsdörr",
-    "Torktumlare",
-    "Tvättmaskin"
-   ],
-   "sedd": "2026-11-30",
-   "foto": {
-    "g": "1f8a231c-4ae3-4fab-a7f3-032e82270b4d"
-   }
-  },
-  {
-   "id": "hbg-1211-01-0008",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1211-01-0008",
-   "gata": "Hälsovägen 35B",
-   "postnr": "254 42",
-   "ort": "Helsingborg",
-   "omrade": "Tågaborg",
-   "rum": 3,
-   "m2": 73,
-   "hyra": 11936,
-   "van": 1,
-   "byggar": 1956,
-   "inflytt": "2027-01-01",
-   "upplagd": "2026-11-28",
-   "sista": null,
-   "lat": 56.055386,
-   "lng": 12.698688,
-   "urval": "snabb",
-   "finns": [
-    "Diskmaskin",
-    "Inglasad balkong",
-    "Säkerhetsdörr",
     "Vatten ingår",
     "Värme ingår"
    ],
    "sedd": "2026-11-30",
    "foto": {
-    "g": "e4c45e5c-38c8-451b-b1d6-df71b7a6f0b7"
+    "g": "1f8a231c-4ae3-4fab-a7f3-032e82270b4d"
    }
   },
   {
@@ -1619,36 +1674,6 @@
    }
   },
   {
-   "id": "hei-1284110-1217",
-   "vard": "heimstaden",
-   "url": "https://mitt.heimstaden.com/ledigt/detalj/id/1284110-1217",
-   "gata": "Bryggaregatan 30",
-   "postnr": "252 33",
-   "ort": "Helsingborg",
-   "omrade": "Söder",
-   "rum": 2,
-   "m2": 55,
-   "hyra": 8794,
-   "van": 2,
-   "byggar": 2018,
-   "inflytt": "2027-01-01",
-   "upplagd": "2026-11-12",
-   "sista": null,
-   "lat": 56.036427,
-   "lng": 12.706524,
-   "urval": "reg",
-   "finns": [
-    "Balkong",
-    "Diskmaskin",
-    "Hiss",
-    "Säkerhetsdörr"
-   ],
-   "sedd": "2026-11-30",
-   "foto": {
-    "g": "2d6a5368-db32-49dd-b98e-031628e4fae1"
-   }
-  },
-  {
    "id": "jef-6900-1906",
    "vard": "jefast",
    "url": "https://www.jefast.se/ledigt/detalj/id/6900-1906",
@@ -1894,6 +1919,10 @@
   "Olympia": [
    56.0516,
    12.7042
+  ],
+  "Högasten": [
+   56.0097,
+   12.7285
   ]
  }
 }
