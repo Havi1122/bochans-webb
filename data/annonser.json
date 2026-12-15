@@ -1,6 +1,69 @@
 {
- "uppdaterad": "2026-12-14T13:18:09.366Z",
+ "uppdaterad": "2026-12-15T06:17:50.283Z",
  "hem": [
+  {
+   "id": "hbg-1441-01-0129",
+   "vard": "helsingborgshem",
+   "url": "https://helsingborgshem.se/ledigt/detalj/id/1441-01-0129",
+   "gata": "Norra Tvärgatan 15",
+   "postnr": "252 68",
+   "ort": "Helsingborg",
+   "omrade": "Söder",
+   "rum": 2,
+   "m2": 55,
+   "hyra": 7995,
+   "van": null,
+   "byggar": 1981,
+   "inflytt": "2027-03-01",
+   "upplagd": "2026-12-15",
+   "sista": null,
+   "lat": 56.040188,
+   "lng": 12.704813,
+   "urval": "snabb",
+   "finns": [
+    "Diskmaskin",
+    "Hiss",
+    "Säkerhetsdörr",
+    "Uteplats",
+    "Värme ingår"
+   ],
+   "sedd": "2026-12-15",
+   "foto": {
+    "g": "72351985-72e0-476a-a34f-2b48c9d7a509"
+   }
+  },
+  {
+   "id": "hbg-1121-01-0073",
+   "vard": "helsingborgshem",
+   "url": "https://helsingborgshem.se/ledigt/detalj/id/1121-01-0073",
+   "gata": "Traktörsgatan 9",
+   "postnr": "252 46",
+   "ort": "Helsingborg",
+   "omrade": "Högaborg",
+   "rum": 2,
+   "m2": 64,
+   "hyra": 8757,
+   "van": 2,
+   "byggar": 1986,
+   "inflytt": "2027-03-01",
+   "upplagd": "2026-12-15",
+   "sista": null,
+   "lat": 56.040367,
+   "lng": 12.715748,
+   "urval": "snabb",
+   "finns": [
+    "Balkong",
+    "Diskmaskin",
+    "Hiss",
+    "Inglasad balkong",
+    "Säkerhetsdörr",
+    "Vatten ingår"
+   ],
+   "sedd": "2026-12-15",
+   "foto": {
+    "g": "ad1677d5-23c0-4458-82b7-2b037082f281"
+   }
+  },
   {
    "id": "hbg-1171-01-0186",
    "vard": "helsingborgshem",
@@ -308,67 +371,6 @@
    }
   },
   {
-   "id": "hbg-1191-01-0030",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1191-01-0030",
-   "gata": "Liebäckskroken 4C",
-   "postnr": "256 58",
-   "ort": "Helsingborg",
-   "omrade": "Elineberg",
-   "rum": 1,
-   "m2": 38,
-   "hyra": 6190,
-   "van": 1,
-   "byggar": 1955,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-12-11",
-   "sista": "2026-12-14",
-   "lat": 56.030693,
-   "lng": 12.72381,
-   "urval": "ko",
-   "finns": [
-    "Säkerhetsdörr",
-    "Vatten ingår",
-    "Värme ingår"
-   ],
-   "sedd": "2026-12-11",
-   "foto": {
-    "g": "8bbbd61a-4fdf-4aa5-b6d1-af976fb99b7e"
-   }
-  },
-  {
-   "id": "hbg-1161-01-0023",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1161-01-0023",
-   "gata": "Skånegatan 50B",
-   "postnr": "252 52",
-   "ort": "Helsingborg",
-   "omrade": "Wilson Park",
-   "rum": 2,
-   "m2": 52,
-   "hyra": 7244,
-   "van": null,
-   "byggar": 1951,
-   "inflytt": "2027-04-01",
-   "upplagd": "2026-12-11",
-   "sista": "2026-12-14",
-   "lat": 56.047268,
-   "lng": 12.717427,
-   "urval": "ko",
-   "finns": [
-    "Balkong",
-    "Hiss",
-    "Inglasad balkong",
-    "Säkerhetsdörr",
-    "Vatten ingår",
-    "Värme ingår"
-   ],
-   "sedd": "2026-12-11",
-   "foto": {
-    "g": "21a503b3-fc02-461c-813e-94c015c230a2"
-   }
-  },
-  {
    "id": "hbg-1191-01-0417",
    "vard": "helsingborgshem",
    "url": "https://helsingborgshem.se/ledigt/detalj/id/1191-01-0417",
@@ -401,66 +403,6 @@
    }
   },
   {
-   "id": "hbg-1171-01-0026",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1171-01-0026",
-   "gata": "Jönköpingsgatan 39A",
-   "postnr": "252 50",
-   "ort": "Helsingborg",
-   "omrade": "Wilson Park",
-   "rum": 3,
-   "m2": 67,
-   "hyra": 7964,
-   "van": 1,
-   "byggar": 1952,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-12-11",
-   "sista": "2026-12-14",
-   "lat": 56.042908,
-   "lng": 12.723221,
-   "urval": "ko",
-   "finns": [
-    "Balkong",
-    "Hiss",
-    "Inglasad balkong",
-    "Värme ingår"
-   ],
-   "sedd": "2026-12-11",
-   "foto": {
-    "g": "d5facd10-e04b-4b17-8da1-ec60a78f5bb8"
-   }
-  },
-  {
-   "id": "hbg-1271-01-0423",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1271-01-0423",
-   "gata": "Vaktgatan 7A",
-   "postnr": "254 20",
-   "ort": "Helsingborg",
-   "omrade": "Fredriksdal",
-   "rum": 3,
-   "m2": 78,
-   "hyra": 9880,
-   "van": null,
-   "byggar": 1966,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-12-11",
-   "sista": "2026-12-14",
-   "lat": 56.061527,
-   "lng": 12.713627,
-   "urval": "ko",
-   "finns": [
-    "Radhus",
-    "Uteplats",
-    "Vatten ingår",
-    "Värme ingår"
-   ],
-   "sedd": "2026-12-11",
-   "foto": {
-    "g": "a6a1b9b6-5774-4ef8-a881-547c3bd3b806"
-   }
-  },
-  {
    "id": "hbg-1191-01-0473",
    "vard": "helsingborgshem",
    "url": "https://helsingborgshem.se/ledigt/detalj/id/1191-01-0473",
@@ -490,37 +432,6 @@
    "sedd": "2026-12-11",
    "foto": {
     "g": "1c2329ab-b27c-4eda-99df-095e2ccd2cbe"
-   }
-  },
-  {
-   "id": "hbg-1781-01-0013",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1781-01-0013",
-   "gata": "Wrangelsgatan 18",
-   "postnr": "254 39",
-   "ort": "Helsingborg",
-   "omrade": "Tågaborg",
-   "rum": 3,
-   "m2": 67,
-   "hyra": 11097,
-   "van": 5,
-   "byggar": 1979,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-12-11",
-   "sista": "2026-12-14",
-   "lat": 56.05775,
-   "lng": 12.689524,
-   "urval": "ko",
-   "finns": [
-    "Balkong",
-    "Hiss",
-    "Säkerhetsdörr",
-    "Vatten ingår",
-    "Värme ingår"
-   ],
-   "sedd": "2026-12-11",
-   "foto": {
-    "g": "c8e178b8-e61d-4cca-9af5-872110d31c19"
    }
   },
   {
@@ -1683,7 +1594,7 @@
    "omrade": "Söder",
    "rum": 2,
    "m2": 63,
-   "hyra": 11205,
+   "hyra": 11317,
    "van": 9,
    "byggar": 2023,
    "inflytt": "2027-02-01",
@@ -1714,7 +1625,7 @@
    "hyra": 10595,
    "van": null,
    "byggar": 2017,
-   "inflytt": "2026-12-01",
+   "inflytt": "2027-04-01",
    "upplagd": "2026-10-27",
    "sista": "2027-01-06",
    "lat": 56.065285,
@@ -1793,7 +1704,7 @@
    "omrade": "Söder",
    "rum": 2,
    "m2": 56,
-   "hyra": 11346,
+   "hyra": 11459,
    "van": 19,
    "byggar": 2023,
    "inflytt": "2027-02-01",
@@ -1853,8 +1764,8 @@
    12.7255
   ],
   "Wilson Park": [
-   56.0429,
-   12.7232
+   56.0422,
+   12.722
   ],
   "Närlunda": [
    56.0327,
@@ -1923,6 +1834,10 @@
   "Högasten": [
    56.0097,
    12.7285
+  ],
+  "Högaborg": [
+   56.0404,
+   12.7157
   ]
  }
 }
