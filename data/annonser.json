@@ -1,6 +1,63 @@
 {
- "uppdaterad": "2026-12-15T06:17:50.283Z",
+ "uppdaterad": "2026-12-15T13:03:27.675Z",
  "hem": [
+  {
+   "id": "hbg-1241-01-0102",
+   "vard": "helsingborgshem",
+   "url": "https://helsingborgshem.se/ledigt/detalj/id/1241-01-0102",
+   "gata": "Planteringsvägen 198",
+   "postnr": "252 32",
+   "ort": "Helsingborg",
+   "omrade": "Högasten",
+   "rum": 1,
+   "m2": 32,
+   "hyra": 4313,
+   "van": 2,
+   "byggar": 1959,
+   "inflytt": "2027-03-01",
+   "upplagd": "2026-12-15",
+   "sista": "2026-12-18",
+   "lat": 56.008995,
+   "lng": 12.728996,
+   "urval": "ko",
+   "finns": [
+    "Vatten ingår",
+    "Värme ingår"
+   ],
+   "sedd": "2026-12-15",
+   "foto": {
+    "g": "01d62133-e223-4bb3-8ec8-b7171b474ec2"
+   }
+  },
+  {
+   "id": "hbg-1241-01-0023",
+   "vard": "helsingborgshem",
+   "url": "https://helsingborgshem.se/ledigt/detalj/id/1241-01-0023",
+   "gata": "Odengatan 19",
+   "postnr": "252 32",
+   "ort": "Helsingborg",
+   "omrade": "Högasten",
+   "rum": 1,
+   "m2": 32,
+   "hyra": 5295,
+   "van": 3,
+   "byggar": 1959,
+   "inflytt": "2027-03-01",
+   "upplagd": "2026-12-15",
+   "sista": null,
+   "lat": 56.00911,
+   "lng": 12.727517,
+   "urval": "snabb",
+   "finns": [
+    "Säkerhetsdörr",
+    "Vatten ingår",
+    "Värme ingår"
+   ],
+   "sedd": "2026-12-15",
+   "foto": {
+    "g": "6b6f02cd-71ee-45f6-9e76-c082a471289e"
+   }
+  },
   {
    "id": "hbg-1441-01-0129",
    "vard": "helsingborgshem",
@@ -33,6 +90,38 @@
    }
   },
   {
+   "id": "hbg-2201-01-0047",
+   "vard": "helsingborgshem",
+   "url": "https://helsingborgshem.se/ledigt/detalj/id/2201-01-0047",
+   "gata": "Regementsvägen 6C",
+   "postnr": "254 57",
+   "ort": "Helsingborg",
+   "omrade": "Drottninghög",
+   "rum": 2,
+   "m2": 55,
+   "hyra": 8509,
+   "van": null,
+   "byggar": 2022,
+   "inflytt": "2027-04-01",
+   "upplagd": "2026-12-15",
+   "sista": "2026-12-20",
+   "lat": 56.064125,
+   "lng": 12.719186,
+   "urval": "ko",
+   "finns": [
+    "Hiss",
+    "Säkerhetsdörr",
+    "Torktumlare",
+    "Tvättmaskin",
+    "Uteplats",
+    "Värme ingår"
+   ],
+   "sedd": "2026-12-15",
+   "foto": {
+    "g": "6c6c34a8-f3ad-417d-a026-906522f5d40e"
+   }
+  },
+  {
    "id": "hbg-1121-01-0073",
    "vard": "helsingborgshem",
    "url": "https://helsingborgshem.se/ledigt/detalj/id/1121-01-0073",
@@ -62,6 +151,38 @@
    "sedd": "2026-12-15",
    "foto": {
     "g": "ad1677d5-23c0-4458-82b7-2b037082f281"
+   }
+  },
+  {
+   "id": "hbg-2131-01-0060",
+   "vard": "helsingborgshem",
+   "url": "https://helsingborgshem.se/ledigt/detalj/id/2131-01-0060",
+   "gata": "Ringstorpsvägen 28",
+   "postnr": "254 45",
+   "ort": "Helsingborg",
+   "omrade": "Ringstorp",
+   "rum": 2,
+   "m2": 65,
+   "hyra": 12139,
+   "van": null,
+   "byggar": 2015,
+   "inflytt": "2027-03-01",
+   "upplagd": "2026-12-15",
+   "sista": null,
+   "lat": 56.062237,
+   "lng": 12.701607,
+   "urval": "ko",
+   "finns": [
+    "Diskmaskin",
+    "Hiss",
+    "Säkerhetsdörr",
+    "Torktumlare",
+    "Tvättmaskin",
+    "Uteplats"
+   ],
+   "sedd": "2026-12-15",
+   "foto": {
+    "g": "942f6878-f615-4346-a2c6-b8167d97ad47"
    }
   },
   {
@@ -209,38 +330,6 @@
    "sedd": "2026-12-13",
    "foto": {
     "g": "d358a724-c941-4504-9c88-6f8eda9b8bef"
-   }
-  },
-  {
-   "id": "hbg-1191-01-0435",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1191-01-0435",
-   "gata": "Liebäckskroken 8",
-   "postnr": "256 58",
-   "ort": "Helsingborg",
-   "omrade": "Elineberg",
-   "rum": 2,
-   "m2": 57,
-   "hyra": 9819,
-   "van": 6,
-   "byggar": 2016,
-   "inflytt": "2027-03-16",
-   "upplagd": "2026-12-13",
-   "sista": null,
-   "lat": 56.031116,
-   "lng": 12.723203,
-   "urval": "snabb",
-   "finns": [
-    "Balkong",
-    "Diskmaskin",
-    "Hiss",
-    "Säkerhetsdörr",
-    "Torktumlare",
-    "Tvättmaskin"
-   ],
-   "sedd": "2026-12-13",
-   "foto": {
-    "g": "0366523d-317a-4480-a7e2-e153d5050487"
    }
   },
   {
@@ -1120,38 +1209,6 @@
    }
   },
   {
-   "id": "hbg-1261-01-0084",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1261-01-0084",
-   "gata": "Kurirgatan 26A",
-   "postnr": "254 53",
-   "ort": "Helsingborg",
-   "omrade": "Ringstorp",
-   "rum": 3,
-   "m2": 75,
-   "hyra": 9081,
-   "van": 2,
-   "byggar": 1964,
-   "inflytt": "2027-01-01",
-   "upplagd": "2026-11-30",
-   "sista": null,
-   "lat": 56.064125,
-   "lng": 12.706539,
-   "urval": "snabb",
-   "finns": [
-    "Balkong",
-    "Hiss",
-    "Inglasad balkong",
-    "Säkerhetsdörr",
-    "Vatten ingår",
-    "Värme ingår"
-   ],
-   "sedd": "2026-11-30",
-   "foto": {
-    "g": "1f8a231c-4ae3-4fab-a7f3-032e82270b4d"
-   }
-  },
-  {
    "id": "hbg-1321-01-0214",
    "vard": "helsingborgshem",
    "url": "https://helsingborgshem.se/ledigt/detalj/id/1321-01-0214",
@@ -1212,68 +1269,6 @@
    }
   },
   {
-   "id": "hbg-1131-01-0041",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1131-01-0041",
-   "gata": "Norra Stenbocksgatan 27",
-   "postnr": "254 43",
-   "ort": "Helsingborg",
-   "omrade": "Tågaborg",
-   "rum": 3,
-   "m2": 66,
-   "hyra": 9531,
-   "van": 2,
-   "byggar": 1948,
-   "inflytt": "2027-01-01",
-   "upplagd": "2026-11-25",
-   "sista": null,
-   "lat": 56.058826,
-   "lng": 12.696476,
-   "urval": "snabb",
-   "finns": [
-    "Balkong",
-    "Inglasad balkong",
-    "Säkerhetsdörr",
-    "Vatten ingår",
-    "Värme ingår"
-   ],
-   "sedd": "2026-11-30",
-   "foto": {
-    "g": "e4c45e5c-38c8-451b-b1d6-df71b7a6f0b7"
-   }
-  },
-  {
-   "id": "hbg-1271-01-0338",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1271-01-0338",
-   "gata": "Lägervägen 1A",
-   "postnr": "254 20",
-   "ort": "Helsingborg",
-   "omrade": "Fredriksdal",
-   "rum": 3,
-   "m2": 77,
-   "hyra": 10606,
-   "van": 2,
-   "byggar": 1966,
-   "inflytt": "2027-02-01",
-   "upplagd": "2026-11-25",
-   "sista": null,
-   "lat": 56.061474,
-   "lng": 12.712653,
-   "urval": "snabb",
-   "finns": [
-    "Balkong",
-    "Hiss",
-    "Säkerhetsdörr",
-    "Vatten ingår",
-    "Värme ingår"
-   ],
-   "sedd": "2026-11-30",
-   "foto": {
-    "g": "2102a951-8179-4709-abe7-3cbcd3e410c1"
-   }
-  },
-  {
    "id": "jef-6410-0017",
    "vard": "jefast",
    "url": "https://www.jefast.se/ledigt/detalj/id/6410-0017",
@@ -1326,36 +1321,6 @@
    "sedd": "2026-11-30",
    "foto": {
     "g": "7047a6d5-646c-42c1-8ea5-c319a29d918b"
-   }
-  },
-  {
-   "id": "hbg-1261-01-0068",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1261-01-0068",
-   "gata": "Kurirgatan 26B",
-   "postnr": "254 53",
-   "ort": "Helsingborg",
-   "omrade": "Ringstorp",
-   "rum": 3,
-   "m2": 77,
-   "hyra": 8083,
-   "van": 3,
-   "byggar": 1964,
-   "inflytt": "2026-12-01",
-   "upplagd": "2026-11-23",
-   "sista": null,
-   "lat": 56.06401,
-   "lng": 12.706806,
-   "urval": "snabb",
-   "finns": [
-    "Balkong",
-    "Hiss",
-    "Vatten ingår",
-    "Värme ingår"
-   ],
-   "sedd": "2026-11-30",
-   "foto": {
-    "g": "1f8a231c-4ae3-4fab-a7f3-032e82270b4d"
    }
   },
   {
@@ -1556,35 +1521,6 @@
    }
   },
   {
-   "id": "hei-1284100-1116",
-   "vard": "heimstaden",
-   "url": "https://mitt.heimstaden.com/ledigt/detalj/id/1284100-1116",
-   "gata": "Håkan Lundbergs gata 26",
-   "postnr": "252 33",
-   "ort": "Helsingborg",
-   "omrade": "Söder",
-   "rum": 2,
-   "m2": 40,
-   "hyra": 7502,
-   "van": 1,
-   "byggar": 2018,
-   "inflytt": "2027-02-01",
-   "upplagd": "2026-11-12",
-   "sista": null,
-   "lat": 56.035896,
-   "lng": 12.707132,
-   "urval": "reg",
-   "finns": [
-    "Diskmaskin",
-    "Hiss",
-    "Säkerhetsdörr"
-   ],
-   "sedd": "2026-11-30",
-   "foto": {
-    "g": "847d84f2-51fb-43ef-90fd-cdd901b5741a"
-   }
-  },
-  {
    "id": "jef-6900-1906",
    "vard": "jefast",
    "url": "https://www.jefast.se/ledigt/detalj/id/6900-1906",
@@ -1780,8 +1716,8 @@
    12.6898
   ],
   "Fredriksdal": [
-   56.0615,
-   12.7127
+   56.0611,
+   12.7231
   ],
   "Tågaborg": [
    56.0569,
@@ -1816,8 +1752,8 @@
    12.6979
   ],
   "Drottninghög": [
-   56.0633,
-   12.7175
+   56.0641,
+   12.7192
   ],
   "Ringstorp": [
    56.0653,
