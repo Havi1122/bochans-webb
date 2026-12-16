@@ -1,6 +1,38 @@
 {
- "uppdaterad": "2026-12-15T13:03:27.675Z",
+ "uppdaterad": "2026-12-16T05:15:45.476Z",
  "hem": [
+  {
+   "id": "hbg-1321-01-0142",
+   "vard": "helsingborgshem",
+   "url": "https://helsingborgshem.se/ledigt/detalj/id/1321-01-0142",
+   "gata": "Närlundavägen 15",
+   "postnr": "252 75",
+   "ort": "Helsingborg",
+   "omrade": "Närlunda",
+   "rum": 1,
+   "m2": 42,
+   "hyra": 5843,
+   "van": 1,
+   "byggar": 1970,
+   "inflytt": "2027-03-01",
+   "upplagd": "2026-12-16",
+   "sista": null,
+   "lat": 56.033417,
+   "lng": 12.721813,
+   "urval": "snabb",
+   "finns": [
+    "Balkong",
+    "Hiss",
+    "Inglasad balkong",
+    "Säkerhetsdörr",
+    "Vatten ingår",
+    "Värme ingår"
+   ],
+   "sedd": "2026-12-16",
+   "foto": {
+    "g": "3924fe70-f1a9-4163-beb0-4a2721d84212"
+   }
+  },
   {
    "id": "hbg-1241-01-0102",
    "vard": "helsingborgshem",
@@ -98,7 +130,7 @@
    "ort": "Helsingborg",
    "omrade": "Drottninghög",
    "rum": 2,
-   "m2": 55,
+   "m2": 56,
    "hyra": 8509,
    "van": null,
    "byggar": 2022,
@@ -333,37 +365,6 @@
    }
   },
   {
-   "id": "hbg-1171-01-0269",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1171-01-0269",
-   "gata": "Jönköpingsgatan 56D",
-   "postnr": "252 50",
-   "ort": "Helsingborg",
-   "omrade": "Wilson Park",
-   "rum": 1,
-   "m2": 41,
-   "hyra": 5607,
-   "van": null,
-   "byggar": 1952,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-12-12",
-   "sista": "2026-12-15",
-   "lat": 56.042183,
-   "lng": 12.721999,
-   "urval": "ko",
-   "max25": true,
-   "finns": [
-    "Balkong",
-    "Säkerhetsdörr",
-    "Vatten ingår",
-    "Värme ingår"
-   ],
-   "sedd": "2026-12-12",
-   "foto": {
-    "g": "ab26651f-dd70-4cd6-8828-c9106e32b5cd"
-   }
-  },
-  {
    "id": "hbg-1321-01-0165",
    "vard": "helsingborgshem",
    "url": "https://helsingborgshem.se/ledigt/detalj/id/1321-01-0165",
@@ -393,70 +394,6 @@
    "sedd": "2026-12-12",
    "foto": {
     "g": "3924fe70-f1a9-4163-beb0-4a2721d84212"
-   }
-  },
-  {
-   "id": "hbg-1381-01-0027",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1381-01-0027",
-   "gata": "Tyringegatan 72",
-   "postnr": "252 76",
-   "ort": "Helsingborg",
-   "omrade": "Husensjö",
-   "rum": 2,
-   "m2": 60,
-   "hyra": 10169,
-   "van": 6,
-   "byggar": 1979,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-12-12",
-   "sista": "2026-12-15",
-   "lat": 56.051487,
-   "lng": 12.719215,
-   "urval": "ko",
-   "finns": [
-    "Balkong",
-    "Diskmaskin",
-    "Hiss",
-    "Säkerhetsdörr",
-    "Tvättmaskin",
-    "Vatten ingår"
-   ],
-   "sedd": "2026-12-12",
-   "foto": {
-    "g": "99346821-737d-43d1-a4b0-636ddf38e71c"
-   }
-  },
-  {
-   "id": "hbg-1981-01-0095",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1981-01-0095",
-   "gata": "Stuvaregatan 6",
-   "postnr": "252 67",
-   "ort": "Helsingborg",
-   "omrade": "Centrum",
-   "rum": 3,
-   "m2": 112,
-   "hyra": 21238,
-   "van": 5,
-   "byggar": 1999,
-   "inflytt": "2027-05-01",
-   "upplagd": "2026-12-12",
-   "sista": "2026-12-15",
-   "lat": 56.04894,
-   "lng": 12.687427,
-   "urval": "ko",
-   "finns": [
-    "Balkong",
-    "Diskmaskin",
-    "Hiss",
-    "Inglasad balkong",
-    "Säkerhetsdörr",
-    "Torktumlare"
-   ],
-   "sedd": "2026-12-13",
-   "foto": {
-    "g": "389790ba-04aa-4831-8286-749dd06b9cc0"
    }
   },
   {
@@ -492,38 +429,6 @@
    }
   },
   {
-   "id": "hbg-1191-01-0473",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1191-01-0473",
-   "gata": "Harlyckegatan 1",
-   "postnr": "256 58",
-   "ort": "Helsingborg",
-   "omrade": "Elineberg",
-   "rum": 2,
-   "m2": 55,
-   "hyra": 10769,
-   "van": 4,
-   "byggar": 2016,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-12-11",
-   "sista": "2026-12-15",
-   "lat": 56.031006,
-   "lng": 12.724152,
-   "urval": "ko",
-   "finns": [
-    "Balkong",
-    "Diskmaskin",
-    "Hiss",
-    "Säkerhetsdörr",
-    "Torktumlare",
-    "Tvättmaskin"
-   ],
-   "sedd": "2026-12-11",
-   "foto": {
-    "g": "1c2329ab-b27c-4eda-99df-095e2ccd2cbe"
-   }
-  },
-  {
    "id": "hbg-2211-01-0048",
    "vard": "helsingborgshem",
    "url": "https://helsingborgshem.se/ledigt/detalj/id/2211-01-0048",
@@ -553,38 +458,6 @@
    "sedd": "2026-12-11",
    "foto": {
     "g": "bfb2f91b-9592-408c-8028-3fe5628e28e3"
-   }
-  },
-  {
-   "id": "hbg-1771-01-0093",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1771-01-0093",
-   "gata": "Norra Vallgatan 46",
-   "postnr": "252 34",
-   "ort": "Helsingborg",
-   "omrade": "Slottshöjden",
-   "rum": 3,
-   "m2": 92,
-   "hyra": 14673,
-   "van": 5,
-   "byggar": 1965,
-   "inflytt": "2027-04-01",
-   "upplagd": "2026-12-11",
-   "sista": "2026-12-15",
-   "lat": 56.051414,
-   "lng": 12.69677,
-   "urval": "ko",
-   "finns": [
-    "Balkong",
-    "Hiss",
-    "Inglasad balkong",
-    "Säkerhetsdörr",
-    "Torktumlare",
-    "Tvättmaskin"
-   ],
-   "sedd": "2026-12-12",
-   "foto": {
-    "g": "241047fb-7067-40a4-b936-5257fdfac49c"
    }
   },
   {
@@ -1126,33 +999,6 @@
    }
   },
   {
-   "id": "bri-21910002",
-   "vard": "brinova",
-   "url": "https://marknad.brinova.se/ledigt/detalj/id/21910002",
-   "gata": "Skaragatan 90 D",
-   "postnr": "252 63",
-   "ort": "Helsingborg",
-   "omrade": "Rosengård",
-   "rum": 3,
-   "m2": 71,
-   "hyra": 12535,
-   "van": 2,
-   "byggar": 2020,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-12-01",
-   "sista": "2027-01-13",
-   "lat": 56.050503,
-   "lng": 12.727006,
-   "urval": "urval",
-   "finns": [
-    "Balkong"
-   ],
-   "sedd": "2026-12-02",
-   "foto": {
-    "g": "6450e222-dcea-499a-ae1f-98d2d8afab24"
-   }
-  },
-  {
    "id": "hbg-1221-01-0014",
    "vard": "helsingborgshem",
    "url": "https://helsingborgshem.se/ledigt/detalj/id/1221-01-0014",
@@ -1181,31 +1027,6 @@
    "sedd": "2026-11-30",
    "foto": {
     "g": "367b8058-1398-47e8-959f-86a2cc2560c4"
-   }
-  },
-  {
-   "id": "bri-21810016",
-   "vard": "brinova",
-   "url": "https://marknad.brinova.se/ledigt/detalj/id/21810016",
-   "gata": "Hälsovägen 40",
-   "postnr": "254 42",
-   "ort": "Helsingborg",
-   "omrade": "Centrum",
-   "rum": 1,
-   "m2": 35,
-   "hyra": 7303,
-   "van": 4,
-   "byggar": 1939,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-11-30",
-   "sista": "2027-01-22",
-   "lat": 56.05548,
-   "lng": 12.699558,
-   "urval": "urval",
-   "finns": [],
-   "sedd": "2026-11-30",
-   "foto": {
-    "g": "5e87d6d0-8b9e-44f6-a51b-8a6b8e48c680"
    }
   },
   {
@@ -1700,8 +1521,8 @@
    12.7255
   ],
   "Wilson Park": [
-   56.0422,
-   12.722
+   56.043,
+   12.7219
   ],
   "Närlunda": [
    56.0327,
