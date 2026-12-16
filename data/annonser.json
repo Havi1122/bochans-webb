@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-16T05:15:45.476Z",
+ "uppdaterad": "2026-12-16T12:21:56.160Z",
  "hem": [
   {
    "id": "hbg-1321-01-0142",
@@ -31,6 +31,38 @@
    "sedd": "2026-12-16",
    "foto": {
     "g": "3924fe70-f1a9-4163-beb0-4a2721d84212"
+   }
+  },
+  {
+   "id": "hbg-2211-01-0015",
+   "vard": "helsingborgshem",
+   "url": "https://helsingborgshem.se/ledigt/detalj/id/2211-01-0015",
+   "gata": "Diakongatan 2",
+   "postnr": "254 51",
+   "ort": "Helsingborg",
+   "omrade": "Pålsjö",
+   "rum": 2,
+   "m2": 55,
+   "hyra": 11897,
+   "van": 3,
+   "byggar": 2022,
+   "inflytt": "2027-03-01",
+   "upplagd": "2026-12-16",
+   "sista": "2026-12-20",
+   "lat": 56.075363,
+   "lng": 12.692913,
+   "urval": "ko",
+   "finns": [
+    "Balkong",
+    "Diskmaskin",
+    "Hiss",
+    "Säkerhetsdörr",
+    "Torktumlare",
+    "Tvättmaskin"
+   ],
+   "sedd": "2026-12-16",
+   "foto": {
+    "g": "101df87f-f31a-49b7-9fbe-7a8e078d2242"
    }
   },
   {
@@ -637,60 +669,6 @@
    "sedd": "2026-12-10",
    "foto": {
     "g": "c4ea2a98-9be6-41c7-ac7d-b54b8c49a748"
-   }
-  },
-  {
-   "id": "hei-1285100-1003",
-   "vard": "heimstaden",
-   "url": "https://mitt.heimstaden.com/ledigt/detalj/id/1285100-1003",
-   "gata": "Grepgatan 52",
-   "postnr": "254 48",
-   "ort": "Helsingborg",
-   "omrade": "Mariastaden",
-   "rum": 2,
-   "m2": 53,
-   "hyra": 8205,
-   "van": null,
-   "byggar": 2018,
-   "inflytt": "2027-02-01",
-   "upplagd": "2026-12-08",
-   "sista": null,
-   "lat": 56.081486,
-   "lng": 12.705904,
-   "urval": "reg",
-   "finns": [],
-   "sedd": "2026-11-30",
-   "foto": {
-    "g": "c1d40b62-a920-41b9-8568-2e28dc876f49"
-   }
-  },
-  {
-   "id": "hei-1285100-1204",
-   "vard": "heimstaden",
-   "url": "https://mitt.heimstaden.com/ledigt/detalj/id/1285100-1204",
-   "gata": "Grepgatan 52",
-   "postnr": "254 48",
-   "ort": "Helsingborg",
-   "omrade": "Mariastaden",
-   "rum": 2,
-   "m2": 53,
-   "hyra": 8205,
-   "van": 2,
-   "byggar": 2018,
-   "inflytt": "2027-02-15",
-   "upplagd": "2026-12-08",
-   "sista": null,
-   "lat": 56.081486,
-   "lng": 12.705904,
-   "urval": "reg",
-   "finns": [
-    "Balkong",
-    "Diskmaskin",
-    "Hiss"
-   ],
-   "sedd": "2026-11-30",
-   "foto": {
-    "g": "eba10ef3-76ea-4dcc-bbe1-5a6e89a8be96"
    }
   },
   {
@@ -1565,8 +1543,8 @@
    12.7007
   ],
   "Mariastaden": [
-   56.0815,
-   12.7059
+   56.0778,
+   12.7009
   ],
   "Maria Park": [
    56.0816,
