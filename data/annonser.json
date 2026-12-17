@@ -1,6 +1,66 @@
 {
- "uppdaterad": "2026-12-16T12:21:56.160Z",
+ "uppdaterad": "2026-12-17T05:18:36.659Z",
  "hem": [
+  {
+   "id": "hbg-2131-01-0070",
+   "vard": "helsingborgshem",
+   "url": "https://helsingborgshem.se/ledigt/detalj/id/2131-01-0070",
+   "gata": "Ringstorpsvägen 28",
+   "postnr": "254 45",
+   "ort": "Helsingborg",
+   "omrade": "Ringstorp",
+   "rum": 3,
+   "m2": 78,
+   "hyra": 13821,
+   "van": 2,
+   "byggar": 2015,
+   "inflytt": "2027-04-01",
+   "upplagd": "2026-12-17",
+   "sista": "2026-12-20",
+   "lat": 56.062237,
+   "lng": 12.701607,
+   "urval": "ko",
+   "finns": [
+    "Balkong",
+    "Diskmaskin",
+    "Hiss",
+    "Inglasad balkong",
+    "Säkerhetsdörr",
+    "Torktumlare"
+   ],
+   "sedd": "2026-12-17",
+   "foto": {
+    "g": "6a79bd2f-b8e9-44ff-a887-0fab55a62892"
+   }
+  },
+  {
+   "id": "jef-6210-1619",
+   "vard": "jefast",
+   "url": "https://www.jefast.se/ledigt/detalj/id/6210-1619",
+   "gata": "Södergatan 13",
+   "postnr": "252 18",
+   "ort": "Helsingborg",
+   "omrade": "Söder",
+   "rum": 3,
+   "m2": 83,
+   "hyra": 149,
+   "van": 5,
+   "byggar": 1933,
+   "inflytt": "2027-03-01",
+   "upplagd": "2026-12-16",
+   "sista": "2026-12-22",
+   "lat": 56.040737,
+   "lng": 12.702085,
+   "urval": "ko",
+   "finns": [
+    "Balkong",
+    "Terrass"
+   ],
+   "sedd": "2026-12-17",
+   "foto": {
+    "g": "e1862f1d-fadd-4629-83ab-4f33e777e782"
+   }
+  },
   {
    "id": "hbg-1321-01-0142",
    "vard": "helsingborgshem",
@@ -31,6 +91,265 @@
    "sedd": "2026-12-16",
    "foto": {
     "g": "3924fe70-f1a9-4163-beb0-4a2721d84212"
+   }
+  },
+  {
+   "id": "hei-1285100-1037",
+   "vard": "heimstaden",
+   "url": "https://mitt.heimstaden.com/ledigt/detalj/id/1285100-1037",
+   "gata": "Grepgatan 46",
+   "postnr": "254 48",
+   "ort": "Helsingborg",
+   "omrade": "Mariastaden",
+   "rum": 1,
+   "m2": 35,
+   "hyra": 6088,
+   "van": null,
+   "byggar": 2018,
+   "inflytt": "2027-03-01",
+   "upplagd": "2026-12-16",
+   "sista": null,
+   "lat": 56.081085,
+   "lng": 12.706137,
+   "urval": "reg",
+   "finns": [
+    "Hiss",
+    "Säkerhetsdörr"
+   ],
+   "sedd": "2026-12-17",
+   "foto": {
+    "g": "a8bd4047-9f3f-4d88-b7b2-b54ab6cc09d1"
+   }
+  },
+  {
+   "id": "hei-1285100-1130",
+   "vard": "heimstaden",
+   "url": "https://mitt.heimstaden.com/ledigt/detalj/id/1285100-1130",
+   "gata": "Spannmålsgatan 1",
+   "postnr": "254 48",
+   "ort": "Helsingborg",
+   "omrade": "Mariastaden",
+   "rum": 1,
+   "m2": 35,
+   "hyra": 6088,
+   "van": 1,
+   "byggar": 2018,
+   "inflytt": "2027-03-01",
+   "upplagd": "2026-12-16",
+   "sista": null,
+   "lat": 56.081608,
+   "lng": 12.707238,
+   "urval": "reg",
+   "finns": [
+    "Balkong",
+    "Hiss",
+    "Säkerhetsdörr"
+   ],
+   "sedd": "2026-12-17",
+   "foto": {
+    "g": "d5ba300f-57d8-4531-b1f8-caf3fea3e409"
+   }
+  },
+  {
+   "id": "hbg-1151-01-0178",
+   "vard": "helsingborgshem",
+   "url": "https://helsingborgshem.se/ledigt/detalj/id/1151-01-0178",
+   "gata": "Brunnbäcksgatan 2A",
+   "postnr": "252 31",
+   "ort": "Helsingborg",
+   "omrade": "Lussebäcken",
+   "rum": 1,
+   "m2": 42,
+   "hyra": 6597,
+   "van": null,
+   "byggar": 1951,
+   "inflytt": "2027-03-01",
+   "upplagd": "2026-12-16",
+   "sista": null,
+   "lat": 56.020206,
+   "lng": 12.725081,
+   "urval": "snabb",
+   "finns": [
+    "Balkong",
+    "Inglasad balkong",
+    "Säkerhetsdörr",
+    "Uteplats",
+    "Vatten ingår",
+    "Värme ingår"
+   ],
+   "sedd": "2026-12-17",
+   "foto": {
+    "g": "4367c846-ceaf-4478-ac05-1b328494d701"
+   }
+  },
+  {
+   "id": "hei-1284130-1412",
+   "vard": "heimstaden",
+   "url": "https://mitt.heimstaden.com/ledigt/detalj/id/1284130-1412",
+   "gata": "Håkan Lundbergs gata 22",
+   "postnr": "252 33",
+   "ort": "Helsingborg",
+   "omrade": "Söder",
+   "rum": 1,
+   "m2": 35,
+   "hyra": 6620,
+   "van": 4,
+   "byggar": 2018,
+   "inflytt": "2027-04-01",
+   "upplagd": "2026-12-16",
+   "sista": null,
+   "lat": 56.03584,
+   "lng": 12.706027,
+   "urval": "reg",
+   "finns": [
+    "Hiss",
+    "Säkerhetsdörr"
+   ],
+   "sedd": "2026-12-17",
+   "foto": {
+    "g": "0c73da12-7fd0-40a0-8282-0035a935e5a8"
+   }
+  },
+  {
+   "id": "hei-1284100-1415",
+   "vard": "heimstaden",
+   "url": "https://mitt.heimstaden.com/ledigt/detalj/id/1284100-1415",
+   "gata": "Håkan Lundbergs gata 26",
+   "postnr": "252 33",
+   "ort": "Helsingborg",
+   "omrade": "Söder",
+   "rum": 2,
+   "m2": 40,
+   "hyra": 7502,
+   "van": 4,
+   "byggar": 2018,
+   "inflytt": "2027-03-01",
+   "upplagd": "2026-12-16",
+   "sista": null,
+   "lat": 56.035896,
+   "lng": 12.707132,
+   "urval": "reg",
+   "finns": [
+    "Balkong",
+    "Diskmaskin",
+    "Hiss",
+    "Säkerhetsdörr"
+   ],
+   "sedd": "2026-12-17",
+   "foto": {
+    "g": "2d6a5368-db32-49dd-b98e-031628e4fae1"
+   }
+  },
+  {
+   "id": "hei-1285100-1440",
+   "vard": "heimstaden",
+   "url": "https://mitt.heimstaden.com/ledigt/detalj/id/1285100-1440",
+   "gata": "Grepgatan 60",
+   "postnr": "254 48",
+   "ort": "Helsingborg",
+   "omrade": "Mariastaden",
+   "rum": 2,
+   "m2": 53,
+   "hyra": 8205,
+   "van": 4,
+   "byggar": 2018,
+   "inflytt": "2027-03-01",
+   "upplagd": "2026-12-16",
+   "sista": null,
+   "lat": 56.081264,
+   "lng": 12.706862,
+   "urval": "reg",
+   "finns": [
+    "Balkong",
+    "Diskmaskin",
+    "Hiss",
+    "Säkerhetsdörr"
+   ],
+   "sedd": "2026-12-17",
+   "foto": {
+    "g": "eba10ef3-76ea-4dcc-bbe1-5a6e89a8be96"
+   }
+  },
+  {
+   "id": "jef-6220-3222",
+   "vard": "jefast",
+   "url": "https://www.jefast.se/ledigt/detalj/id/6220-3222",
+   "gata": "Smedjegatan 4",
+   "postnr": "252 26",
+   "ort": "Helsingborg",
+   "omrade": "Söder",
+   "rum": 3,
+   "m2": 83,
+   "hyra": 10090,
+   "van": 1,
+   "byggar": 1987,
+   "inflytt": "2027-03-01",
+   "upplagd": "2026-12-16",
+   "sista": "2027-01-06",
+   "lat": 56.040627,
+   "lng": 12.702904,
+   "urval": "ko",
+   "finns": [],
+   "sedd": "2026-12-17",
+   "foto": {
+    "g": "bbf50f5f-3d0a-461b-a1e9-d2beda8cbc0c"
+   }
+  },
+  {
+   "id": "hei-1285100-1406",
+   "vard": "heimstaden",
+   "url": "https://mitt.heimstaden.com/ledigt/detalj/id/1285100-1406",
+   "gata": "Grepgatan 52",
+   "postnr": "254 48",
+   "ort": "Helsingborg",
+   "omrade": "Mariastaden",
+   "rum": 3,
+   "m2": 76,
+   "hyra": 10586,
+   "van": 4,
+   "byggar": 2018,
+   "inflytt": "2027-03-01",
+   "upplagd": "2026-12-16",
+   "sista": null,
+   "lat": 56.081486,
+   "lng": 12.705904,
+   "urval": "reg",
+   "finns": [
+    "Balkong",
+    "Diskmaskin",
+    "Hiss"
+   ],
+   "sedd": "2026-12-17",
+   "foto": {
+    "g": "dedd959b-c364-4374-99a3-aec349e7b08e"
+   }
+  },
+  {
+   "id": "jef-6410-0007",
+   "vard": "jefast",
+   "url": "https://www.jefast.se/ledigt/detalj/id/6410-0007",
+   "gata": "Södergatan 11 A",
+   "postnr": "252 18",
+   "ort": "Helsingborg",
+   "omrade": "Söder",
+   "rum": 3,
+   "m2": 84,
+   "hyra": 11616,
+   "van": 8,
+   "byggar": null,
+   "inflytt": "2027-03-01",
+   "upplagd": "2026-12-16",
+   "sista": "2027-01-06",
+   "lat": 56.041553,
+   "lng": 12.701727,
+   "urval": "ko",
+   "finns": [
+    "Balkong",
+    "Hiss"
+   ],
+   "sedd": "2026-12-17",
+   "foto": {
+    "g": "d0b31e25-15cf-43b4-a334-aefc297cb484"
    }
   },
   {
@@ -1175,37 +1494,6 @@
    }
   },
   {
-   "id": "hei-1284130-1411",
-   "vard": "heimstaden",
-   "url": "https://mitt.heimstaden.com/ledigt/detalj/id/1284130-1411",
-   "gata": "Håkan Lundbergs gata 22",
-   "postnr": "252 33",
-   "ort": "Helsingborg",
-   "omrade": "Söder",
-   "rum": 2,
-   "m2": 40,
-   "hyra": 7502,
-   "van": 4,
-   "byggar": 2018,
-   "inflytt": "2027-02-01",
-   "upplagd": "2026-11-19",
-   "sista": null,
-   "lat": 56.03584,
-   "lng": 12.706027,
-   "urval": "reg",
-   "finns": [
-    "Balkong",
-    "Diskmaskin",
-    "Hiss",
-    "Säkerhetsdörr",
-    "Tvättmaskin"
-   ],
-   "sedd": "2026-11-30",
-   "foto": {
-    "g": "84679670-d756-4394-abbf-1fa9c77af278"
-   }
-  },
-  {
    "id": "hei-1284120-1411",
    "vard": "heimstaden",
    "url": "https://mitt.heimstaden.com/ledigt/detalj/id/1284120-1411",
@@ -1263,33 +1551,6 @@
    "sedd": "2026-11-30",
    "foto": {
     "g": "d358a724-c941-4504-9c88-6f8eda9b8bef"
-   }
-  },
-  {
-   "id": "bri-21910022",
-   "vard": "brinova",
-   "url": "https://marknad.brinova.se/ledigt/detalj/id/21910022",
-   "gata": "Skaragatan 90 D",
-   "postnr": "252 63",
-   "ort": "Helsingborg",
-   "omrade": "Rosengård",
-   "rum": 3,
-   "m2": 71,
-   "hyra": 13109,
-   "van": 7,
-   "byggar": 2020,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-11-18",
-   "sista": "2027-01-15",
-   "lat": 56.050503,
-   "lng": 12.727006,
-   "urval": "urval",
-   "finns": [
-    "Balkong"
-   ],
-   "sedd": "2026-11-30",
-   "foto": {
-    "g": "5be5ef46-ea0a-40fe-ace9-558bc51b8ffe"
    }
   },
   {
@@ -1491,7 +1752,9 @@
   "56.0489,12.6898": "Centrum",
   "56.0413,12.7018": "Söder",
   "56.0407,12.7021": "Söder",
-  "56.0404,12.7007": "Söder"
+  "56.0404,12.7007": "Söder",
+  "56.0406,12.7029": "Söder",
+  "56.0416,12.7017": "Söder"
  },
  "omraden": {
   "Elineberg": [
@@ -1573,6 +1836,10 @@
   "Högaborg": [
    56.0404,
    12.7157
+  ],
+  "Lussebäcken": [
+   56.0202,
+   12.7251
   ]
  }
 }
