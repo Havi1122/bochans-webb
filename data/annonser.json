@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-18T05:18:00.965Z",
+ "uppdaterad": "2026-12-18T12:14:43.378Z",
  "hem": [
   {
    "id": "hbg-1471-01-0074",
@@ -125,6 +125,33 @@
    "sedd": "2026-12-18",
    "foto": {
     "g": "aae1cc96-8523-424d-84d8-52f5a2e9470c"
+   }
+  },
+  {
+   "id": "bri-21910050",
+   "vard": "brinova",
+   "url": "https://marknad.brinova.se/ledigt/detalj/id/21910050",
+   "gata": "Skaragatan 92 A",
+   "postnr": "252 63",
+   "ort": "Helsingborg",
+   "omrade": "Rosengård",
+   "rum": 3,
+   "m2": 71,
+   "hyra": 13109,
+   "van": 6,
+   "byggar": 2020,
+   "inflytt": "2027-04-01",
+   "upplagd": "2026-12-18",
+   "sista": "2026-12-31",
+   "lat": null,
+   "lng": null,
+   "urval": "urval",
+   "finns": [
+    "Balkong"
+   ],
+   "sedd": "2026-12-18",
+   "foto": {
+    "g": "7e5e4677-23a5-4941-87e2-08379c1bfeb5"
    }
   },
   {
@@ -357,38 +384,6 @@
    }
   },
   {
-   "id": "hbg-1051-01-1188",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1051-01-1188",
-   "gata": "Dalhemsvägen 125B",
-   "postnr": "254 60",
-   "ort": "Helsingborg",
-   "omrade": "Dalhem",
-   "rum": 2,
-   "m2": 66,
-   "hyra": 9734,
-   "van": 1,
-   "byggar": 1973,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-12-17",
-   "sista": null,
-   "lat": 56.06556,
-   "lng": 12.741708,
-   "urval": "snabb",
-   "finns": [
-    "Balkong",
-    "Diskmaskin",
-    "Inglasad balkong",
-    "Säkerhetsdörr",
-    "Torktumlare",
-    "Tvättmaskin"
-   ],
-   "sedd": "2026-12-17",
-   "foto": {
-    "g": "154fb35b-1ac1-4a48-8e63-01b5613395bf"
-   }
-  },
-  {
    "id": "bri-21240047",
    "vard": "brinova",
    "url": "https://marknad.brinova.se/ledigt/detalj/id/21240047",
@@ -507,34 +502,6 @@
    "sedd": "2026-12-17",
    "foto": {
     "g": "6a79bd2f-b8e9-44ff-a887-0fab55a62892"
-   }
-  },
-  {
-   "id": "jef-6210-1619",
-   "vard": "jefast",
-   "url": "https://www.jefast.se/ledigt/detalj/id/6210-1619",
-   "gata": "Södergatan 13",
-   "postnr": "252 18",
-   "ort": "Helsingborg",
-   "omrade": "Söder",
-   "rum": 3,
-   "m2": 83,
-   "hyra": 149,
-   "van": 5,
-   "byggar": 1933,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-12-16",
-   "sista": "2026-12-22",
-   "lat": 56.040737,
-   "lng": 12.702085,
-   "urval": "ko",
-   "finns": [
-    "Balkong",
-    "Terrass"
-   ],
-   "sedd": "2026-12-17",
-   "foto": {
-    "g": "e1862f1d-fadd-4629-83ab-4f33e777e782"
    }
   },
   {
@@ -1976,8 +1943,8 @@
    12.7251
   ],
   "Dalhem": [
-   56.0656,
-   12.7417
+   56.0637,
+   12.7372
   ]
  }
 }
