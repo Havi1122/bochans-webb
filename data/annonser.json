@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-19T05:10:05.973Z",
+ "uppdaterad": "2026-12-19T12:06:09.548Z",
  "hem": [
   {
    "id": "bri-21210064",
@@ -132,6 +132,38 @@
    "sedd": "2026-12-19",
    "foto": {
     "g": "d7359abc-c3f5-4853-abfa-2f3b05462306"
+   }
+  },
+  {
+   "id": "hbg-2091-01-0103",
+   "vard": "helsingborgshem",
+   "url": "https://helsingborgshem.se/ledigt/detalj/id/2091-01-0103",
+   "gata": "Beridarevägen 44",
+   "postnr": "254 84",
+   "ort": "Helsingborg",
+   "omrade": "Laröd",
+   "rum": 2,
+   "m2": 54,
+   "hyra": 10330,
+   "van": null,
+   "byggar": 2012,
+   "inflytt": "2027-03-01",
+   "upplagd": "2026-12-19",
+   "sista": "2026-12-22",
+   "lat": 56.095528,
+   "lng": 12.663348,
+   "urval": "ko",
+   "finns": [
+    "Diskmaskin",
+    "Torktumlare",
+    "Tvättmaskin",
+    "Uteplats",
+    "Vatten ingår",
+    "Värme ingår"
+   ],
+   "sedd": "2026-12-19",
+   "foto": {
+    "g": "9f7378dd-fd93-40f5-8683-86dbc0526dd6"
    }
   },
   {
@@ -2037,6 +2069,10 @@
   "Dalhem": [
    56.0637,
    12.7372
+  ],
+  "Laröd": [
+   56.0955,
+   12.6633
   ]
  }
 }
