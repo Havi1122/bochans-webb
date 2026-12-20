@@ -1,6 +1,69 @@
 {
- "uppdaterad": "2026-12-19T12:06:09.548Z",
+ "uppdaterad": "2026-12-20T05:11:33.935Z",
  "hem": [
+  {
+   "id": "hbg-1191-01-0283",
+   "vard": "helsingborgshem",
+   "url": "https://helsingborgshem.se/ledigt/detalj/id/1191-01-0283",
+   "gata": "Harlyckegatan 7D",
+   "postnr": "256 58",
+   "ort": "Helsingborg",
+   "omrade": "Elineberg",
+   "rum": 2,
+   "m2": 51,
+   "hyra": 7461,
+   "van": 1,
+   "byggar": 1955,
+   "inflytt": "2027-04-01",
+   "upplagd": "2026-12-20",
+   "sista": "2026-12-24",
+   "lat": 56.031475,
+   "lng": 12.724154,
+   "urval": "ko",
+   "finns": [
+    "Balkong",
+    "Hiss",
+    "Säkerhetsdörr",
+    "Vatten ingår",
+    "Värme ingår"
+   ],
+   "sedd": "2026-12-20",
+   "foto": {
+    "g": "f8c551c7-293e-4546-bfe8-fdd3f5e2e2d0"
+   }
+  },
+  {
+   "id": "hbg-1191-01-0473",
+   "vard": "helsingborgshem",
+   "url": "https://helsingborgshem.se/ledigt/detalj/id/1191-01-0473",
+   "gata": "Harlyckegatan 1",
+   "postnr": "256 58",
+   "ort": "Helsingborg",
+   "omrade": "Elineberg",
+   "rum": 2,
+   "m2": 55,
+   "hyra": 9692,
+   "van": 4,
+   "byggar": 2016,
+   "inflytt": "2027-03-01",
+   "upplagd": "2026-12-20",
+   "sista": null,
+   "lat": 56.031006,
+   "lng": 12.724152,
+   "urval": "ko",
+   "finns": [
+    "Balkong",
+    "Diskmaskin",
+    "Hiss",
+    "Säkerhetsdörr",
+    "Torktumlare",
+    "Tvättmaskin"
+   ],
+   "sedd": "2026-12-20",
+   "foto": {
+    "g": "0366523d-317a-4480-a7e2-e153d5050487"
+   }
+  },
   {
    "id": "bri-21210064",
    "vard": "brinova",
