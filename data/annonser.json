@@ -1,6 +1,62 @@
 {
- "uppdaterad": "2026-12-21T05:34:18.450Z",
+ "uppdaterad": "2026-12-21T12:23:21.660Z",
  "hem": [
+  {
+   "id": "hei-1285100-1003",
+   "vard": "heimstaden",
+   "url": "https://mitt.heimstaden.com/ledigt/detalj/id/1285100-1003",
+   "gata": "Grepgatan 52",
+   "postnr": "254 48",
+   "ort": "Helsingborg",
+   "omrade": "Mariastaden",
+   "rum": 2,
+   "m2": 53,
+   "hyra": 8205,
+   "van": null,
+   "byggar": 2018,
+   "inflytt": "2027-02-01",
+   "upplagd": "2026-12-21",
+   "sista": null,
+   "lat": 56.081486,
+   "lng": 12.705904,
+   "urval": "reg",
+   "finns": [],
+   "sedd": "2026-12-21",
+   "foto": {
+    "g": "c1d40b62-a920-41b9-8568-2e28dc876f49"
+   }
+  },
+  {
+   "id": "hbg-1781-01-0013",
+   "vard": "helsingborgshem",
+   "url": "https://helsingborgshem.se/ledigt/detalj/id/1781-01-0013",
+   "gata": "Wrangelsgatan 18",
+   "postnr": "254 39",
+   "ort": "Helsingborg",
+   "omrade": "Tågaborg",
+   "rum": 3,
+   "m2": 67,
+   "hyra": 11097,
+   "van": 5,
+   "byggar": 1979,
+   "inflytt": "2027-03-01",
+   "upplagd": "2026-12-21",
+   "sista": null,
+   "lat": 56.05775,
+   "lng": 12.689524,
+   "urval": "snabb",
+   "finns": [
+    "Balkong",
+    "Hiss",
+    "Säkerhetsdörr",
+    "Vatten ingår",
+    "Värme ingår"
+   ],
+   "sedd": "2026-12-21",
+   "foto": {
+    "g": "e4c45e5c-38c8-451b-b1d6-df71b7a6f0b7"
+   }
+  },
   {
    "id": "hbg-1191-01-0283",
    "vard": "helsingborgshem",
@@ -1122,38 +1178,6 @@
    }
   },
   {
-   "id": "hbg-2051-01-0161",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/2051-01-0161",
-   "gata": "Tornfalksgatan 30",
-   "postnr": "254 49",
-   "ort": "Helsingborg",
-   "omrade": "Mariastaden",
-   "rum": 2,
-   "m2": 70,
-   "hyra": 11157,
-   "van": null,
-   "byggar": 2008,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-12-10",
-   "sista": null,
-   "lat": 56.07781,
-   "lng": 12.700891,
-   "urval": "snabb",
-   "finns": [
-    "Diskmaskin",
-    "Hiss",
-    "Torktumlare",
-    "Tvättmaskin",
-    "Uteplats",
-    "Vatten ingår"
-   ],
-   "sedd": "2026-12-10",
-   "foto": {
-    "g": "d197fe03-6051-4ebe-8a5d-56f19d55b6a9"
-   }
-  },
-  {
    "id": "hbg-1191-01-0378",
    "vard": "helsingborgshem",
    "url": "https://helsingborgshem.se/ledigt/detalj/id/1191-01-0378",
@@ -1483,38 +1507,6 @@
    "sedd": "2026-12-02",
    "foto": {
     "g": "e93b8402-4f25-4de0-b881-cd759f203f72"
-   }
-  },
-  {
-   "id": "hbg-1321-01-0214",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1321-01-0214",
-   "gata": "Närlundavägen 17",
-   "postnr": "252 75",
-   "ort": "Helsingborg",
-   "omrade": "Närlunda",
-   "rum": 2,
-   "m2": 64,
-   "hyra": 8577,
-   "van": 2,
-   "byggar": 1970,
-   "inflytt": "2027-02-01",
-   "upplagd": "2026-11-27",
-   "sista": null,
-   "lat": 56.03272,
-   "lng": 12.72202,
-   "urval": "snabb",
-   "finns": [
-    "Balkong",
-    "Diskmaskin",
-    "Hiss",
-    "Inglasad balkong",
-    "Säkerhetsdörr",
-    "Vatten ingår"
-   ],
-   "sedd": "2026-11-30",
-   "foto": {
-    "g": "3924fe70-f1a9-4163-beb0-4a2721d84212"
    }
   },
   {
@@ -1896,8 +1888,8 @@
    12.7219
   ],
   "Närlunda": [
-   56.0327,
-   12.722
+   56.0334,
+   12.7218
   ],
   "Husensjö": [
    56.0515,
@@ -1936,8 +1928,8 @@
    12.7007
   ],
   "Mariastaden": [
-   56.0778,
-   12.7009
+   56.0815,
+   12.7059
   ],
   "Maria Park": [
    56.0816,
