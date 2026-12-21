@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-20T05:11:33.935Z",
+ "uppdaterad": "2026-12-21T05:34:18.450Z",
  "hem": [
   {
    "id": "hbg-1191-01-0283",
@@ -512,37 +512,6 @@
    }
   },
   {
-   "id": "hbg-1351-01-0035",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1351-01-0035",
-   "gata": "Rosenbergsgatan 18A",
-   "postnr": "254 44",
-   "ort": "Helsingborg",
-   "omrade": "Stattena",
-   "rum": 2,
-   "m2": 54,
-   "hyra": 7844,
-   "van": 4,
-   "byggar": 1976,
-   "inflytt": "2027-02-01",
-   "upplagd": "2026-12-17",
-   "sista": "2026-12-20",
-   "lat": 56.059265,
-   "lng": 12.70188,
-   "urval": "ko",
-   "finns": [
-    "Balkong",
-    "Hiss",
-    "Inglasad balkong",
-    "Vatten ingår",
-    "Värme ingår"
-   ],
-   "sedd": "2026-12-17",
-   "foto": {
-    "g": "8b2737db-7ad3-4f98-ae93-7e76253f5681"
-   }
-  },
-  {
    "id": "hbg-1261-01-0082",
    "vard": "helsingborgshem",
    "url": "https://helsingborgshem.se/ledigt/detalj/id/1261-01-0082",
@@ -684,69 +653,6 @@
    "sedd": "2026-12-18",
    "foto": {
     "g": "a0570bf1-c88b-4497-b7b4-304c23bed048"
-   }
-  },
-  {
-   "id": "hbg-1131-01-0138",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1131-01-0138",
-   "gata": "Tågagatan 68A",
-   "postnr": "254 41",
-   "ort": "Helsingborg",
-   "omrade": "Tågaborg",
-   "rum": 2,
-   "m2": 58,
-   "hyra": 10795,
-   "van": 2,
-   "byggar": 1948,
-   "inflytt": "2027-02-01",
-   "upplagd": "2026-12-17",
-   "sista": "2026-12-20",
-   "lat": 56.059048,
-   "lng": 12.694096,
-   "urval": "ko",
-   "finns": [
-    "Balkong",
-    "Diskmaskin",
-    "Säkerhetsdörr",
-    "Vatten ingår",
-    "Värme ingår"
-   ],
-   "sedd": "2026-12-17",
-   "foto": {
-    "g": "c6106bae-086a-4099-8ec8-7d0397433ef0"
-   }
-  },
-  {
-   "id": "hbg-2131-01-0070",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/2131-01-0070",
-   "gata": "Ringstorpsvägen 28",
-   "postnr": "254 45",
-   "ort": "Helsingborg",
-   "omrade": "Ringstorp",
-   "rum": 3,
-   "m2": 78,
-   "hyra": 13821,
-   "van": 2,
-   "byggar": 2015,
-   "inflytt": "2027-04-01",
-   "upplagd": "2026-12-17",
-   "sista": "2026-12-20",
-   "lat": 56.062237,
-   "lng": 12.701607,
-   "urval": "ko",
-   "finns": [
-    "Balkong",
-    "Diskmaskin",
-    "Hiss",
-    "Inglasad balkong",
-    "Säkerhetsdörr",
-    "Torktumlare"
-   ],
-   "sedd": "2026-12-17",
-   "foto": {
-    "g": "6a79bd2f-b8e9-44ff-a887-0fab55a62892"
    }
   },
   {
@@ -977,38 +883,6 @@
    }
   },
   {
-   "id": "hbg-2211-01-0015",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/2211-01-0015",
-   "gata": "Diakongatan 2",
-   "postnr": "254 51",
-   "ort": "Helsingborg",
-   "omrade": "Pålsjö",
-   "rum": 2,
-   "m2": 55,
-   "hyra": 11897,
-   "van": 3,
-   "byggar": 2022,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-12-16",
-   "sista": "2026-12-20",
-   "lat": 56.075363,
-   "lng": 12.692913,
-   "urval": "ko",
-   "finns": [
-    "Balkong",
-    "Diskmaskin",
-    "Hiss",
-    "Säkerhetsdörr",
-    "Torktumlare",
-    "Tvättmaskin"
-   ],
-   "sedd": "2026-12-16",
-   "foto": {
-    "g": "101df87f-f31a-49b7-9fbe-7a8e078d2242"
-   }
-  },
-  {
    "id": "hbg-1241-01-0023",
    "vard": "helsingborgshem",
    "url": "https://helsingborgshem.se/ledigt/detalj/id/1241-01-0023",
@@ -1066,38 +940,6 @@
    "sedd": "2026-12-15",
    "foto": {
     "g": "72351985-72e0-476a-a34f-2b48c9d7a509"
-   }
-  },
-  {
-   "id": "hbg-2201-01-0047",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/2201-01-0047",
-   "gata": "Regementsvägen 6C",
-   "postnr": "254 57",
-   "ort": "Helsingborg",
-   "omrade": "Drottninghög",
-   "rum": 2,
-   "m2": 56,
-   "hyra": 8509,
-   "van": null,
-   "byggar": 2022,
-   "inflytt": "2027-04-01",
-   "upplagd": "2026-12-15",
-   "sista": "2026-12-20",
-   "lat": 56.064125,
-   "lng": 12.719186,
-   "urval": "ko",
-   "finns": [
-    "Hiss",
-    "Säkerhetsdörr",
-    "Torktumlare",
-    "Tvättmaskin",
-    "Uteplats",
-    "Värme ingår"
-   ],
-   "sedd": "2026-12-15",
-   "foto": {
-    "g": "6c6c34a8-f3ad-417d-a026-906522f5d40e"
    }
   },
   {
