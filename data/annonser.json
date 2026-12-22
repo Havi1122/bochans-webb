@@ -1,6 +1,234 @@
 {
- "uppdaterad": "2026-12-22T05:25:10.871Z",
+ "uppdaterad": "2026-12-22T12:19:11.995Z",
  "hem": [
+  {
+   "id": "hei-1284110-1212",
+   "vard": "heimstaden",
+   "url": "https://mitt.heimstaden.com/ledigt/detalj/id/1284110-1212",
+   "gata": "Bryggaregatan 30",
+   "postnr": "252 33",
+   "ort": "Helsingborg",
+   "omrade": "Söder",
+   "rum": 1,
+   "m2": 35,
+   "hyra": 6620,
+   "van": 2,
+   "byggar": 2018,
+   "inflytt": "2027-03-01",
+   "upplagd": "2026-12-22",
+   "sista": null,
+   "lat": 56.036427,
+   "lng": 12.706524,
+   "urval": "reg",
+   "finns": [
+    "Balkong",
+    "Hiss",
+    "Säkerhetsdörr"
+   ],
+   "sedd": "2026-12-22",
+   "foto": {
+    "g": "e8f349dc-c585-4aed-a7a6-ced6dcb7778d"
+   }
+  },
+  {
+   "id": "hei-1284130-1413",
+   "vard": "heimstaden",
+   "url": "https://mitt.heimstaden.com/ledigt/detalj/id/1284130-1413",
+   "gata": "Håkan Lundbergs gata 22",
+   "postnr": "252 33",
+   "ort": "Helsingborg",
+   "omrade": "Söder",
+   "rum": 1,
+   "m2": 35,
+   "hyra": 6620,
+   "van": 4,
+   "byggar": 2018,
+   "inflytt": "2027-03-01",
+   "upplagd": "2026-12-22",
+   "sista": null,
+   "lat": 56.03584,
+   "lng": 12.706027,
+   "urval": "reg",
+   "finns": [
+    "Hiss",
+    "Säkerhetsdörr"
+   ],
+   "sedd": "2026-12-22",
+   "foto": {
+    "g": "45225900-80f0-4ff4-93c1-ee6c79f820a5"
+   }
+  },
+  {
+   "id": "hei-1284120-1014",
+   "vard": "heimstaden",
+   "url": "https://mitt.heimstaden.com/ledigt/detalj/id/1284120-1014",
+   "gata": "Bryggaregatan 26",
+   "postnr": "252 33",
+   "ort": "Helsingborg",
+   "omrade": "Söder",
+   "rum": 2,
+   "m2": 40,
+   "hyra": 7502,
+   "van": null,
+   "byggar": 2018,
+   "inflytt": "2027-04-01",
+   "upplagd": "2026-12-22",
+   "sista": null,
+   "lat": 56.036087,
+   "lng": 12.705616,
+   "urval": "reg",
+   "finns": [
+    "Diskmaskin",
+    "Hiss",
+    "Säkerhetsdörr"
+   ],
+   "sedd": "2026-12-22",
+   "foto": {
+    "g": "2d6a5368-db32-49dd-b98e-031628e4fae1"
+   }
+  },
+  {
+   "id": "hei-1284120-1015",
+   "vard": "heimstaden",
+   "url": "https://mitt.heimstaden.com/ledigt/detalj/id/1284120-1015",
+   "gata": "Bryggaregatan 26",
+   "postnr": "252 33",
+   "ort": "Helsingborg",
+   "omrade": "Söder",
+   "rum": 2,
+   "m2": 40,
+   "hyra": 7502,
+   "van": null,
+   "byggar": 2018,
+   "inflytt": "2027-04-01",
+   "upplagd": "2026-12-22",
+   "sista": null,
+   "lat": 56.036087,
+   "lng": 12.705616,
+   "urval": "reg",
+   "finns": [],
+   "sedd": "2026-12-22",
+   "foto": {
+    "g": "0c73da12-7fd0-40a0-8282-0035a935e5a8"
+   }
+  },
+  {
+   "id": "hei-1284130-1006",
+   "vard": "heimstaden",
+   "url": "https://mitt.heimstaden.com/ledigt/detalj/id/1284130-1006",
+   "gata": "Håkan Lundbergs gata 28",
+   "postnr": "252 33",
+   "ort": "Helsingborg",
+   "omrade": "Söder",
+   "rum": 2,
+   "m2": 40,
+   "hyra": 7502,
+   "van": null,
+   "byggar": 2018,
+   "inflytt": "2027-04-01",
+   "upplagd": "2026-12-22",
+   "sista": null,
+   "lat": 56.035538,
+   "lng": 12.706132,
+   "urval": "reg",
+   "finns": [
+    "Diskmaskin",
+    "Hiss",
+    "Säkerhetsdörr"
+   ],
+   "sedd": "2026-12-22",
+   "foto": {
+    "g": "8770cac5-158c-4148-b061-d1829165618c"
+   }
+  },
+  {
+   "id": "hbg-1181-01-0143",
+   "vard": "helsingborgshem",
+   "url": "https://helsingborgshem.se/ledigt/detalj/id/1181-01-0143",
+   "gata": "Åhusgatan 5",
+   "postnr": "252 47",
+   "ort": "Helsingborg",
+   "omrade": "Wilson Park",
+   "rum": 3,
+   "m2": 72,
+   "hyra": 9355,
+   "van": 1,
+   "byggar": 1954,
+   "inflytt": "2027-03-01",
+   "upplagd": "2026-12-22",
+   "sista": "2026-12-25",
+   "lat": 56.041965,
+   "lng": 12.717165,
+   "urval": "ko",
+   "finns": [
+    "Balkong",
+    "Diskmaskin",
+    "Säkerhetsdörr",
+    "Vatten ingår",
+    "Värme ingår"
+   ],
+   "sedd": "2026-12-22",
+   "foto": {
+    "g": "b6b2d1ab-ab7e-455c-b163-c2126f2acf1c"
+   }
+  },
+  {
+   "id": "hei-1284130-1109",
+   "vard": "heimstaden",
+   "url": "https://mitt.heimstaden.com/ledigt/detalj/id/1284130-1109",
+   "gata": "Håkan Lundbergs gata 28",
+   "postnr": "252 33",
+   "ort": "Helsingborg",
+   "omrade": "Söder",
+   "rum": 3,
+   "m2": 63,
+   "hyra": 9935,
+   "van": 1,
+   "byggar": 2018,
+   "inflytt": "2027-03-01",
+   "upplagd": "2026-12-22",
+   "sista": null,
+   "lat": 56.035538,
+   "lng": 12.706132,
+   "urval": "reg",
+   "finns": [
+    "Balkong",
+    "Diskmaskin",
+    "Hiss",
+    "Tvättmaskin"
+   ],
+   "sedd": "2026-12-22",
+   "foto": {
+    "g": "8770cac5-158c-4148-b061-d1829165618c"
+   }
+  },
+  {
+   "id": "bri-21720045",
+   "vard": "brinova",
+   "url": "https://marknad.brinova.se/ledigt/detalj/id/21720045",
+   "gata": "Gulsångaregatan 11 A",
+   "postnr": "254 50",
+   "ort": "Helsingborg",
+   "omrade": "Maria Park",
+   "rum": 2,
+   "m2": 60,
+   "hyra": 10215,
+   "van": null,
+   "byggar": 2016,
+   "inflytt": "2027-04-01",
+   "upplagd": "2026-12-22",
+   "sista": "2026-12-31",
+   "lat": 56.081577,
+   "lng": 12.697853,
+   "urval": "urval",
+   "finns": [
+    "Uteplats"
+   ],
+   "sedd": "2026-12-22",
+   "foto": {
+    "g": "c4ea2a98-9be6-41c7-ac7d-b54b8c49a748"
+   }
+  },
   {
    "id": "hbg-1411-01-0238",
    "vard": "helsingborgshem",
@@ -31,6 +259,34 @@
    "sedd": "2026-12-22",
    "foto": {
     "g": "25750d29-4bac-4478-80ce-5edbef2989e5"
+   }
+  },
+  {
+   "id": "bri-20110033",
+   "vard": "brinova",
+   "url": "https://marknad.brinova.se/ledigt/detalj/id/20110033",
+   "gata": "Bivråksgatan 7",
+   "postnr": "254 49",
+   "ort": "Helsingborg",
+   "omrade": "Maria Park",
+   "rum": 4,
+   "m2": 90,
+   "hyra": 14928,
+   "van": 2,
+   "byggar": 2020,
+   "inflytt": "2027-04-01",
+   "upplagd": "2026-12-22",
+   "sista": "2026-12-31",
+   "lat": 56.077713,
+   "lng": 12.698775,
+   "urval": "urval",
+   "finns": [
+    "Balkong",
+    "Säkerhetsdörr"
+   ],
+   "sedd": "2026-12-22",
+   "foto": {
+    "g": "d54c13ca-c0fd-42b7-97fa-1c52ccfd1ebd"
    }
   },
   {
@@ -147,38 +403,6 @@
    "sedd": "2026-12-20",
    "foto": {
     "g": "f8c551c7-293e-4546-bfe8-fdd3f5e2e2d0"
-   }
-  },
-  {
-   "id": "hbg-1191-01-0473",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1191-01-0473",
-   "gata": "Harlyckegatan 1",
-   "postnr": "256 58",
-   "ort": "Helsingborg",
-   "omrade": "Elineberg",
-   "rum": 2,
-   "m2": 55,
-   "hyra": 9692,
-   "van": 4,
-   "byggar": 2016,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-12-20",
-   "sista": null,
-   "lat": 56.031006,
-   "lng": 12.724152,
-   "urval": "ko",
-   "finns": [
-    "Balkong",
-    "Diskmaskin",
-    "Hiss",
-    "Säkerhetsdörr",
-    "Torktumlare",
-    "Tvättmaskin"
-   ],
-   "sedd": "2026-12-20",
-   "foto": {
-    "g": "0366523d-317a-4480-a7e2-e153d5050487"
    }
   },
   {
@@ -1035,38 +1259,6 @@
    }
   },
   {
-   "id": "hbg-1191-01-0378",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1191-01-0378",
-   "gata": "Liebäckskroken 6",
-   "postnr": "256 58",
-   "ort": "Helsingborg",
-   "omrade": "Elineberg",
-   "rum": 2,
-   "m2": 55,
-   "hyra": 9899,
-   "van": 1,
-   "byggar": 2015,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-12-09",
-   "sista": null,
-   "lat": 56.030487,
-   "lng": 12.722798,
-   "urval": "snabb",
-   "finns": [
-    "Balkong",
-    "Diskmaskin",
-    "Hiss",
-    "Inglasad balkong",
-    "Säkerhetsdörr",
-    "Torktumlare"
-   ],
-   "sedd": "2026-12-10",
-   "foto": {
-    "g": "0366523d-317a-4480-a7e2-e153d5050487"
-   }
-  },
-  {
    "id": "bri-21720031",
    "vard": "brinova",
    "url": "https://marknad.brinova.se/ledigt/detalj/id/21720031",
@@ -1714,8 +1906,8 @@
    12.7255
   ],
   "Wilson Park": [
-   56.043,
-   12.7219
+   56.042,
+   12.7172
   ],
   "Närlunda": [
    56.0334,
