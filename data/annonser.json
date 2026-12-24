@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-23T05:25:09.028Z",
+ "uppdaterad": "2026-12-24T05:26:17.290Z",
  "hem": [
   {
    "id": "hbg-2251-01-0004",
@@ -967,31 +967,6 @@
    "sedd": "2026-12-17",
    "foto": {
     "g": "40f9c3eb-494e-4882-be0b-6779367ba853"
-   }
-  },
-  {
-   "id": "bri-21810001",
-   "vard": "brinova",
-   "url": "https://marknad.brinova.se/ledigt/detalj/id/21810001",
-   "gata": "Hälsovägen 40",
-   "postnr": "254 42",
-   "ort": "Helsingborg",
-   "omrade": "Centrum",
-   "rum": 1,
-   "m2": 30,
-   "hyra": 6484,
-   "van": 1,
-   "byggar": 1939,
-   "inflytt": "2027-04-01",
-   "upplagd": "2026-12-17",
-   "sista": "2026-12-23",
-   "lat": 56.05548,
-   "lng": 12.699558,
-   "urval": "urval",
-   "finns": [],
-   "sedd": "2026-12-17",
-   "foto": {
-    "g": "5e87d6d0-8b9e-44f6-a51b-8a6b8e48c680"
    }
   },
   {
