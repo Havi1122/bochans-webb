@@ -1,6 +1,38 @@
 {
- "uppdaterad": "2026-12-24T05:26:17.290Z",
+ "uppdaterad": "2026-12-25T05:28:35.874Z",
  "hem": [
+  {
+   "id": "hbg-1321-01-0230",
+   "vard": "helsingborgshem",
+   "url": "https://helsingborgshem.se/ledigt/detalj/id/1321-01-0230",
+   "gata": "Närlundavägen 17",
+   "postnr": "252 75",
+   "ort": "Helsingborg",
+   "omrade": "Närlunda",
+   "rum": 2,
+   "m2": 64,
+   "hyra": 8176,
+   "van": 4,
+   "byggar": 1970,
+   "inflytt": "2027-03-01",
+   "upplagd": "2026-12-25",
+   "sista": "2026-12-29",
+   "lat": 56.03272,
+   "lng": 12.72202,
+   "urval": "ko",
+   "finns": [
+    "Balkong",
+    "Hiss",
+    "Inglasad balkong",
+    "Säkerhetsdörr",
+    "Vatten ingår",
+    "Värme ingår"
+   ],
+   "sedd": "2026-12-25",
+   "foto": {
+    "g": "d07e660f-599a-41e9-a69f-377c857da901"
+   }
+  },
   {
    "id": "hbg-2251-01-0004",
    "vard": "helsingborgshem",
@@ -665,37 +697,6 @@
    "sedd": "2026-12-21",
    "foto": {
     "g": "e4c45e5c-38c8-451b-b1d6-df71b7a6f0b7"
-   }
-  },
-  {
-   "id": "hbg-1191-01-0283",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1191-01-0283",
-   "gata": "Harlyckegatan 7D",
-   "postnr": "256 58",
-   "ort": "Helsingborg",
-   "omrade": "Elineberg",
-   "rum": 2,
-   "m2": 51,
-   "hyra": 7461,
-   "van": 1,
-   "byggar": 1955,
-   "inflytt": "2027-04-01",
-   "upplagd": "2026-12-20",
-   "sista": "2026-12-24",
-   "lat": 56.031475,
-   "lng": 12.724154,
-   "urval": "ko",
-   "finns": [
-    "Balkong",
-    "Hiss",
-    "Säkerhetsdörr",
-    "Vatten ingår",
-    "Värme ingår"
-   ],
-   "sedd": "2026-12-20",
-   "foto": {
-    "g": "f8c551c7-293e-4546-bfe8-fdd3f5e2e2d0"
    }
   },
   {
@@ -2119,8 +2120,8 @@
    12.7172
   ],
   "Närlunda": [
-   56.0334,
-   12.7218
+   56.0327,
+   12.722
   ],
   "Husensjö": [
    56.0515,
