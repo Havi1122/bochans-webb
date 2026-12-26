@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-25T05:28:35.874Z",
+ "uppdaterad": "2026-12-26T05:16:43.481Z",
  "hem": [
   {
    "id": "hbg-1321-01-0230",
@@ -414,68 +414,6 @@
    }
   },
   {
-   "id": "hbg-1181-01-0143",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1181-01-0143",
-   "gata": "Åhusgatan 5",
-   "postnr": "252 47",
-   "ort": "Helsingborg",
-   "omrade": "Wilson Park",
-   "rum": 3,
-   "m2": 72,
-   "hyra": 9355,
-   "van": 1,
-   "byggar": 1954,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-12-22",
-   "sista": "2026-12-25",
-   "lat": 56.041965,
-   "lng": 12.717165,
-   "urval": "ko",
-   "finns": [
-    "Balkong",
-    "Diskmaskin",
-    "Säkerhetsdörr",
-    "Vatten ingår",
-    "Värme ingår"
-   ],
-   "sedd": "2026-12-22",
-   "foto": {
-    "g": "b6b2d1ab-ab7e-455c-b163-c2126f2acf1c"
-   }
-  },
-  {
-   "id": "hbg-1241-01-0137",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1241-01-0137",
-   "gata": "Planteringsvägen 204",
-   "postnr": "252 32",
-   "ort": "Helsingborg",
-   "omrade": "Högasten",
-   "rum": 3,
-   "m2": 64,
-   "hyra": 9515,
-   "van": 3,
-   "byggar": 1959,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-12-22",
-   "sista": "2026-12-25",
-   "lat": 56.008858,
-   "lng": 12.729326,
-   "urval": "ko",
-   "finns": [
-    "Balkong",
-    "Inglasad balkong",
-    "Säkerhetsdörr",
-    "Vatten ingår",
-    "Värme ingår"
-   ],
-   "sedd": "2026-12-23",
-   "foto": {
-    "g": "1b004d42-6ffe-4cce-9a41-be6b89c97b8a"
-   }
-  },
-  {
    "id": "bri-21250022",
    "vard": "brinova",
    "url": "https://marknad.brinova.se/ledigt/detalj/id/21250022",
@@ -552,38 +490,6 @@
    "sedd": "2026-12-22",
    "foto": {
     "g": "c4ea2a98-9be6-41c7-ac7d-b54b8c49a748"
-   }
-  },
-  {
-   "id": "hbg-1411-01-0238",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1411-01-0238",
-   "gata": "Västra Fridhemsgatan 7",
-   "postnr": "252 40",
-   "ort": "Helsingborg",
-   "omrade": "Planteringen",
-   "rum": 4,
-   "m2": 100,
-   "hyra": 12574,
-   "van": 6,
-   "byggar": 1987,
-   "inflytt": "2027-04-01",
-   "upplagd": "2026-12-22",
-   "sista": "2026-12-25",
-   "lat": 56.026485,
-   "lng": 12.710447,
-   "urval": "ko",
-   "finns": [
-    "Balkong",
-    "Diskmaskin",
-    "Hiss",
-    "Inglasad balkong",
-    "Säkerhetsdörr",
-    "Torktumlare"
-   ],
-   "sedd": "2026-12-22",
-   "foto": {
-    "g": "25750d29-4bac-4478-80ce-5edbef2989e5"
    }
   },
   {
@@ -2116,8 +2022,8 @@
    12.7255
   ],
   "Wilson Park": [
-   56.042,
-   12.7172
+   56.0422,
+   12.722
   ],
   "Närlunda": [
    56.0327,
@@ -2204,7 +2110,7 @@
    12.6633
   ],
   "Planteringen": [
-   56.0265,
+   56.0272,
    12.7104
   ]
  }
