@@ -1,6 +1,37 @@
 {
- "uppdaterad": "2026-12-26T05:16:43.481Z",
+ "uppdaterad": "2026-12-27T05:21:05.986Z",
  "hem": [
+  {
+   "id": "hbg-1271-01-1071",
+   "vard": "helsingborgshem",
+   "url": "https://helsingborgshem.se/ledigt/detalj/id/1271-01-1071",
+   "gata": "Brigadgatan 4A",
+   "postnr": "254 20",
+   "ort": "Helsingborg",
+   "omrade": "Fredriksdal",
+   "rum": 2,
+   "m2": 49,
+   "hyra": 6280,
+   "van": 1,
+   "byggar": 1969,
+   "inflytt": "2027-04-01",
+   "upplagd": "2026-12-27",
+   "sista": "2027-01-03",
+   "lat": 56.061268,
+   "lng": 12.7165,
+   "urval": "ko",
+   "max25": true,
+   "finns": [
+    "Balkong",
+    "Hiss",
+    "Vatten ingår",
+    "Värme ingår"
+   ],
+   "sedd": "2026-12-27",
+   "foto": {
+    "g": "b951109a-b182-4bbd-bc54-f93973d75150"
+   }
+  },
   {
    "id": "hbg-1321-01-0230",
    "vard": "helsingborgshem",
@@ -34,34 +65,6 @@
    }
   },
   {
-   "id": "hbg-2251-01-0004",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/2251-01-0004",
-   "gata": "Norra Ljunggatan 5A",
-   "postnr": "252 28",
-   "ort": "Helsingborg",
-   "omrade": "Planteringen",
-   "rum": 1,
-   "m2": 39,
-   "hyra": 4877,
-   "van": 1,
-   "byggar": 1936,
-   "inflytt": "2027-04-01",
-   "upplagd": "2026-12-23",
-   "sista": "2026-12-26",
-   "lat": 56.02749,
-   "lng": 12.706473,
-   "urval": "ko",
-   "finns": [
-    "Vatten ingår",
-    "Värme ingår"
-   ],
-   "sedd": "2026-12-23",
-   "foto": {
-    "g": "8d279cb9-ddf4-4c85-97e5-58427d4e6c44"
-   }
-  },
-  {
    "id": "bri-21210040",
    "vard": "brinova",
    "url": "https://marknad.brinova.se/ledigt/detalj/id/21210040",
@@ -85,67 +88,6 @@
    "sedd": "2026-12-23",
    "foto": {
     "g": "8a6ba4ab-56c7-42a9-a2c3-48da0e7e3d90"
-   }
-  },
-  {
-   "id": "hbg-1171-01-0269",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1171-01-0269",
-   "gata": "Jönköpingsgatan 56D",
-   "postnr": "252 50",
-   "ort": "Helsingborg",
-   "omrade": "Wilson Park",
-   "rum": 1,
-   "m2": 41,
-   "hyra": 5607,
-   "van": null,
-   "byggar": 1952,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-12-23",
-   "sista": "2026-12-26",
-   "lat": 56.042183,
-   "lng": 12.721999,
-   "urval": "ko",
-   "finns": [
-    "Balkong",
-    "Säkerhetsdörr",
-    "Vatten ingår",
-    "Värme ingår"
-   ],
-   "sedd": "2026-12-23",
-   "foto": {
-    "g": "ab26651f-dd70-4cd6-8828-c9106e32b5cd"
-   }
-  },
-  {
-   "id": "hbg-1231-01-0257",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1231-01-0257",
-   "gata": "Västra Fridhemsgatan 6A",
-   "postnr": "252 40",
-   "ort": "Helsingborg",
-   "omrade": "Planteringen",
-   "rum": 1,
-   "m2": 41,
-   "hyra": 5923,
-   "van": 5,
-   "byggar": 1960,
-   "inflytt": "2027-04-01",
-   "upplagd": "2026-12-23",
-   "sista": "2026-12-26",
-   "lat": 56.027164,
-   "lng": 12.710429,
-   "urval": "ko",
-   "finns": [
-    "Balkong",
-    "Hiss",
-    "Inglasad balkong",
-    "Vatten ingår",
-    "Värme ingår"
-   ],
-   "sedd": "2026-12-23",
-   "foto": {
-    "g": "35b59c19-fdbd-438c-9c8f-73ac9e54fc87"
    }
   },
   {
