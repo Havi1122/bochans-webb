@@ -1,6 +1,38 @@
 {
- "uppdaterad": "2026-12-28T05:37:48.815Z",
+ "uppdaterad": "2026-12-28T12:26:02.199Z",
  "hem": [
+  {
+   "id": "hbg-1321-01-0142",
+   "vard": "helsingborgshem",
+   "url": "https://helsingborgshem.se/ledigt/detalj/id/1321-01-0142",
+   "gata": "Närlundavägen 15",
+   "postnr": "252 75",
+   "ort": "Helsingborg",
+   "omrade": "Närlunda",
+   "rum": 1,
+   "m2": 42,
+   "hyra": 5843,
+   "van": 1,
+   "byggar": 1970,
+   "inflytt": "2027-03-01",
+   "upplagd": "2026-12-28",
+   "sista": "2026-12-31",
+   "lat": 56.033417,
+   "lng": 12.721813,
+   "urval": "snabb",
+   "finns": [
+    "Balkong",
+    "Hiss",
+    "Inglasad balkong",
+    "Säkerhetsdörr",
+    "Vatten ingår",
+    "Värme ingår"
+   ],
+   "sedd": "2026-12-28",
+   "foto": {
+    "g": "3924fe70-f1a9-4163-beb0-4a2721d84212"
+   }
+  },
   {
    "id": "hbg-1551-01-0260",
    "vard": "helsingborgshem",
@@ -31,6 +63,38 @@
    "sedd": "2026-12-28",
    "foto": {
     "g": "5567e43b-c602-44b6-ad43-203049272f70"
+   }
+  },
+  {
+   "id": "hbg-1771-01-0113",
+   "vard": "helsingborgshem",
+   "url": "https://helsingborgshem.se/ledigt/detalj/id/1771-01-0113",
+   "gata": "Norra Vallgatan 48",
+   "postnr": "252 34",
+   "ort": "Helsingborg",
+   "omrade": "Slottshöjden",
+   "rum": 3,
+   "m2": 97,
+   "hyra": 16611,
+   "van": 4,
+   "byggar": 1965,
+   "inflytt": "2027-04-01",
+   "upplagd": "2026-12-28",
+   "sista": "2026-12-31",
+   "lat": 56.051632,
+   "lng": 12.696569,
+   "urval": "ko",
+   "finns": [
+    "Balkong",
+    "Hiss",
+    "Inglasad balkong",
+    "Torktumlare",
+    "Tvättmaskin",
+    "Vatten ingår"
+   ],
+   "sedd": "2026-12-28",
+   "foto": {
+    "g": "601cd3dc-dd19-4909-b6cb-bc0b3d536f51"
    }
   },
   {
@@ -735,38 +799,6 @@
    "sedd": "2026-12-19",
    "foto": {
     "g": "b221c9cf-5384-4d37-9f94-2a8001cb7c6f"
-   }
-  },
-  {
-   "id": "hbg-1051-01-0771",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1051-01-0771",
-   "gata": "Dalhemsvägen 116C",
-   "postnr": "254 63",
-   "ort": "Helsingborg",
-   "omrade": "Dalhem",
-   "rum": 2,
-   "m2": 66,
-   "hyra": 9804,
-   "van": null,
-   "byggar": 1973,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-12-18",
-   "sista": null,
-   "lat": 56.063717,
-   "lng": 12.737249,
-   "urval": "snabb",
-   "finns": [
-    "Diskmaskin",
-    "Säkerhetsdörr",
-    "Torktumlare",
-    "Tvättmaskin",
-    "Uteplats",
-    "Vatten ingår"
-   ],
-   "sedd": "2026-12-18",
-   "foto": {
-    "g": "aae1cc96-8523-424d-84d8-52f5a2e9470c"
    }
   },
   {
