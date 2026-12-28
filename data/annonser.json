@@ -1,6 +1,38 @@
 {
- "uppdaterad": "2026-12-27T05:21:05.986Z",
+ "uppdaterad": "2026-12-28T05:37:48.815Z",
  "hem": [
+  {
+   "id": "hbg-1551-01-0260",
+   "vard": "helsingborgshem",
+   "url": "https://helsingborgshem.se/ledigt/detalj/id/1551-01-0260",
+   "gata": "Tankegången 6",
+   "postnr": "254 51",
+   "ort": "Helsingborg",
+   "omrade": "Mariastaden",
+   "rum": 4,
+   "m2": 98,
+   "hyra": 15840,
+   "van": null,
+   "byggar": 2007,
+   "inflytt": "2027-04-01",
+   "upplagd": "2026-12-28",
+   "sista": "2027-01-01",
+   "lat": 56.08159,
+   "lng": 12.690196,
+   "urval": "ko",
+   "finns": [
+    "Diskmaskin",
+    "Radhus",
+    "Torktumlare",
+    "Tvättmaskin",
+    "Uteplats",
+    "Vatten ingår"
+   ],
+   "sedd": "2026-12-28",
+   "foto": {
+    "g": "5567e43b-c602-44b6-ad43-203049272f70"
+   }
+  },
   {
    "id": "hbg-1271-01-1071",
    "vard": "helsingborgshem",
