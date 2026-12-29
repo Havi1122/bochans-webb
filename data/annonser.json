@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-29T06:08:25.051Z",
+ "uppdaterad": "2026-12-29T12:21:38.927Z",
  "hem": [
   {
    "id": "hbg-2051-01-0161",
@@ -31,6 +31,38 @@
    "sedd": "2026-12-29",
    "foto": {
     "g": "d197fe03-6051-4ebe-8a5d-56f19d55b6a9"
+   }
+  },
+  {
+   "id": "hbg-2091-01-0084",
+   "vard": "helsingborgshem",
+   "url": "https://helsingborgshem.se/ledigt/detalj/id/2091-01-0084",
+   "gata": "Beridarevägen 22",
+   "postnr": "254 84",
+   "ort": "Helsingborg",
+   "omrade": "Laröd",
+   "rum": 3,
+   "m2": 106,
+   "hyra": 16298,
+   "van": null,
+   "byggar": 2012,
+   "inflytt": "2027-03-01",
+   "upplagd": "2026-12-29",
+   "sista": "2027-01-03",
+   "lat": 56.095272,
+   "lng": 12.663876,
+   "urval": "ko",
+   "finns": [
+    "Balkong",
+    "Diskmaskin",
+    "Torktumlare",
+    "Tvättmaskin",
+    "Vatten ingår",
+    "Värme ingår"
+   ],
+   "sedd": "2026-12-29",
+   "foto": {
+    "g": "c23137f3-b931-4793-aa5e-ada71b561eea"
    }
   },
   {
@@ -221,67 +253,6 @@
    "sedd": "2026-12-25",
    "foto": {
     "g": "d07e660f-599a-41e9-a69f-377c857da901"
-   }
-  },
-  {
-   "id": "hbg-1191-01-0030",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1191-01-0030",
-   "gata": "Liebäckskroken 4C",
-   "postnr": "256 58",
-   "ort": "Helsingborg",
-   "omrade": "Elineberg",
-   "rum": 1,
-   "m2": 38,
-   "hyra": 6190,
-   "van": 1,
-   "byggar": 1955,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-12-23",
-   "sista": null,
-   "lat": 56.030693,
-   "lng": 12.72381,
-   "urval": "snabb",
-   "finns": [
-    "Säkerhetsdörr",
-    "Vatten ingår",
-    "Värme ingår"
-   ],
-   "sedd": "2026-12-23",
-   "foto": {
-    "g": "d358a724-c941-4504-9c88-6f8eda9b8bef"
-   }
-  },
-  {
-   "id": "hbg-1191-01-0473",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1191-01-0473",
-   "gata": "Harlyckegatan 1",
-   "postnr": "256 58",
-   "ort": "Helsingborg",
-   "omrade": "Elineberg",
-   "rum": 2,
-   "m2": 55,
-   "hyra": 8769,
-   "van": 4,
-   "byggar": 2016,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-12-23",
-   "sista": null,
-   "lat": 56.031006,
-   "lng": 12.724152,
-   "urval": "ko",
-   "finns": [
-    "Balkong",
-    "Diskmaskin",
-    "Hiss",
-    "Säkerhetsdörr",
-    "Torktumlare",
-    "Tvättmaskin"
-   ],
-   "sedd": "2026-12-23",
-   "foto": {
-    "g": "0366523d-317a-4480-a7e2-e153d5050487"
    }
   },
   {
@@ -2036,8 +2007,8 @@
    12.7372
   ],
   "Laröd": [
-   56.0955,
-   12.6633
+   56.0953,
+   12.6639
   ],
   "Planteringen": [
    56.0272,
