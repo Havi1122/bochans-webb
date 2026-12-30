@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-30T05:29:09.105Z",
+ "uppdaterad": "2026-12-30T12:17:26.238Z",
  "hem": [
   {
    "id": "hbg-1191-01-0295",
@@ -90,6 +90,37 @@
    "sedd": "2026-12-30",
    "foto": {
     "g": "d358a724-c941-4504-9c88-6f8eda9b8bef"
+   }
+  },
+  {
+   "id": "hbg-1241-01-0137",
+   "vard": "helsingborgshem",
+   "url": "https://helsingborgshem.se/ledigt/detalj/id/1241-01-0137",
+   "gata": "Planteringsvägen 204",
+   "postnr": "252 32",
+   "ort": "Helsingborg",
+   "omrade": "Högasten",
+   "rum": 3,
+   "m2": 64,
+   "hyra": 9515,
+   "van": 3,
+   "byggar": 1959,
+   "inflytt": "2027-03-01",
+   "upplagd": "2026-12-30",
+   "sista": null,
+   "lat": 56.008858,
+   "lng": 12.729326,
+   "urval": "snabb",
+   "finns": [
+    "Balkong",
+    "Inglasad balkong",
+    "Säkerhetsdörr",
+    "Vatten ingår",
+    "Värme ingår"
+   ],
+   "sedd": "2026-12-30",
+   "foto": {
+    "g": "6b6f02cd-71ee-45f6-9e76-c082a471289e"
    }
   },
   {
@@ -817,38 +848,6 @@
    }
   },
   {
-   "id": "hbg-1271-01-1003",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1271-01-1003",
-   "gata": "Vaktgatan 1D",
-   "postnr": "254 20",
-   "ort": "Helsingborg",
-   "omrade": "Fredriksdal",
-   "rum": 2,
-   "m2": 60,
-   "hyra": 10102,
-   "van": null,
-   "byggar": 2016,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-12-19",
-   "sista": null,
-   "lat": 56.061268,
-   "lng": 12.715203,
-   "urval": "snabb",
-   "finns": [
-    "Balkong",
-    "Diskmaskin",
-    "Hiss",
-    "Säkerhetsdörr",
-    "Torktumlare",
-    "Tvättmaskin"
-   ],
-   "sedd": "2026-12-19",
-   "foto": {
-    "g": "4f1f2d8e-8634-4eda-8a4d-ae94c9138d71"
-   }
-  },
-  {
    "id": "bri-21310066",
    "vard": "brinova",
    "url": "https://marknad.brinova.se/ledigt/detalj/id/21310066",
@@ -1298,35 +1297,6 @@
    }
   },
   {
-   "id": "hbg-1241-01-0023",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1241-01-0023",
-   "gata": "Odengatan 19",
-   "postnr": "252 32",
-   "ort": "Helsingborg",
-   "omrade": "Högasten",
-   "rum": 1,
-   "m2": 32,
-   "hyra": 5295,
-   "van": 3,
-   "byggar": 1959,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-12-15",
-   "sista": null,
-   "lat": 56.00911,
-   "lng": 12.727517,
-   "urval": "snabb",
-   "finns": [
-    "Säkerhetsdörr",
-    "Vatten ingår",
-    "Värme ingår"
-   ],
-   "sedd": "2026-12-15",
-   "foto": {
-    "g": "6b6f02cd-71ee-45f6-9e76-c082a471289e"
-   }
-  },
-  {
    "id": "hbg-1441-01-0129",
    "vard": "helsingborgshem",
    "url": "https://helsingborgshem.se/ledigt/detalj/id/1441-01-0129",
@@ -1375,7 +1345,7 @@
    "sista": null,
    "lat": 56.062237,
    "lng": 12.701607,
-   "urval": "ko",
+   "urval": "snabb",
    "finns": [
     "Diskmaskin",
     "Hiss",
@@ -2115,8 +2085,8 @@
    12.7042
   ],
   "Högasten": [
-   56.0091,
-   12.7275
+   56.0089,
+   12.7293
   ],
   "Högaborg": [
    56.0393,
