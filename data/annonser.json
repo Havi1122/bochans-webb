@@ -1,6 +1,134 @@
 {
- "uppdaterad": "2026-12-30T12:17:26.238Z",
+ "uppdaterad": "2026-12-31T05:29:08.092Z",
  "hem": [
+  {
+   "id": "hbg-1051-01-0990",
+   "vard": "helsingborgshem",
+   "url": "https://helsingborgshem.se/ledigt/detalj/id/1051-01-0990",
+   "gata": "Dalhemsvägen 85A",
+   "postnr": "254 60",
+   "ort": "Helsingborg",
+   "omrade": "Dalhem",
+   "rum": 2,
+   "m2": 66,
+   "hyra": 7409,
+   "van": 1,
+   "byggar": 1973,
+   "inflytt": "2027-04-01",
+   "upplagd": "2026-12-31",
+   "sista": "2027-01-03",
+   "lat": 56.067562,
+   "lng": 12.740058,
+   "urval": "ko",
+   "finns": [
+    "Balkong",
+    "Diskmaskin",
+    "Torktumlare",
+    "Tvättmaskin",
+    "Vatten ingår",
+    "Värme ingår"
+   ],
+   "sedd": "2026-12-31",
+   "foto": {
+    "g": "bf3cefd3-d854-45c4-afe1-fd5f6c6fbebe"
+   }
+  },
+  {
+   "id": "hbg-1191-01-0280",
+   "vard": "helsingborgshem",
+   "url": "https://helsingborgshem.se/ledigt/detalj/id/1191-01-0280",
+   "gata": "Harlyckegatan 7D",
+   "postnr": "256 58",
+   "ort": "Helsingborg",
+   "omrade": "Elineberg",
+   "rum": 2,
+   "m2": 51,
+   "hyra": 7865,
+   "van": null,
+   "byggar": 1955,
+   "inflytt": "2027-04-01",
+   "upplagd": "2026-12-31",
+   "sista": "2027-01-03",
+   "lat": 56.031475,
+   "lng": 12.724154,
+   "urval": "ko",
+   "finns": [
+    "Balkong",
+    "Hiss",
+    "Inglasad balkong",
+    "Säkerhetsdörr",
+    "Uteplats",
+    "Vatten ingår"
+   ],
+   "sedd": "2026-12-31",
+   "foto": {
+    "g": "58a2848f-70eb-44f2-af58-5be57d6ffd8c"
+   }
+  },
+  {
+   "id": "hbg-1191-01-0376",
+   "vard": "helsingborgshem",
+   "url": "https://helsingborgshem.se/ledigt/detalj/id/1191-01-0376",
+   "gata": "Liebäckskroken 6",
+   "postnr": "256 58",
+   "ort": "Helsingborg",
+   "omrade": "Elineberg",
+   "rum": 3,
+   "m2": 75,
+   "hyra": 11407,
+   "van": 1,
+   "byggar": 2015,
+   "inflytt": "2027-04-01",
+   "upplagd": "2026-12-31",
+   "sista": null,
+   "lat": 56.030487,
+   "lng": 12.722798,
+   "urval": "snabb",
+   "finns": [
+    "Balkong",
+    "Diskmaskin",
+    "Hiss",
+    "Inglasad balkong",
+    "Säkerhetsdörr",
+    "Torktumlare"
+   ],
+   "sedd": "2026-12-31",
+   "foto": {
+    "g": "0366523d-317a-4480-a7e2-e153d5050487"
+   }
+  },
+  {
+   "id": "hbg-1271-01-1042",
+   "vard": "helsingborgshem",
+   "url": "https://helsingborgshem.se/ledigt/detalj/id/1271-01-1042",
+   "gata": "Vaktgatan 1D",
+   "postnr": "254 20",
+   "ort": "Helsingborg",
+   "omrade": "Fredriksdal",
+   "rum": 3,
+   "m2": 74,
+   "hyra": 13418,
+   "van": 8,
+   "byggar": 2016,
+   "inflytt": "2027-04-01",
+   "upplagd": "2026-12-31",
+   "sista": "2027-01-03",
+   "lat": 56.061268,
+   "lng": 12.715203,
+   "urval": "ko",
+   "finns": [
+    "Balkong",
+    "Diskmaskin",
+    "Hiss",
+    "Inglasad balkong",
+    "Säkerhetsdörr",
+    "Torktumlare"
+   ],
+   "sedd": "2026-12-31",
+   "foto": {
+    "g": "207de8d1-2624-435e-a374-cc98b414a4fa"
+   }
+  },
   {
    "id": "hbg-1191-01-0295",
    "vard": "helsingborgshem",
@@ -672,7 +800,7 @@
    "byggar": 2016,
    "inflytt": "2027-04-01",
    "upplagd": "2026-12-22",
-   "sista": "2026-12-31",
+   "sista": "2027-01-07",
    "lat": 56.081577,
    "lng": 12.697853,
    "urval": "urval",
@@ -699,7 +827,7 @@
    "byggar": 2020,
    "inflytt": "2027-04-01",
    "upplagd": "2026-12-22",
-   "sista": "2026-12-31",
+   "sista": "2027-01-04",
    "lat": 56.077713,
    "lng": 12.698775,
    "urval": "urval",
@@ -812,7 +940,7 @@
    "byggar": 2020,
    "inflytt": "2027-01-01",
    "upplagd": "2026-12-19",
-   "sista": "2026-12-31",
+   "sista": "2027-01-06",
    "lat": 56.061085,
    "lng": 12.723109,
    "urval": "urval",
@@ -837,7 +965,7 @@
    "byggar": 2020,
    "inflytt": "2027-01-01",
    "upplagd": "2026-12-19",
-   "sista": "2026-12-31",
+   "sista": "2027-01-06",
    "lat": 56.060562,
    "lng": 12.722987,
    "urval": "urval",
@@ -862,7 +990,7 @@
    "byggar": 2020,
    "inflytt": "2027-02-01",
    "upplagd": "2026-12-19",
-   "sista": "2026-12-31",
+   "sista": "2027-01-07",
    "lat": 56.061085,
    "lng": 12.723109,
    "urval": "urval",
@@ -870,31 +998,6 @@
    "sedd": "2026-12-19",
    "foto": {
     "g": "6e9efae1-3015-4815-9d0f-b5de7a1efb72"
-   }
-  },
-  {
-   "id": "bri-21320029",
-   "vard": "brinova",
-   "url": "https://marknad.brinova.se/ledigt/detalj/id/21320029",
-   "gata": "Larmvägen 19",
-   "postnr": "254 23",
-   "ort": "Helsingborg",
-   "omrade": "Fredriksdal",
-   "rum": 3,
-   "m2": 61,
-   "hyra": 11193,
-   "van": 4,
-   "byggar": 2020,
-   "inflytt": "2027-01-01",
-   "upplagd": "2026-12-19",
-   "sista": "2026-12-31",
-   "lat": 56.060562,
-   "lng": 12.722987,
-   "urval": "urval",
-   "finns": [],
-   "sedd": "2026-12-19",
-   "foto": {
-    "g": "b221c9cf-5384-4d37-9f94-2a8001cb7c6f"
    }
   },
   {
@@ -912,7 +1015,7 @@
    "byggar": 2020,
    "inflytt": "2027-04-01",
    "upplagd": "2026-12-18",
-   "sista": "2026-12-31",
+   "sista": "2027-01-08",
    "lat": 56.049812,
    "lng": 12.727077,
    "urval": "urval",
@@ -1328,38 +1431,6 @@
    }
   },
   {
-   "id": "hbg-2131-01-0060",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/2131-01-0060",
-   "gata": "Ringstorpsvägen 28",
-   "postnr": "254 45",
-   "ort": "Helsingborg",
-   "omrade": "Ringstorp",
-   "rum": 2,
-   "m2": 65,
-   "hyra": 12139,
-   "van": null,
-   "byggar": 2015,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-12-15",
-   "sista": null,
-   "lat": 56.062237,
-   "lng": 12.701607,
-   "urval": "snabb",
-   "finns": [
-    "Diskmaskin",
-    "Hiss",
-    "Säkerhetsdörr",
-    "Torktumlare",
-    "Tvättmaskin",
-    "Uteplats"
-   ],
-   "sedd": "2026-12-15",
-   "foto": {
-    "g": "942f6878-f615-4346-a2c6-b8167d97ad47"
-   }
-  },
-  {
    "id": "bri-21010035",
    "vard": "brinova",
    "url": "https://marknad.brinova.se/ledigt/detalj/id/21010035",
@@ -1374,7 +1445,7 @@
    "byggar": 2026,
    "inflytt": "2027-04-01",
    "upplagd": "2026-12-14",
-   "sista": "2026-12-31",
+   "sista": "2027-01-08",
    "lat": 56.05691,
    "lng": 12.689978,
    "urval": "urval",
@@ -2097,8 +2168,8 @@
    12.7251
   ],
   "Dalhem": [
-   56.0637,
-   12.7372
+   56.0676,
+   12.7401
   ],
   "Laröd": [
    56.0953,
