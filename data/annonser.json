@@ -1,6 +1,38 @@
 {
- "uppdaterad": "2026-12-31T05:29:08.092Z",
+ "uppdaterad": "2027-01-01T13:07:35.446Z",
  "hem": [
+  {
+   "id": "hbg-2051-01-0057",
+   "vard": "helsingborgshem",
+   "url": "https://helsingborgshem.se/ledigt/detalj/id/2051-01-0057",
+   "gata": "Bivråksgatan 8",
+   "postnr": "254 49",
+   "ort": "Helsingborg",
+   "omrade": "Mariastaden",
+   "rum": 4,
+   "m2": 100,
+   "hyra": 15890,
+   "van": null,
+   "byggar": 2008,
+   "inflytt": "2027-04-01",
+   "upplagd": "2027-01-01",
+   "sista": "2027-01-04",
+   "lat": 56.077614,
+   "lng": 12.697861,
+   "urval": "ko",
+   "finns": [
+    "Diskmaskin",
+    "Radhus",
+    "Torktumlare",
+    "Tvättmaskin",
+    "Uteplats",
+    "Vatten ingår"
+   ],
+   "sedd": "2027-01-01",
+   "foto": {
+    "g": "371e4423-187b-4f37-9a31-159c03be969c"
+   }
+  },
   {
    "id": "hbg-1051-01-0990",
    "vard": "helsingborgshem",
@@ -431,38 +463,6 @@
    }
   },
   {
-   "id": "hbg-1321-01-0142",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1321-01-0142",
-   "gata": "Närlundavägen 15",
-   "postnr": "252 75",
-   "ort": "Helsingborg",
-   "omrade": "Närlunda",
-   "rum": 1,
-   "m2": 42,
-   "hyra": 5843,
-   "van": 1,
-   "byggar": 1970,
-   "inflytt": "2027-03-01",
-   "upplagd": "2026-12-28",
-   "sista": "2026-12-31",
-   "lat": 56.033417,
-   "lng": 12.721813,
-   "urval": "snabb",
-   "finns": [
-    "Balkong",
-    "Hiss",
-    "Inglasad balkong",
-    "Säkerhetsdörr",
-    "Vatten ingår",
-    "Värme ingår"
-   ],
-   "sedd": "2026-12-28",
-   "foto": {
-    "g": "3924fe70-f1a9-4163-beb0-4a2721d84212"
-   }
-  },
-  {
    "id": "hbg-1261-01-0078",
    "vard": "helsingborgshem",
    "url": "https://helsingborgshem.se/ledigt/detalj/id/1261-01-0078",
@@ -523,38 +523,6 @@
    "sedd": "2026-12-28",
    "foto": {
     "g": "5567e43b-c602-44b6-ad43-203049272f70"
-   }
-  },
-  {
-   "id": "hbg-1771-01-0113",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1771-01-0113",
-   "gata": "Norra Vallgatan 48",
-   "postnr": "252 34",
-   "ort": "Helsingborg",
-   "omrade": "Slottshöjden",
-   "rum": 3,
-   "m2": 97,
-   "hyra": 16611,
-   "van": 4,
-   "byggar": 1965,
-   "inflytt": "2027-04-01",
-   "upplagd": "2026-12-28",
-   "sista": "2026-12-31",
-   "lat": 56.051632,
-   "lng": 12.696569,
-   "urval": "ko",
-   "finns": [
-    "Balkong",
-    "Hiss",
-    "Inglasad balkong",
-    "Torktumlare",
-    "Tvättmaskin",
-    "Vatten ingår"
-   ],
-   "sedd": "2026-12-28",
-   "foto": {
-    "g": "601cd3dc-dd19-4909-b6cb-bc0b3d536f51"
    }
   },
   {
@@ -1998,7 +1966,7 @@
    "omrade": "Söder",
    "rum": 2,
    "m2": 55,
-   "hyra": 10337,
+   "hyra": 10440,
    "van": 9,
    "byggar": 2023,
    "inflytt": "2026-12-01",
@@ -2054,7 +2022,7 @@
    "omrade": "Söder",
    "rum": 2,
    "m2": 64,
-   "hyra": 12068,
+   "hyra": 12188,
    "van": 11,
    "byggar": 2023,
    "inflytt": "2026-12-01",
