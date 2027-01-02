@@ -1,6 +1,38 @@
 {
- "uppdaterad": "2027-01-01T13:07:35.446Z",
+ "uppdaterad": "2027-01-02T11:43:21.066Z",
  "hem": [
+  {
+   "id": "hbg-2131-01-0188",
+   "vard": "helsingborgshem",
+   "url": "https://helsingborgshem.se/ledigt/detalj/id/2131-01-0188",
+   "gata": "Ringstorpsvägen 24C",
+   "postnr": "254 45",
+   "ort": "Helsingborg",
+   "omrade": "Ringstorp",
+   "rum": 5,
+   "m2": 107,
+   "hyra": 19209,
+   "van": null,
+   "byggar": 2015,
+   "inflytt": "2027-04-01",
+   "upplagd": "2027-01-02",
+   "sista": "2027-01-05",
+   "lat": 56.062004,
+   "lng": 12.700694,
+   "urval": "ko",
+   "finns": [
+    "Diskmaskin",
+    "Radhus",
+    "Säkerhetsdörr",
+    "Torktumlare",
+    "Tvättmaskin",
+    "Uteplats"
+   ],
+   "sedd": "2027-01-02",
+   "foto": {
+    "g": "885a3396-97e6-4ad3-91d5-db9617c99165"
+   }
+  },
   {
    "id": "hbg-2051-01-0057",
    "vard": "helsingborgshem",
@@ -460,69 +492,6 @@
    "sedd": "2026-12-29",
    "foto": {
     "g": "c23137f3-b931-4793-aa5e-ada71b561eea"
-   }
-  },
-  {
-   "id": "hbg-1261-01-0078",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1261-01-0078",
-   "gata": "Kurirgatan 26B",
-   "postnr": "254 53",
-   "ort": "Helsingborg",
-   "omrade": "Ringstorp",
-   "rum": 3,
-   "m2": 77,
-   "hyra": 8641,
-   "van": 7,
-   "byggar": 1964,
-   "inflytt": "2027-04-01",
-   "upplagd": "2026-12-28",
-   "sista": "2027-01-01",
-   "lat": 56.06401,
-   "lng": 12.706806,
-   "urval": "ko",
-   "finns": [
-    "Balkong",
-    "Hiss",
-    "Säkerhetsdörr",
-    "Vatten ingår",
-    "Värme ingår"
-   ],
-   "sedd": "2026-12-29",
-   "foto": {
-    "g": "0e5aa8e8-15d4-4242-a89a-43cc290deabc"
-   }
-  },
-  {
-   "id": "hbg-1551-01-0260",
-   "vard": "helsingborgshem",
-   "url": "https://helsingborgshem.se/ledigt/detalj/id/1551-01-0260",
-   "gata": "Tankegången 6",
-   "postnr": "254 51",
-   "ort": "Helsingborg",
-   "omrade": "Mariastaden",
-   "rum": 4,
-   "m2": 98,
-   "hyra": 15840,
-   "van": null,
-   "byggar": 2007,
-   "inflytt": "2027-04-01",
-   "upplagd": "2026-12-28",
-   "sista": "2027-01-01",
-   "lat": 56.08159,
-   "lng": 12.690196,
-   "urval": "ko",
-   "finns": [
-    "Diskmaskin",
-    "Radhus",
-    "Torktumlare",
-    "Tvättmaskin",
-    "Uteplats",
-    "Vatten ingår"
-   ],
-   "sedd": "2026-12-28",
-   "foto": {
-    "g": "5567e43b-c602-44b6-ad43-203049272f70"
    }
   },
   {
